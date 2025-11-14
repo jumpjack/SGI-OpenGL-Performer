@@ -1,0 +1,33 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfiMotionCoord" "3pf"
+.SH NAME
+.upperok
+.B pfiGetMotionCoordClassType,
+.B pfiNewMotionCoord
+\- 
+pfiMotionCoord functions.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfiMotionCoord\ *\ \ \ 'u
+#include <Performer/pfui.h>
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfiGetMotionCoordClassType\fP(void);
+.nf
+.fi
+.TP
+pfiMotionCoord *
+\f3\%pfiNewMotionCoord\fP(void\ *arena);
+.fi
+.SH DESCRIPTION
+
+\f3\%pfiMotionCoord\fP functions.
+.SH NOTES
+
+The libpfui source code, object code and documentation are provided
+as unsupported software.  Routines are subject to change in future
+releases.

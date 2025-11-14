@@ -1,0 +1,724 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfLayer" "3pf"
+.SH NAME
+.upperok
+.B pfNewLayer,
+.B pfGetLayerClassType,
+.B pfLayerMode,
+.B pfGetLayerMode,
+.B pfLayerPlane,
+.B pfGetLayerPlane,
+.B pfLayerBase,
+.B pfGetLayerBase,
+.B pfLayerDecal,
+.B pfGetLayerDecal
+\- 
+Create, modify, and query layer nodes for decals and coplanar polygons.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfLayer\ *\ \ \ 'u
+#include <Performer/pf.h>
+.nf
+.fi
+.TP
+pfLayer *
+\f3\%pfNewLayer\fP(void);
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfGetLayerClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfLayerMode\fP(pfLayer\ *layer,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetLayerMode\fP(const\ pfLayer\ *layer);
+.nf
+.fi
+.TP
+void
+\f3\%pfLayerPlane\fP(pfLayer\ *layer,
+'in +2
+'ll -2
+pfPlane\ *plane);
+.in
+.ll
+.nf
+.fi
+.TP
+pfPlane *
+\f3\%pfGetLayerPlane\fP(const\ pfLayer\ *layer);
+.nf
+.fi
+.TP
+void
+\f3\%pfLayerBase\fP(pfLayer\ *layer,
+'in +2
+'ll -2
+pfNode\ *base);
+.in
+.ll
+.nf
+.fi
+.TP
+pfNode *
+\f3\%pfGetLayerBase\fP(const\ pfLayer\ *layer);
+.nf
+.fi
+.TP
+void
+\f3\%pfLayerDecal\fP(pfLayer\ *layer,
+'in +2
+'ll -2
+pfNode\ *decal);
+.in
+.ll
+.nf
+.fi
+.TP
+pfNode *
+\f3\%pfGetLayerDecal\fP(const\ pfLayer\ *layer);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfLayer\fP is
+derived from the parent class \f3\%pfGroup\fP,
+so each of these member functions of
+class \f3\%pfGroup\fP
+are also directly usable with objects
+of class \f3\%pfLayer\fP.
+Casting an object of class \f3\%pfLayer\fP
+to an object of class \f3\%pfGroup\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfGroup\fP.
+
+.PD 0
+.TP \w'pfNode\ *\ \ \ 'u
+int
+\f3\%pfAddChild\fP(pfGroup\ *group,
+'in +2
+'ll -2
+pfNode\ *child);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfInsertChild\fP(pfGroup\ *group,
+'in +2
+'ll -2
+int\ index,
+pfNode\ *child);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfReplaceChild\fP(pfGroup\ *group,
+'in +2
+'ll -2
+pfNode\ *old,
+pfNode\ *new);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfRemoveChild\fP(pfGroup\ *group,
+'in +2
+'ll -2
+pfNode*\ child);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfSearchChild\fP(pfGroup\ *group,
+'in +2
+'ll -2
+pfNode*\ child);
+.in
+.ll
+.PD 0
+.TP
+pfNode *
+\f3\%pfGetChild\fP(const\ pfGroup\ *group,
+'in +2
+'ll -2
+int\ index);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNumChildren\fP(const\ pfGroup\ *group);
+.PD 0
+.TP
+int
+\f3\%pfBufferAddChild\fP(pfGroup\ *group,
+'in +2
+'ll -2
+pfNode\ *child);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfBufferRemoveChild\fP(pfGroup\ *group,
+'in +2
+'ll -2
+pfNode\ *child);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfGroup\fP is itself derived from
+the parent class \f3\%pfNode\fP, objects
+of class \f3\%pfLayer\fP can also be used
+with these functions designed for
+objects of class \f3\%pfNode\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfGroup *
+\f3\%pfGetParent\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNumParents\fP(const\ pfNode\ *node);
+.PD 0
+.TP
+void
+\f3\%pfNodeBSphere\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSphere\ *bsph,
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNodeBSphere\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSphere\ *bsph);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfClone\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfBufferClone\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode,
+pfBuffer\ *buf);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfFlatten\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNodeName\fP(pfNode\ *node,
+'in +2
+'ll -2
+const\ char\ *name);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetNodeName\fP(const\ pfNode\ *node);
+.PD 0
+.TP
+pfNode*
+\f3\%pfFindNode\fP(pfNode\ *node,
+'in +2
+'ll -2
+const\ char\ *pathName,
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfLookupNode\fP(const\ char\ *name,
+'in +2
+'ll -2
+pfType*\ type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNodeIsectSegs\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSegSet\ *segSet,
+pfHit\ **hits[]);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravMask\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ which,
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.PD 0
+.TP
+uint
+\f3\%pfGetNodeTravMask\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravFuncs\fP(pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+pfNodeTravFuncType\ pre,
+pfNodeTravFuncType\ post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetNodeTravFuncs\fP(const\ pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+pfNodeTravFuncType\ *pre,
+pfNodeTravFuncType\ *post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravData\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ which,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetNodeTravData\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravMode\fP(pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNodeTravMode\fP(const\ pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+int\ mode);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfNode\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfLayer\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfLayer\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH PARAMETERS
+.TP \w'layer\ \ 'u
+\f2layer\fP
+identifies a pfLayer.
+.SH DESCRIPTION
+
+On Z-buffer based machines, numerical precision can cause distracting
+artifacts when rendering coplanar geometry.  A pfLayer is a node
+derived from pfGroup that supports proper drawing of coplanar geometry
+on OpenGL platforms.
+
+A pfLayer can be thought of as a stack of geometry where each
+layer has visual priority over the geometry beneath it in the stack.
+An example of a 3 layer stack consists of stripes which are layered
+over a runway which is layered over the ground. The bottommost
+layer is called the "base" while the other layers are called "decals".
+When using certain hardware mechanisms (\f3\%PFDECAL_BASE_STENCIL\fP)
+to implement pfLayers, the "base" is special because it defines
+the depth values which are used to determine pfLayer visibility with
+respect to other scene geometry and which are written to the depth buffer.
+
+\f3\%pfNewLayer\fP creates and returns a handle to a pfLayer.  Like
+other pfNodes, pfLayers are always allocated from shared
+memory and can be deleted using \f3\%pfDelete\fP.
+
+\f3\%pfGetLayerClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfLayer\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfGetLayerClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking \f3\%pfGetType\fP on any instance of class
+\f3\%pfLayer\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use \f3\%pfIsOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+Since pfLayer is derived from pfGroup, pfGroup API may be used to
+manipulate its child list.  OpenGL Performer considers child 0 to be the
+base geometry and children 1 through N-1 to be decals.  Decals are
+rendered in order such that decal[i+1] is drawn atop decal[i]. In other
+words, decal[i+1] has visual priority over decal[i] even though they
+are coplanar.
+\f3\%pfLayerBase\fP and \f3\%pfLayerDecal\fP are convenience routines for
+setting the base and decal children of \f2layer\fP in the common case
+where there is only one decal child.  \f3\%pfGetLayerBase\fP and
+\f3\%pfGetLayerDecal\fP return the base and first child of \f2layer\fP.
+
+The \f2mode\fP argument to \f3\%pfLayerMode\fP specifies which hardware
+mechanism to use and is one of:
+.RS
+.TP 5
+\f3\%PFDECAL_BASE_DISPLACE\fP
+Use slope-based polygon displacement to slightly displace the depth values
+of decal geometry closer to the eye so they have visual priority. Each
+decal is displaced more than its predecessor to properly resolve priority between
+decals. The maximum number of decals is 8.
+.TP
+\f3\%PFDECAL_BASE_DISPLACE\fP | \f3\%PFDECAL_LAYER_OFFSET\fP
+Use slope-based polygon displacement to slightly displace the depth values
+of decal geometry closer to the eye so they have visual priority.
+In addition, decal geometry is offset a constant amount to eliminate
+anomalies caused by geometry which is nearly perpendicular to the view.
+Each decal is displaced and offset more than its predecessor to
+properly resolve priority between decals. The maximum number of decals is 8.
+.TP
+\f3\%PFDECAL_BASE_STENCIL\fP
+Use the stencil-buffer logic to determine visibility of decal geometry.
+There is no limit to the number of decals.
+.TP
+\f3\%PFDECAL_BASE_FAST\fP
+Use a decaling mechanism appropriate to the hardware that produces the
+fastest, but not necessarily the highest quality, decaling.
+.TP
+\f3\%PFDECAL_BASE_HIGH_QUALITY\fP
+Use a decaling mechanism appropriate to the hardware that produces the
+highest quality, but not necessarily the fastest, decaling.
+.RE
+
+The decal mode may also include the \f3\%PFDECAL_PLANE\fP token OR-ed with one of the above tokens
+which will enable the use of the decal reference plane
+(set with \f3\%pfLayerPlane\fP).
+This can offer much higher quality of \f3\%PFDECAL_BASE_DISPLACE\fP type layers.
+
+The default layer mode is \f3\%PFDECAL_BASE_FAST\fP.
+\f3\%pfGetLayerMode\fP returns the mode of \f2layer\fP.
+
+The different pfLayer modes offer quality-feature tradeoffs
+listed in the table below:
+
+.TS
+center tab($);
+C | C | C | C
+L | L | L | L.
+$\f3\%DISPLACE\fP$\f3\%STENCIL\fP$\f3\%(DISPLACE | OFFSET)\fP
+_
+Quality$medium$high$high
+Sorting$enabled$disabled$enabled
+Coplanarity$not required$required$not required
+Multipass$ok$not ok$ok
+Containment$not required$required$not required
+.TE
+
+The \f3\%STENCIL\fP mechanism offers the best image quality but at a
+performance cost since the base and layer geometry must be rendered in
+order, obviating any benefits of sorting by graphics state offered by
+\f3\%pfChanBinSort\fP. When multisampling on
+RealityEngine, this mechanism
+also significantly reduces pixel fill performance.
+The performance impact is not as severe in InfiniteReality systems.
+An additional
+constraint is that \f3\%STENCIL\fPed layers must be coplanar or decal
+geometry may incorrectly show through base geometry. A subtle but
+important issue with \f3\%STENCIL\fPed layers is that they are unsuitable
+for multipass renderings (projected textures) since multiple surfaces
+are visible at a given pixel.  For proper results, each layer in the
+"stack" must be completely contained within the boundaries of the
+base geometry.
+
+The \f3\%DISPLACE\fP mechanism offers the best performance since layers can
+be sorted by graphics state, because the displace call itself is
+usually faster than other mode changes, and because there is no pixel
+fill rate penalty when it is in use. The \f3\%OFFSET\fP mechanism adds a
+constant offset to the decal geometry. This mode can be very expensive
+(RealityEngine) so when using it the database should be sorted with
+\f3\%PFSTATE_DECAL\fP as the first sorting key
+(see \f3\%pfChanBinSort\fP).  Both \f3\%DISPLACE\fP
+mechanisms do not require that geometry within a single layer be
+coplanar and also produce a single visible surface at each pixel for
+multipass renderings. The main disadvantage is that decal geometry may
+incorrectly poke through other geometry due to the displacement of the
+decal geometry. Another disadvantage is that the maximum number of
+decals is 8.
+
+The performance differences between \f3\%STENCIL\fP and \f3\%DISPLACE\fP modes
+are hardware-dependent so some experimentation and benchmarking is
+required to determine the most suitable method for your application.
+
+\f3\%pfLayerPlane\fP sets a reference plane to be
+used for all geometry under the pfLayer node.
+\f3\%pfGetLayerPlane\fP returns the reference plane,
+or NULL if no such plane is set on the pfLayer.
+
+.SH NOTES
+
+Using \f3\%PFDECAL_BASE_STENCIL\fP for pfLayer nodes requires several
+steps for proper operation. First, the graphics hardware must
+support stencil plane rendering. Secondly, the graphics context must
+be configured with at least one stencil plane, and the lowest order
+bit of the allocated stencil planes be reserved for OpenGL Performer
+use.  \f3\%pfInitGfx\fP configures the graphics context in just this way.
+
+The use of displacements for rendering coplanar geometry can cause
+visual artifacts such as decals "Z fighting" or "flimmering" when
+viewed perpendicularly, and the "punching through" of decals that
+should mask base geometry when both are viewed obliquely.  The former
+artifact can be eliminated by specifying \f3\%PFDECAL_BASE_DISPLACE\fP |
+\f3\%PFDECAL_LAYER_OFFSET\fP as the layer mode. Subtle details of this
+rendering mode are described in the \f3\%pfDecal\fP man page.
+If unacceptable artifacts still persist, the database should be
+modified to eliminate the need for coplanar rendering or
+\f3\%PFDECAL_BASE_HIGH_QUALITY\fP should be used.
+
+When using \f3\%PFDECAL_LAYER_OFFSET\fP, the minimum depth buffer range
+set with \f3\%lsetdepth\fP must be incremented an extra 1024 * max layers
+so the negative displacement of the layers does not wrap.
+\f3\%pfInitGfx\fP does this automatically.
+.SH BUGS
+
+OpenGL Performer properly renders coplanar geometry only on machines that have
+a hardware stencil buffer allocated or which support displaced polygon
+rendering.
+.SH SEE ALSO
+pfChanBinSort,
+pfDecal,
+pfGroup,
+pfInitGfx,
+pfLookupNode,
+pfNode,
+pfDelete

@@ -1,0 +1,20 @@
+ic_version1.0
+#
+# Used explicit filename parameters here
+#
+ext_format PFTEX_PACK_8
+int_format PFTEX_RGB_8
+img_format PFTEX_RGB
+virt_size 2048	2048	1
+cache_size 4	4	1
+valid_region 512	512	1
+tile_size 512	512	1
+tile_base $(PFCLIPDATA)hl
+tile_format %s%s.%d.r%03d.c%03d.raw888
+num_tile_params 5
+tile_params
+PFIMAGECACHE_TILE_FILENAMEARG_STREAMSERVERNAME
+PFIMAGECACHE_TILE_FILENAMEARG_CACHENAME
+PFIMAGECACHE_TILE_FILENAMEARG_VSIZE_S
+PFIMAGECACHE_TILE_FILENAMEARG_TILENUM_T
+PFIMAGECACHE_TILE_FILENAMEARG_TILENUM_S

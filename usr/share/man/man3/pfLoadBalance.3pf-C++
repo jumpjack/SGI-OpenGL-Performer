@@ -1,0 +1,299 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfLoadBalance" "3pf"
+.SH NAME
+.upperok
+.B setLoad,
+.B getLoad,
+.B balance,
+.B getWork,
+.B setVal,
+.B getVal,
+.B setNumActive,
+.B return
+\- 
+Set and get pfLoadBalance definition parameters.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'int\ \ \ getNumAct\ \ \ 'u
+void
+\f3\%setLoad\fP(int\ index,
+'in +2
+'ll -2
+float\ load)\ {newLoad[index]\ =\ load;\ };
+.in
+.ll
+.nf
+.fi
+.TP
+float
+\f3\%getLoad\fP(int\ index)\ {return\ newLoad[index];\ };
+.nf
+.fi
+.TP
+void
+\f3\%balance\fP(void);
+.nf
+.fi
+.TP
+float
+\f3\%getWork\fP(int\ index)
+.nf
+.fi
+.TP
+void
+\f3\%setVal\fP(int\ what,
+'in +2
+'ll -2
+float\ val);
+.in
+.ll
+.nf
+.fi
+.TP
+float
+\f3\%getVal\fP(int\ what);
+.nf
+.fi
+.TP
+void
+\f3\%setNumActive\fP(int\ num)\ {\ numActive\ =\ num;\ }
+.nf
+.fi
+.TP
+int   getNumActive(void) {
+\f3\%return\fP(numActive);\ }
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfLoadBalance\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfLoadBalance\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfLoadBalance\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+
+pfLoadBalance encapsulates an algorithm for distributing any incoming
+workload among multiple servants. pfLoadBalance maintains history
+information about:
+
+Workload distribution among servants.
+The time it took each servant to complete its workload allocation.
+
+Based on this information, pfLoadBalance computes a new workload
+distribution to minimize the time needed for completing the input workload.
+
+The provided implementation keeps track of a single frame of history.
+Subclasses of pfLoadBalance could track history information through multiple
+frames. Using multiple frames they can compute the rate of change in
+work-allocation : work-load ratio.
+
+The provided implementation tries to smoothen the transition as workload
+allocation changes for each servant.  Subclasses of pfLoadBalance could
+also change the smoothening factors to match the rate of change in
+workload between consecutive frames.
+
+Typical use from pfCompositor would be something along the lines of
+the following:
+
+setNumActive() /* set the number of servants to balance this frame */
+
+.Ex
+.nf
+
+foreach child
+   setLoad()  /* tell the load balancer what the
+               * current load is on the child */
+end
+
+balance()
+
+foreach child
+    getWork() /* get the percentage of the work
+               * this child should perform */
+end
+.Ee
+.fi
+.na
+
+
+
+\f3\%pfLoadBalance::setLoad()\fP sets what the
+load is on a specified servant.  This is the load that'll be used during
+the load balancing calculations in \f3\%balance()\fP.
+
+\f3\%pfLoadBalance::getLoad()\fP returns the
+load that was set by \f3\%pfLoadBalance::setLoad()\fP
+for a specified servant.
+
+\f3\%pfLoadBalance::balance()\fP takes the
+new load values specified by
+\f3\%pfLoadBalance::setLoad()\fP and figures out
+the desired work load for each servant.  Then
+\f3\%pfLoadBalance::balance()\fP takes the the
+load coefficient (PFLOAD_COEFF) into account while calculating what the
+percentage of the work load this servant should perform.
+
+\f3\%pfLoadBalance::getWork()\fP returns the
+percentage of work (a value from 0 to 1) to be done by the specified servant.
+
+\f3\%pfLoadBalance::setVal()\fP and
+\f3\%pfLoadBalance::getVal()\fP
+currently accept PFLOAD_COEFF as an argument.  The value of PFLOAD_COEFF
+determines how fast or how slow the balancer transitions from the current
+work load to the desired work load.
+
+\f3\%pfLoadBalance::setNumActive()\fP and
+\f3\%pfLoadBalance::getNumActive()\fP set
+and get the number of servants to balance.
+
+.SH SEE ALSO
+pfCompositor

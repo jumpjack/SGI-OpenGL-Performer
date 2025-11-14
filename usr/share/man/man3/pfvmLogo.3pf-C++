@@ -1,0 +1,445 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfvmLogo" "3pf"
+.SH NAME
+.upperok
+.B pfvmLogo
+\- 
+Logo module for pfvViewer
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'\\ \ \ \ 'u
+#include <Performer/pfvm/pfvmLogo.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfvmLogo::pfvmLogo\fP(pfvXmlNode*\ xml=NULL);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfvmLogo\fP is
+derived from the parent class \f3\%pfvModule\fP,
+so each of these member functions of
+class \f3\%pfvModule\fP
+are also directly usable with objects
+of class \f3\%pfvmLogo\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfvModule\fP.
+
+.PD 0
+.TP \w'virtual\ void\ \ \ 'u
+int
+\f3\%pfvModule::getScope\fP();
+.PD 0
+.TP
+int
+\f3\%pfvModule::getScopeIndex\fP();
+.PD 0
+.TP
+pfvObject*
+\f3\%pfvModule::getScopeTarget\fP();
+.PD 0
+.TP
+int
+\f3\%pfvModule::autoScope\fP(\ int*scopeIndex\ );
+.PD 0
+.TP
+void
+\f3\%pfvModule::bindCallback\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfvModule::unbindCallback\fP(int\ which);
+.PD 0
+.TP
+int
+\f3\%pfvModule::getCBMask\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preConfig\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postConfig\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::enterView\fP(pfvView*v);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::exitView\fP(pfvView*v);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::enterWorld\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::exitWorld\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::sync\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::frame\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preCull\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postCull\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preDraw\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postDraw\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::overlay\fP(pfvDispChan*chan);
+.PD 0
+.TP
+int
+\f3\%pfvModule::bindKeys\fP(char*keys);
+.PD 0
+.TP
+int
+\f3\%pfvModule::unbindKeys\fP(char*keys)
+.PD 0
+.TP
+char*
+\f3\%pfvModule::getEventMask\fP()
+.PD 0
+.TP
+void
+\f3\%pfvModule::setEventMask\fP(char*\ str);
+.PD 0
+.TP
+virtual int
+\f3\%pfvModule::handleEvent\fP(int\ evType,
+'in +2
+'ll -2
+char\ key);
+.in
+.ll
+.PD 0
+.TP
+uint64_t
+\f3\%pfvModule::getViewMask\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfvModule\fP is itself derived from
+the parent class \f3\%pfvobject\fP, objects
+of class \f3\%pfvmLogo\fP can also be used
+with these functions designed for
+objects of class \f3\%pfvobject\fP.
+
+.PD 0
+.TP \w'virtual\ int\ \ \ 'u
+virtual int
+\f3\%pfvObject::parseXml\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+virtual int
+\f3\%pfvObject::setXmlField\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+char*
+\f3\%pfvObject::getName\fP();
+.PD 0
+.TP
+void
+\f3\%pfvObject::setName\fP(char*_name);
+
+.PD
+.PP
+Since the class
+\f3\%pfvobject\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfvmLogo\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfvmLogo\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+
+pfvmLogo is a module for displaying one or more overlay images in pfvViewer
+applications.
+
+Currently, pfvmLogo can only be configured through XML tokens.
+A number of <logo> tags can be defined, each corresponding to an
+independent overlay image, as illustrated below:
+
+.Ex
+.nf
+
+========
+\f3\%XML tags\fP
+========
+.Ee
+.fi
+.na
+
+
+.Ex
+.nf
+
+    <module>
+        <class>pfvmLogo</class>
+        <data>
+            <logo>
+                ...
+                parameters
+                ...
+            </logo>
+            <logo>
+                ...
+                parameters
+                ...
+            </logo>
+            ...
+        </data>
+    </module>
+.Ee
+.fi
+.na
+
+
+where \f3\%parameters\fP is one or more of the following:
+
+\f3\%<TexName>\fPstring\f3\%</TexName>\fP where \f3\%string\fP is the name of the file
+containing the texture image that will be displayed in overlay.
+
+\f3\%<Pos>\fPfloat,float,float,float\f3\%</Pos>\fP
+takes four floats representing the position in which logo will be rendered (left, right, bottom and top respectively).
+By default the range is 0 to 1.
+
+\f3\%<TexCoords>\fPfloat,float,float,float\f3\%</TexCoords>\fP
+takes four floats representing the region of the texture image that will be rendered
+(left, right, bottom and top respectively). By default the range is 0 to 1, causing the whole image to be rendered.
+See man glTexCoord2f for more info.
+
+\f3\%<Color>\fPfloat,float,float,float\f3\%</Color>\fP
+Takes four floats representing r,g,b,a respectively.
+This color modulates the color of the image.
+See man glColor4f for more info.
+
+.Ex
+.nf
+
+Example:
+    <module>
+        <class>pfvmLogo</class>
+        <data>
+            <logo>
+                <!-- specify the file -->
+                <TexName>/usr/share/Performer/data/perfbann.rgb</TexName>
+
+                <!-- cut out the picture on the right side of the logo -->
+                <TexCoords>0.0,0.7,0.0,1.0</TexCoords>
+
+                <!-- position in the upper right -->
+                <Pos>0.4,1.0.0.8,1.0</Pos>
+
+                <!-- make it half translucent-->
+                <Color>1.0,1.0,1.0,0.5</Color>
+            </logo>
+        </data>
+    </module>
+.Ee
+.fi
+.na
+
+
+.Ex
+.nf
+
+=======
+\f3\%Scoping\fP
+=======
+.Ee
+.fi
+.na
+
+A pfvmLogo module can be scoped globally, to a single view, or
+to a single world.
+
+If scoped globally, pfvmLogo module will render its overlay image(s)
+on all channels.
+
+If scoped to a view, pfvmLogo module will render its overlay image(s)
+only on channels belonging to its target-view. Note that the pfvmLogo
+module renders images in its overlay callback, in view-normalized
+coordinates. See man page for pfvDispChan::setViewRange for more details.
+
+If scoped to a world, pfvmLogo module will render its overlay image(s)
+on all channels belonging to pfvViews that are viewing module's target
+world.
+
+.SH NOTES
+
+The source code for the pfvmLogo Module is provided and can be
+found in /usr/share/Performer/src/pguide/libpfv/viewer/modules/pfvmLogo
+
+For examples of pfvViewer XML configuration files, look at the sample .pfv
+files in /usr/share/Performer/config.
+
+.SH SEE ALSO
+pfvModule,
+pfvViewer,
+pfvXml

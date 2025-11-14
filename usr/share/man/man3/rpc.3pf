@@ -1,0 +1,193 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "rpc" "3pf"
+.SH NAME
+.upperok
+.B pfdLoadFile_rpc,
+.B pfdConverterMode_rpc,
+.B pfdGetConverterMode_rpc,
+.B pfdConverterVal_rpc,
+.B pfdGetConverterVal_rpc,
+.B pfdConverterAttr_rpc,
+.B pfdGetConverterAttr_rpc
+\- 
+Utilities for loading ArchVision's \f3\%rpc\fP files in Performer
+applications.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfNode*\ \ \ 'u
+#include <Performer/pfdb/pfrpc.h>
+.nf
+.fi
+.TP
+pfNode*
+\f3\%pfdLoadFile_rpc\fP(const\ char\ *fileName);
+.nf
+.fi
+.TP
+void
+\f3\%pfdConverterMode_rpc\fP(int\ mode,
+'in +2
+'ll -2
+int\ value);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfdGetConverterMode_rpc\fP(int\ mode);
+.nf
+.fi
+.TP
+void
+\f3\%pfdConverterVal_rpc\fP(int\ which,
+'in +2
+'ll -2
+float\ value);
+.in
+.ll
+.nf
+.fi
+.TP
+float
+\f3\%pfdGetConverterVal_rpc\fP(int\ which);
+.nf
+.fi
+.TP
+void
+\f3\%pfdConverterAttr_rpc\fP(int\ which,
+'in +2
+'ll -2
+void\ *attr);
+.in
+.ll
+.nf
+.fi
+.TP
+void*
+\f3\%pfdGetConverterAttr_rpc\fP(int\ which);
+.fi
+.SH DESCRIPTION
+
+
+\f3\%pfdLoadFile_rpc\fP loads in images from an ArchVision's rpc file.
+If no path to the file is given, the directories
+in the active Performer file search path (see \f3\%pfFilePath\fP) are
+scanned for the given filename.
+The images represent views of an object from a set of directions around the
+object. If user provides an existing pfIBRnode the images are loaded
+into a pfIBRtextue of the node. Otherwise, the function creates a
+new pfIBRnode with a single pfGeoSet and a pfIBRtexture containing the
+images. In the case of the new content with meshes, the pfGeoSet contains
+the mesh, which becomes the proxy in the pfIBRnode.
+\f3\%pfdLoadFile_rpc\fP may only be called
+after \f3\%pfConfig\fP.
+
+
+\f3\%pfdConverterMode_rpc\fP, \f3\%pfdGetConverterMode_rpc\fP,
+\f3\%pfdConverterVal_rpc\fP, \f3\%pfdGetConverterVal_rpc\fP
+\f3\%pfdConverterAttr_rpc\fP, and \f3\%pfdGetConverterAttr_rpc\fP
+allow the user to access and alter the modes, values, and attributes of
+the \f3\%rpc\fP loader.
+
+The \f3\%rpc\fP converter modes are:
+.RS
+.TP 5
+\f3\%PFRPC_USE_USER_IBRNODE\fP
+By default the loader creates a pfIBRnode with a single pfGeoSet and
+a pfIBRtexture that contains the loaded images. If this mode is set
+to \f3\%PF_ON\fP and the user supplies a pfIBRnode using \f3\%pfdConverterAttr_rpc\fP
+the images are loaded into the pfIBRtexture of that node.
+.RE
+
+The \f3\%rpc\fP converter values are:
+.RS
+.TP 5
+\f3\%PFRPC_SKIP_TEXTURES\fP
+ArchVision's \f3\%rpc\fP files often contain hundreds of images. A pfIBRtexture
+containing so many images would be too large. This parameter allows the
+user to skip every \f2n\fP images. The default is set to 2. If you want to
+use all images in the file set it to 0.
+.TP
+\f3\%PFRPC_CROP_LEFT\fP
+Crops the loaded images by the specified number of pixels on the left.
+.TP
+\f3\%PFRPC_CROP_RIGHT\fP
+Crops the loaded images by the specified number of pixels on the right.
+Please note that the resulting image width should be a power of 2.
+.TP
+\f3\%PFRPC_CROP_TOP\fP
+Crops the loaded images by the specified number of pixels on the top.
+.TP
+\f3\%PFRPC_CROP_BOTTOM\fP
+Crops the loaded images by the specified number of pixels on the bottom.
+Please note that the resulting image height should be a power of 2.
+.TP
+\f3\%PFRPC_SCALE_WIDTH\fP
+Scales the billboard width in case of pfIBRnode without proxy.
+.TP
+\f3\%PFRPC_SCALE_HEIGHT\fP
+Scales the billboard height in case of pfIBRnode without proxy.
+.TP
+\f3\%PFRPC_NEAREST\fP
+Sets flag PFIBR_NEAREST on the pfIBRnode created by the loader.
+.TP
+\f3\%PFRPC_USE_NEAREST_RING\fP
+In case of content with proxy and having more than one ring of views
+this flag will force mode, in which views are selected from the nearest
+ring, not blended between two nearest rings.
+.TP
+\f3\%PFRPC_COMBINED_TEXTURE_SIZE\fP
+If this value is set textures are combined into a square texture of the
+given size (should be a power of 2). By default, if the texture size is
+not a power of two textures are combined into a texture of size 2048x2048.
+If the texture size is power of two textures are not combined into a bigger
+texture unless the value PFRPC_COMBINED_TEXTURE_SIZE is explicitly specified.
+You can also set it to 0 to disable combining.
+.RE
+
+
+The \f3\%rpc\fP converter attributes are:
+.RS
+.TP 5
+\f3\%PFRPC_USER_IBRNODE\fP
+Allows the user to specify a pfIBRnode. The images from the \f3\%rpc\fP file
+are loaded into the pfIBRtexture of the node.
+.TP 5
+\f3\%PFRPC_RING_FILE\fP
+Allows the user to specify path to ring files that define the rings of
+views in case of content with proxy. There is one file for each component
+of the input rpc file, indexed by extension .0, .1, .2, etc. Each line of
+the ring file contains the angle of the ring from the horizon and the number
+of views in that ring. If no ring file is specified, by default each
+component has only one ring of 16 views at horizontal angle 0.
+.RE
+
+The value of \f3\%PFRPC_SKIP_TEXTURES\fP, \f3\%PFRPC_SCALE_WIDTH\fP,
+\f3\%PFRPC_FLIP_TEXTURES\fP, \f3\%PFRPC_NEAREST\fP, \f3\%PFRPC_USE_NEAREST_RING\fP,
+\f3\%PFRPC_COMBINED_TEXTURE_SIZE\fP, and \f3\%PFRPC_RING_FILE\fP can be also
+set using an environment variable of the same name
+(\f3\%PFRPC_SKIP_TEXTURES\fP etc.). Thus it is possible to affect the
+loading of the files without necessity of changing your application.
+
+Two sample \f3\%rpc\fP files can be found in directory
+/usr/share/Performer/data/rpc. You can download other files from Archvision's
+web page at www.archvision.com.
+
+.SH NOTES
+
+The loader is using a relatively slow third-party routine for decompressing
+images. For fast load time you may want to convert your \f3\%rpc\fP files
+into \f3\%pfb\fP files using \f3\%pfconv\fP.
+
+The libpfdb source code, object code and documentation are provided
+as unsupported software.  Routines are subject to change in future
+releases.
+
+.SH SEE ALSO
+pfdLoadFile(3pf),
+pfIBRnode(3pf),
+pfIBRtexture(3pf),
+rpc(5pf)

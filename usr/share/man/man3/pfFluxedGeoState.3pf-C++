@@ -1,0 +1,397 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfFluxedGeoState" "3pf"
+.SH NAME
+.upperok
+.B pfFluxedGeoState
+\- 
+Multibuffered wrapper for pfGeoState
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'void*\ \ \ 'u
+#include <Performer/pr/pfFluxedStates.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfFluxedGeoState::pfFluxedGeoState\fP();
+.nf
+.fi
+.TP
+\ 
+\f3\%pfFluxedGeoState::~pfFluxedGeoState\fP();
+.nf
+.fi
+.TP
+void*
+\f3\%pfFluxedGeoState::getWriteableAttr\fP(uint64_t\ attr);
+.nf
+.fi
+.TP
+void*
+\f3\%pfFluxedGeoState::getWriteableMultiAttr\fP(uint64_t\ attr,
+'in +2
+'ll -2
+int\ index);
+.in
+.ll
+.nf
+.fi
+.TP
+void*
+\f3\%pfFluxedGeoState::getAttr\fP(uint64_t\ attr);
+.nf
+.fi
+.TP
+void*
+\f3\%pfFluxedGeoState::getMultiAttr\fP(uint64_t\ attr,
+'in +2
+'ll -2
+int\ index);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFluxedGeoState::writeComplete\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfFluxedGeoState::setMode\fP(uint64_t\ mode,
+'in +2
+'ll -2
+int\ val);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfFluxedGeoState::getMode\fP(uint64_t\ mode);
+.nf
+.fi
+.TP
+void
+\f3\%pfFluxedGeoState::setVal\fP(uint64_t\ gsval,
+'in +2
+'ll -2
+float\ val);
+.in
+.ll
+.nf
+.fi
+.TP
+float
+\f3\%pfFluxedGeoState::getVal\fP(uint64_t\ gsval);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfFluxedGeoState\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfFluxedGeoState\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+void\ *arena);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfFluxedGeoState\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+
+\f3\%pfFluxedGeoState\fP is a utility class which allows for multi-process
+safe state changes in dynamic \f3\%pfShader\fP
+passes. \f3\%pfFluxedGeoState\fP uses \f3\%pfFlux\fP as its synchronization
+mechanism, so the api is similar.
+
+\f3\%pfFluxedGeoState::getWriteableAttr\fP
+is used to request a writeable attribute from the
+\f3\%pfFluxedGeoState\fP. On a \f3\%pfGeoState\fP, one normally creates an
+attribute and sets it via
+\f3\%pfGeoState::setAttr\fP. This means of setting
+attributes is not possible on \f3\%pfFluxedGeoState\fP since Performer
+must do some extra internal book-keeping to make sure state changes
+are frame
+synchronous. \f3\%pfFluxedGeoState::getWriteableAttr\fP
+will allocate an attribute if it does not exist on the
+\f3\%pfFluxedGeoState\fP or return the existing one. Once changes to the
+attribute are complete, it is necessary to call
+\f3\%pfFluxedGeoState::writeComplete\fP to
+commit the changes. The attributes supported by this function are the same as those of \f3\%pfGeoState::setAttr\fP:
+.PP
+.RS
+\f3\%PFSTATE_FRONTMTL\fP
+.br
+\f3\%PFSTATE_BACKMTL\fP
+.br
+\f3\%PFSTATE_TEXTURE\fP
+.br
+\f3\%PFSTATE_TEXENV\fP
+.br
+\f3\%PFSTATE_FOG\fP
+.br
+\f3\%PFSTATE_LIGHTMODEL\fP
+.br
+\f3\%PFSTATE_LIGHTS\fP
+.br
+\f3\%PFSTATE_COLORTABLE\fP
+.br
+\f3\%PFSTATE_HIGHLIGHT\fP
+.br
+\f3\%PFSTATE_LPOINTSTATE\fP
+.br
+\f3\%PFSTATE_TEXGEN\fP
+.br
+\f3\%PFSTATE_TEXLOD\fP
+.br
+\f3\%PFSTATE_TEXMAT\fP
+.br
+\f3\%PFSTATE_DECALPLANE\fP
+.br
+\f3\%PFSTATE_COMBINER\fP
+.br
+\f3\%PFSTATE_ENVTXPROG\fP
+.br
+\f3\%PFSTATE_ENFRAGPROG\fP
+.br
+\f3\%PFSTATE_SHADPROG\fP
+.RE
+
+\f3\%pfFluxedGeoState::getWriteableMultiAttr\fP
+is used to get a writeable multi-attribute. The behavior is the same
+as for
+\f3\%pfFluxedGeoState::getWriteableAttr\fP. \f2index\fP
+specifies which element of the multi-attribute to return. Currently,
+the only multi-attributes that performer supports are related to
+multi-texturing, so \f2attr\fP must be one of:
+
+.PP
+.RS
+\f3\%PFSTATE_TEXTURE\fP
+.br
+\f3\%PFSTATE_TEXENV\fP
+.br
+\f3\%PFSTATE_TEXGEN\fP
+.br
+\f3\%PFSTATE_TEXLOD\fP
+.br
+\f3\%PFSTATE_TEXMAT\fP
+.RE
+
+
+\f3\%pfFluxedGeoState::getAttr\fP and
+\f3\%pfFluxedGeoState::getMultiAttr\fP are used
+to retrieve pointers to read-only attributes. These attributes should
+not be modified since Performer can not keep track of the changes.
+\f3\%pfFluxedGeoState::getAttr\fP and
+\f3\%pfFluxedGeoState::getMultiAttr\fP support the same attribute types as
+\f3\%pfFluxedGeoState::getWriteableAttr\fP and
+\f3\%pfFluxedGeoState::getWriteableMultiAttr\fP.
+
+
+\f3\%pfFluxedGeoState::setMode\fP and
+\f3\%pfFluxedGeoState::getMode\fP are used to set and get the modes on this \f3\%pfFluxedGeoState\fP. The supported modes are the same as those of \f3\%pfGeoState\fP:
+.PP
+.RS
+\f3\%PFSTATE_TRANSPARENCY\fP
+.br
+\f3\%PFSTATE_ANTIALIAS\fP
+.br
+\f3\%PFSTATE_DECAL\fP
+.br
+\f3\%PFSTATE_ALPHAFUNC\fP
+.br
+\f3\%PFSTATE_ENLIGHTING\fP
+.br
+\f3\%PFSTATE_ENTEXTURE\fP
+.br
+\f3\%PFSTATE_ENFOG\fP
+.br
+\f3\%PFSTATE_CULLFACE\fP
+.br
+\f3\%PFSTATE_ENWIREFRAME\fP
+.br
+\f3\%PFSTATE_ENCOLORTABLE\fP
+.br
+\f3\%PFSTATE_ENHIGHLIGHTING\fP
+.br
+\f3\%PFSTATE_ENLPOINTSTATE\fP
+.br
+\f3\%PFSTATE_ENTEXGEN\fP
+.br
+\f3\%PFSTATE_ENTEXLOD\fP
+.br
+\f3\%PFSTATE_ENTEXMAT\fP
+.br
+\f3\%PFSTATE_ENCOMBINER\fP
+.br
+\f3\%PFSTATE_ENVTXPROG\fP
+.br
+\f3\%PFSTATE_ENFRAGPROG\fP
+.br
+\f3\%PFSTATE_ENSHADPROG\fP
+.RE
+
+\f3\%pfFluxedGeoState::setVal\fP and
+\f3\%pfFluxedGeoState::getVal\fP are used to set and get this \f3\%pfFluxedGeoState\fP's values. The supported values are the same as for \f3\%pfGeoState\fP:
+.RS
+\f3\%PFSTATE_ALPHAREF\fP
+.RE
+
+.SH SEE ALSO
+pfGeoState,
+pfFluxedFBState,
+pfShader

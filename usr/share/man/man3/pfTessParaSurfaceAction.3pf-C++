@@ -1,0 +1,386 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfTessParaSurfaceAction" "3pf"
+.SH NAME
+.upperok
+.B pfTessParaSurfaceAction
+\- 
+General trimmed parametric surface tessellation.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType\ *\ \ \ 'u
+#include <Performer/pf/pfTessParaSurfaceAction.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfTessParaSurfaceAction::pfTessParaSurfaceAction\fP();
+.nf
+.fi
+.TP
+static pfType *
+\f3\%pfTessParaSurfaceAction::getClassType\fP(void);
+.nf
+.fi
+.TP
+\ 
+\f3\%pfTessParaSurfaceAction::pfTessParaSurfaceAction\fP();
+.nf
+.fi
+.TP
+\ 
+\f3\%pfTessParaSurfaceAction::pfTessParaSurfaceAction\fP(pfReal\ chordalDevTol,
+'in +2
+'ll -2
+pfBool\ scaleTolByCurvature,
+int\ samples);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfTessParaSurfaceAction::setChordalDevTol\fP(pfReal\ devTol);
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfTessParaSurfaceAction::getChordalDevTol\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfTessParaSurfaceAction::setScaleTolByCurvature\fP(const\ pfReal\ scaleTolByCurvature);
+.nf
+.fi
+.TP
+pfBool
+\f3\%pfTessParaSurfaceAction::getScaleTolByCurvature\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfTessParaSurfaceAction::setSampling\fP(const\ int\ samples);
+.nf
+.fi
+.TP
+int
+\f3\%pfTessParaSurfaceAction::getSampling\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfTessParaSurfaceAction::setNonUniformSampling\fP(const\ pfBool\ uniformSamplingFlag);
+.nf
+.fi
+.TP
+pfBool
+\f3\%pfTessParaSurfaceAction::getNonUniformSampling\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfTessParaSurfaceAction::setGenUVCoordinates\fP(const\ pfBool\ genUVCoordinates);
+.nf
+.fi
+.TP
+pfBool
+\f3\%pfTessParaSurfaceAction::getGenUVCoordinates\fP();
+.nf
+.fi
+.TP
+static void
+\f3\%pfTessParaSurfaceAction::tessellate\fP(pfTessParaSurfaceAction\ *action,
+'in +2
+'ll -2
+pfObject\ *object);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfTessParaSurfaceAction::tessellator\fP(pfParaSurface\ *sur);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfTessParaSurfaceAction\fP is
+derived from the parent class \f3\%pfTessellateAction\fP,
+so each of these member functions of
+class \f3\%pfTessellateAction\fP
+are also directly usable with objects
+of class \f3\%pfTessParaSurfaceAction\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfTessellateAction\fP.
+
+.PD 0
+.TP \w'pfTopo\ *\ \ \ 'u
+int
+\f3\%pfTessellateAction::getTriStripCount\fP();
+.PD 0
+.TP
+int
+\f3\%pfTessellateAction::getTriFanCount\fP();
+.PD 0
+.TP
+void
+\f3\%pfTessellateAction::setReverseTrimLoop\fP(pfBool\ enable);
+.PD 0
+.TP
+pfBool
+\f3\%pfTessellateAction::getReverseTrimLoop\fP();
+.PD 0
+.TP
+void
+\f3\%pfTessellateAction::setBuildTopoWhileTess\fP(pfBool\ buildTopoWhileTess);
+.PD 0
+.TP
+pfBool
+\f3\%pfTessellateAction::getBuildTopoWhileTess\fP();
+.PD 0
+.TP
+void
+\f3\%pfTessellateAction::setTopo\fP(pfTopo\ *topo);
+.PD 0
+.TP
+pfTopo *
+\f3\%pfTessellateAction::getTopo\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfTessellateAction\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfTessParaSurfaceAction\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfTessParaSurfaceAction\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+\f3\%pfTessParaSurfaceAction\fP contains a general
+trimmed parametric surface (\f3\%pfParaSurface\fP)
+tessellator (called generic tessellator). Members
+\f2chordalDevTol\fP,
+\f2samples\fP, and \f2scaleTolByCurvature\fP
+affect how the surface is tessellated. \f2chordalDevTol\fP
+controls the tessellation resolution. \f2samples\fP
+is the number of points to sample when tessellating a trim curve.
+These sampled points are decimated according to
+\f2chordalDevTol\fP.
+Member \f2scaleTolByCurvature\fP, if set to true, indicates that
+\f2chordalDevTol\fP is scaled by curvature.
+
+\f3\%new\fP(arena) allocates a pfTessParaSurfaceAction from the specified memory arena,
+or from the process heap if \f2arena\fP is NULL.  \f3\%new\fP allocates a
+pfTessParaSurfaceAction from the default memory arena (see \f3\%pfGetSharedArena\fP).
+Like other pfObjects, pfTessParaSurfaceActions cannot be created statically,
+automatically on the stack or in arrays.  pfTessParaSurfaceActions should be deleted
+with \f3\%pfDelete\fP rather than the delete operator.
+The default value for \f2chordalDevTol\fP is 0.0001, \f2scaleTolByCurvature\fP
+is set to false and \f2samples\fP is set to 100.
+
+\f3\%pfTessParaSurfaceAction::getClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfTessParaSurfaceAction\fP. the \f3\%pfType\fP* returned
+by \f3\%pfTessParaSurfaceAction::getClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking the
+virtual function \f3\%getType\fP on any instance of class
+\f3\%pfTessParaSurfaceAction\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use  the member
+function \f3\%isOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+
+\f3\%pfTessParaSurfaceAction::setChordalDevTol\fP sets \f2chordalDevTol\fP to \f2devTol\fP.
+
+\f3\%pfTessParaSurfaceAction::getChordalDevTol\fP returns \f2chordalDevTol\fP.
+
+\f3\%pfTessParaSurfaceAction::scaleTolByCurvature\fP sets \f2scaleTolByCurvature\fP to \f2scaleTolByCurvature\fP.
+
+\f3\%pfTessParaSurfaceAction::getScaleTolByCurvature\fP returns \f2scaleTolByCurvature\fP.
+
+\f3\%pfTessParaSurfaceAction::setSampling\fP sets \f2samples\fP to \f2samples\fP.
+
+\f3\%pfTessParaSurfaceAction::getSampling\fP returns \f2samples\fP.
+
+\f3\%pfTessParaSurfaceAction::setNonUniformSampling\fP sets \f2nonUniformTessFlag\fP.
+
+\f3\%pfTessParaSurfaceAction::getNonUniformSampling\fP returns \f2nonUniformTessFlag\fP.
+
+\f3\%pfTessParaSurfaceAction::genUVCoordinates\fP sets \f2genUVCoordinates\fP to \f2genUVCoordinates\fP.
+
+\f3\%pfTessParaSurfaceAction::getGenUVCoordinates\fP returns \f2genUVCoordinates\fP.
+
+\f3\%pfTessParaSurfaceActionTessellate\fP
+Casts \f2object\fP a pointer to  \f3\%pfParaSurface\fP, and \f2action\fP
+to a pointer to \f3\%pfTessParaSurfaceAction\fP.
+Then the method \f3\%tessellator\fP of \f2action\fP is applied
+to the parametric surface \f2object\fP. Function \f3\%tessellate\fP
+gets called when the user calls 'apply' which
+is a member function of the super class \f3\%pfTessellateAction\fP.
+
+If the flag for automatic tolology construction is on and the topology
+construction is incremental (see \f3\%pfTopo\fP), this function
+calls the topology construction function to build the topology for all
+the surfaces that have been loaded so far before calling the tessellator.
+\f3\%pfTessParaSurfaceActionTessellator\fP
+Takes a parametric surface, tessellates it, stores the results
+(triangle primitives) into one or more \f3\%pfGeoSet\fPs,
+and attaches the geoset to  its geometry list. It
+inherites a geometry list from its superclass
+\f3\%pfGeode\fP.
+
+
+
+.SH SEE ALSO
+pfRep,
+pfGeode,
+pfTopo,
+pfParaSurface,
+pfdTessellateGeometry,
+pfdClearTessellation,
+pfdBuildTopologyTravers

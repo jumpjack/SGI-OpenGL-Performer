@@ -1,0 +1,720 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfSubdivSurface" "3pf"
+.SH NAME
+.upperok
+.B pfNewSubdivSurface,
+.B pfGetSubdivSurfaceClassType,
+.B pfSubdivSurfaceFlags,
+.B pfGetSubdivSurfaceFlags,
+.B pfSubdivSurfaceVal,
+.B pfGetSubdivSurfaceVal,
+.B pfSubdivSurfaceMesh,
+.B pfGetSubdivSurfaceMesh,
+.B pfSubdivSurfaceUpdateControlMesh
+\- 
+Represents a subdivision surface.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfSubdivSurface*\ \ \ 'u
+#include <Performer/pf.h>
+.nf
+.fi
+.TP
+pfSubdivSurface*
+\f3\%pfNewSubdivSurface\fP(void\ *arena);
+.nf
+.fi
+.TP
+pfType*
+\f3\%pfGetSubdivSurfaceClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfSubdivSurfaceFlags\fP(pfSubdivSurface*\ subdivsurface,
+'in +2
+'ll -2
+int\ which,
+int\ value);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetSubdivSurfaceFlags\fP(pfSubdivSurface*\ subdivsurface,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSubdivSurfaceVal\fP(pfSubdivSurface*\ subdivsurface,
+'in +2
+'ll -2
+int\ which,
+float\ \ val);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetSubdivSurfaceVal\fP(pfSubdivSurface*\ subdivsurface,
+'in +2
+'ll -2
+int\ which,
+float\ *val);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSubdivSurfaceMesh\fP(pfSubdivSurface*\ subdivsurface,
+'in +2
+'ll -2
+pfMesh\ *mesh);
+.in
+.ll
+.nf
+.fi
+.TP
+pfMesh*
+\f3\%pfGetSubdivSurfaceMesh\fP(pfSubdivSurface*\ subdivsurface);
+.nf
+.fi
+.TP
+void
+\f3\%pfSubdivSurfaceUpdateControlMesh\fP(pfSubdivSurface*\ subdivsurface);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfSubdivSurface\fP is
+derived from the parent class \f3\%pfGeode\fP,
+so each of these member functions of
+class \f3\%pfGeode\fP
+are also directly usable with objects
+of class \f3\%pfSubdivSurface\fP.
+Casting an object of class \f3\%pfSubdivSurface\fP
+to an object of class \f3\%pfGeode\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfGeode\fP.
+
+.PD 0
+.TP \w'pfGeoSet\ *\ \ \ 'u
+int
+\f3\%pfAddGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfRemoveGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfInsertGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+int\ index,
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfReplaceGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ old,
+pfGeoSet*\ new);
+.in
+.ll
+.PD 0
+.TP
+pfGeoSet *
+\f3\%pfGetGSet\fP(const\ pfGeode*\ geode,
+'in +2
+'ll -2
+int\ index);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNumGSets\fP(const\ pfGeode*\ geode);
+
+.PD
+.PP
+Since the class
+\f3\%pfGeode\fP is itself derived from
+the parent class \f3\%pfNode\fP, objects
+of class \f3\%pfSubdivSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfNode\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfGroup *
+\f3\%pfGetParent\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNumParents\fP(const\ pfNode\ *node);
+.PD 0
+.TP
+void
+\f3\%pfNodeBSphere\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSphere\ *bsph,
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNodeBSphere\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSphere\ *bsph);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfClone\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfBufferClone\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode,
+pfBuffer\ *buf);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfFlatten\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNodeName\fP(pfNode\ *node,
+'in +2
+'ll -2
+const\ char\ *name);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetNodeName\fP(const\ pfNode\ *node);
+.PD 0
+.TP
+pfNode*
+\f3\%pfFindNode\fP(pfNode\ *node,
+'in +2
+'ll -2
+const\ char\ *pathName,
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfLookupNode\fP(const\ char\ *name,
+'in +2
+'ll -2
+pfType*\ type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNodeIsectSegs\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSegSet\ *segSet,
+pfHit\ **hits[]);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravMask\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ which,
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.PD 0
+.TP
+uint
+\f3\%pfGetNodeTravMask\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravFuncs\fP(pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+pfNodeTravFuncType\ pre,
+pfNodeTravFuncType\ post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetNodeTravFuncs\fP(const\ pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+pfNodeTravFuncType\ *pre,
+pfNodeTravFuncType\ *post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravData\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ which,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetNodeTravData\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravMode\fP(pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNodeTravMode\fP(const\ pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+int\ mode);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfNode\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfSubdivSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfSubdivSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH DESCRIPTION
+
+A pfSubdivSurface is used to define subdivision surfaces. A subdivision
+surface is specified by a control mesh consisting of a set of connected
+faces (usually triangles or quads). The control mesh is stored as a pfMesh.
+Before rendering the subdivision surface, each face is recursively subdivided
+into a finer mesh. For example, in case of Loop subdivision, each triangle
+is subdivided into 4 new triangles at each subdivision step.
+The positions of both original vertices and newly introduced vertices
+are determined based on the subdivision rules. Usually the position is
+a linear combination of the positions of the original vertices of the
+face and vertices of neighboring faces. The parameters of the linear
+combination are set in a such a way that the resulting mesh after a few
+subdivision steps smoothens out sharp edges. For example, if the control
+mesh is a tetrahedron after a few subdivision step we obtain an oval shape.
+Optionally, it is possible to mark selected edges not to be smooth.
+A great source of information on subdivision surfaces is the Siggraph 2000
+course on Subdivision for Modeling and Animation
+(http://mrl.nyu.edu/publications/subdiv-course2000/).
+
+\f3\%pfNewSubdivSurface\fP creates and returns a handle to a pfSubdivSurface.
+Like other pfNodes, pfSubdivSurfaces are always allocated from shared
+memory and can be deleted using \f3\%pfDelete\fP.
+
+To define a subdivision surface you have to specify its control mesh
+using a command \f3\%pfSubdivSurfaceMesh\fP.
+The mesh is stored as a pfMesh. A pfMesh is a data structure that
+stores the connectivity between individual faces of the mesh. For each
+vertex and face we can access neighboring vertices and faces, respectively.
+See pfMesh man page for more details.
+To create a pfMesh, we can either specify its faces and the connectivity
+one by one or use a function \f3\%pfdAddNodeToMesh\fP. This function
+takes a pfNode, parses all its pfGeoSets, splits all primitives into
+planar faces and add those faces into the specified pfMesh (see
+pfdAddNodeToMesh man page).
+
+Before you set the mesh using
+\f3\%pfSubdivSurfaceMesh\fP you need to
+set various parameters of the subdivision because different
+internal data structures may be needed for different types of subdivision.
+The values are set using
+\f3\%pfSubdivSurfaceVal\fP and flags using
+\f3\%pfSubdivSurfaceFlags\fP.
+The following values can be set:
+.RS
+.TP 25
+\f3\%PFSB_SUBDIVISION_METHOD\fP
+can be either PFSB_CATMULL_CLARK (Catmull-Clark subdivision, the default) or
+PFSB_LOOP (Loop subdivision).
+
+.TP
+\f3\%PFSB_SUBDIVISION_LEVEL\fP
+specifies the number of subdivision steps. Usually 2 or 3 steps are
+quite reasonable. The default is 0.
+
+.TP
+\f3\%PFSB_MAX_DATA_HEIGHT_SW\fP
+specifies the limit of data structures used to evaluate the subdivision
+surface in software. The default is unlimited, but if you are running out
+of memory for large models evaluated in software try to set this value
+to something like 10,000. This would mean that only 10,000 faces would
+be evaluated at a time.
+.TP
+\f3\%PFSB_MAX_PBUFFER_HEIGHT\fP
+specifies the maximum height of a Pbuffer (off-screen memory on a GPU)
+used for evaluating the surface directly on the graphics hardware (GPU).
+The default is 512. It should be a power of two.
+.TP
+\f3\%PFSB_PBUFFER_WIDTH\fP
+specifies the width of a Pbuffer (off-screen memory on a GPU)
+used for evaluating the surface directly on the graphics hardware (GPU).
+The default is 1024 but you can save GPU memory by specifying a lower value
+in case you do not use high subdivision level. It should be a power of two.
+.RE
+
+The following flags can be set to 0 or 1:
+.RS
+.TP 25
+\f3\%PFSB_GPU_SUBDIVISION\fP
+If set to 1, the surface is evaluated directly on the graphics hardware
+(GPU). The hardware must support floating point fragment shaders (e.g.
+Onyx 4). The default is 0.
+.TP
+\f3\%PFSB_CONTROL_VERTICES_DYNAMIC\fP
+Allows to modify the vertices of the control surface (only their position)
+on the fly. See below for more information. The default is 0.
+.TP
+\f3\%PFSB_USE_GEO_ARRAYS\fP
+Store the resulting subdivided mesh (in case of software evaluation)
+in pfGeoArrays. Otherwise use regular pfGeoSets.
+The default is 1.
+.TP
+\f3\%PFSB_INDEXED_GEOARRAYS\fP
+By default Performer represents the subdivision surface as indexed pfGeoArrays
+because vertex arrays cannot use lengths array very efficiently.
+You can disable indexing by setting this flag.
+.TP
+\f3\%PFSB_SUBDIVIDE_TEXCOORDS\fP
+By default, texture coordinates are lineraly interpolated across each face.
+This may skew the textures on some objects. Bu setting this flag you will
+enable a mode that will use subdivision rules for texturs coordinates.
+.TP
+\f3\%PFSB_TEXCOORDS_KEEP_BOUNDARY\fP
+If set to 1 and subdivision rules are used for texture coordinates,
+the texture coordinates of vertices on a boundary are kept unchanges.
+The textures may look skewed, but no part of a texture is cut. The default
+is off.
+.RE
+
+Any of these flags can be globally overriden by setting an environment
+variable of the same name.
+
+Here is an example of setting up a subdivision surface and adding it into
+a scene. Sample code can be found in
+perf/samples/pguide/libpf/C++/subdivSurface.C.
+Example:
+.Ex
+.nf
+
+pfSubdivSurface *subdivSurface;
+pfMesh          *mesh;
+
+subdSurf = pfNewSubdivSurface(arena);
+mesh = pfNewMesh(arena);
+if(method == PFSB_LOOP)
+    pfMeshFlags(mesh, PFM_FLAG_TRIANGULATE, 1); // important!
+
+pfdAddNodeToMesh(root, mesh, 0); // part 0
+
+pfSubdivSurfaceVal(subdSurf, PFSB_SUBDIVISION_LEVEL, subdivLevel);
+pfSubdivSurfaceVal(subdSurf, PFSB_SUBDIVISION_METHOD, method);
+pfSubdivSurfaceFlags(subdSurf, PFSB_GPU_SUBDIVISION, GPUsubdivision);
+
+pfSubdivSurfaceMesh(subdSurf, mesh);
+pfAddChild(scene, subdSurf);
+.Ee
+.fi
+.na
+
+
+The major difference between Loop subdivision and Catmull-Clark subdivision
+is in the type of faces they operate on. Loop subdivision operates
+exclusively on triangles thus the control mesh has to be triangulated.
+Since pfMesh does not know whether it is used in a pfSubdivSurface and
+what subdivision method is used, you have to set a flag
+PFM_FLAG_TRIANGULATE on the pfMesh before specifying the faces (see
+the sample code above).
+
+Catmull-Clark subdivision, on the other hand, operates on quads.
+If the control mesh does not contain only quads, the first subdivision
+step is performed using special rules so that an arbitrary face is divided
+into a set of quads. Note that this step cannot be performed on a GPU.
+This step introduces some discontinuities in the second derivative of
+the curvature thus the surface may appear more bumpy around the edges
+of the original control faces. Thus it is recommended to start with
+a control mesh containing only quads for optimal results.
+The advantage of Catmull-Clark subdivision is that it is supported by
+many modeling tools, including Maya.
+
+If the flag \f3\%PFSB_CONTROL_VERTICES_DYNAMIC\fP is set, you can modify
+the position of vertices of the control mesh to animate the surface.
+You need to call \f3\%pfSubdivSurfaceUpdateControlMesh\fP at each frame to confirm the changes.
+Note that you cannot have any tranforms in the node specifying the
+control mesh.
+
+You can subdivide an arbitrary file loaded into performer by using
+\f3\%subdiv\fP pseudoloader. It works similarly as trans or scale pseudoloader.
+Let's say you want to subdivide truck.pfb in perfly. You can call
+perfly truck.pfb.0,2,0.subdiv. The syntax of the loader is as follows:
+\f3\%<filename>.<method>,<subdivLevel>,<GPUon>.subdiv\fP.
+Method is 0 for Catmull-Clark, 1 for Loop subdivision, subdivision level
+is usually around 2, GPUon is 1 if the evaluation should be done fully
+on a GPU.
+
+Only the control mesh of a pfSubdivSurface is saved in the pfb or pfa file.
+For debugging purposes or to avoid having to evaluate the subidivision surface
+at each load you can specify a mode PFPFB_SUBDIVSURFACE_SAVE_GEOSETS
+in pfdConverterMode_pfb or an environmental variable
+PFPFB_SUBDIVSURFACE_SAVE_GEOSETS.
+.br
+
+NOTES
+
+Subdivision level 0 may result in incorrect normals.
+
+Currently, the GPU subdivision supports only control meshes with
+vertices that have less than 11 neighbors.
+
+Current drivers on Onyx 4 and Windows platforms do not support super
+buffers thus the GPU evaluation of subdivision surfaces is too slow.
+This will be remedied in very near future.
+
+.br
+
+.SH SEE ALSO
+pfMesh,
+pfdAddNodeToMesh,
+pfRep,
+pfGeode

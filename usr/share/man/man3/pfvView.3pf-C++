@@ -1,0 +1,165 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfvView" "3pf"
+.SH NAME
+.upperok
+.B pfvView
+\- 
+Configure one or more Viewer views through XML file or API calls.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'virtual\ int\ \ \ 'u
+#include <Performer/pfv/pfvViewer.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfvView::pfvView\fP();
+.nf
+.fi
+.TP
+virtual int
+\f3\%pfvView::setXmlField\fP(\ pfvXmlNode*xml\ );
+.nf
+.fi
+.TP
+pfvWorld*
+\f3\%pfvView::getCurWorld\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfvView::setTargetWorld\fP(\ pfvWorld*\ w\ );
+.nf
+.fi
+.TP
+int
+\f3\%pfvView::setTargetWorld\fP(\ char*\ wName\ );
+.nf
+.fi
+.TP
+int
+\f3\%pfvView::setTargetWorld\fP(\ int\ wIndex\ );
+.nf
+.fi
+.TP
+pfvWorld*
+\f3\%pfvView::getTargetWorld\fP();
+.nf
+.fi
+.TP
+char*
+\f3\%pfvView::getTargetWorldName\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfvView::autoPos\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfvView::addNode\fP(pfNode*node);
+.nf
+.fi
+.TP
+pfGroup*
+\f3\%pfvView::getRootNode\fP();
+.fi
+.SH DESCRIPTION
+
+
+The pfvView class extends the pfvDispView class by being able to be
+directed to a pfvWorld, and by managing a list of scoped pfvModules.
+Additionally, geometry can be assigned to pfvViews (as opposed to
+assigning it to a pfvWorld), in order to achieve complex multiview
+configurations.
+
+A pfvView object cannot be created through its constructor (which is
+private). Instead, a pfvView must be created through the
+pfvViewer::createView method. Note that since class pfvViewer is
+derived from pfDisplayMngr, and createView is a virtual method on
+class pfDisplayMngr, the return pointer for createView is pfDispView*,
+even if view is actually a pfvView. Casting the returned pointer
+takes care of this, as shown below:
+
+Eg:
+.Ex
+.nf
+
+  pfvViewer* viewer = new pfvViewer;
+  pfvView* view = (pfvView*)(viewer->createView());
+.Ee
+.fi
+.na
+
+
+A pfvView must be directed to a pfvWorld for viewing before the first
+call to pfvViewer::frame. If this is not done explicitly, pfvViewer
+will direct view to world0 before entering the first frame.
+
+Directing a pfvView to a pfvWorld is not an immediate-mode action.
+The actual switching (of pfChannels and pfScenes) is carried out by the
+pfvViewer after the current frame has completed, and before starting a
+new frame.
+
+For this reason, pfvView objects hold two pointers to pfvWorld:
+one is the current world (ie the world that view is viewing this frame),
+the other one is the target world (world that will be viewed next frame).
+
+\f3\%pfvView::getCurWorld()\fP returns a pointer to view's current world,
+while \f3\%pfvView::getTargetWorld()\fP returns a pointer to the pfvWorld
+scheduled to be viewed by view on next frame.
+
+When a new view is created, both its current world and its target world
+pointers are set to NULL.
+
+A view is then directed to a pfvWorld by calling \f3\%pfvView::setTargetWorld()\fP.
+
+As this world switch will be cached until the start of next frame, the
+pointer returned by \f3\%pfvView::getCurWorld()\fP will not change immediately
+after calling \f3\%pfvView::setTargetWorld()\fP.
+
+Method \f3\%pfvView::getTargetWorld()\fP however, will return a pointer to
+the world scheduled to be viewed by view on next frame, and this will
+change immediately after a call to \f3\%pfvView::setTargetWorld()\fP.
+
+It is also legal to direct a pfvView to a pfvWorld that has not yet
+been created, by providing the target world's name thorough method
+\f3\%pfvView::setTargetWorld(char*wName)\fP. The world name will be stored
+until pfvViewer::config is called, by which time a pfvWorld is expected
+to exist with the specified name.
+
+Note that \f3\%pfvView::setTargetWorld(int wIndex)\fP can also be used to
+set target world, but index must be valid at the time of this call, and
+an invalid index will not be cached.
+
+\f3\%pfvView::autoPos()\fP computes new eye position based on the position
+and size of the geometry currently being viewed by view. Note that
+auto-positioning of eye will happen by default on first frame
+for all views for which an eye point was not set explicitely.
+
+\f3\%pfvView::addNode()\fP allows geometry to be associated with a specific
+view (instead of with a pfvWorld). view-geometry is intended to be visible
+in channels belonging to this view only, even when other views are
+viewing the same pfvWorld. This is achieved through the pfvSetNodeChanMask
+function declared in pfvDisplay.h. Note that this method cannot be called
+before modules' POSTCONFIG callbacks are called by viewer.
+
+\f3\%pfvView::getRootNode()\fP returns a pointer to the group node to which
+all geometry assigned to a view through \f3\%pfvView::addNode()\fP is added.
+This node is created by pfvViewer just before modules' POSTCONFIG callbacks
+are called, so this method will return NULL until then.
+
+.SH NOTES
+
+
+
+
+.SH SEE ALSO
+pfvDispView,
+pfvDisplayMngr,
+pfvViewer,
+pfvWorld,
+pfvSetNodeChanMask

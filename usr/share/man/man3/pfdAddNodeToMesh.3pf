@@ -1,0 +1,41 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfdAddNodeToMesh" "3pf"
+.SH NAME
+.upperok
+.B pfdAddNodeToMesh
+\- 
+Traverses node and adds all its geometry to a pfMesh
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'void\ \ \ 'u
+#include <Performer/pfdu.h>
+.nf
+.fi
+.TP
+void
+\f3\%pfdAddNodeToMesh\fP(pfNode\ *root,
+'in +2
+'ll -2
+pfMesh\ *mesh,
+int\ part);
+.in
+.ll
+.fi
+.SH DESCRIPTION
+
+
+This function traverses the given node and adds the primitives stored in
+pfGeoSets into the pfMesh. The last parameter part is used to distinguish
+different parts of an object. The edges between these parts may be marked
+as creases based on flags set on the pfMesh (this information used, for
+example, for subdivision surfaces).
+
+See the sample code perf/samples/pguide/libpf/C++/subdivSurface.C for
+an example of using the function \f3\%pfdAddNodeToMesh\fP to set a control
+mesh of a subdivision surface.
+
+.SH SEE ALSO
+pfMesh,
+pfSubdivSurface

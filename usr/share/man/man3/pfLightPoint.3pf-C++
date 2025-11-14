@@ -1,0 +1,613 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfLightPoint" "3pf"
+.SH NAME
+.upperok
+.B pfLightPoint
+\- 
+Set and get pfLightPoint size, color, shape, rotation and position.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType\ *\ \ \ 'u
+#include <Performer/pf/pfLightPoint.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfLightPoint::pfLightPoint\fP(int\ num);
+.nf
+.fi
+.TP
+static pfType *
+\f3\%pfLightPoint::getClassType\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfLightPoint::getNumPoints\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfLightPoint::setSize\fP(float\ size);
+.nf
+.fi
+.TP
+float
+\f3\%pfLightPoint::getSize\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfLightPoint::setColor\fP(int\ index,
+'in +2
+'ll -2
+pfVec4\ &clr);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfLightPoint::getColor\fP(int\ index,
+'in +2
+'ll -2
+pfVec4\ &clr);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfLightPoint::setRot\fP(float\ azim,
+'in +2
+'ll -2
+float\ elev,
+float\ roll);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfLightPoint::getRot\fP(float\ *azim,
+'in +2
+'ll -2
+float\ *elev,
+float\ *roll);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfLightPoint::setShape\fP(int\ dir,
+'in +2
+'ll -2
+float\ henv,
+float\ venv,
+float\ falloff);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfLightPoint::getShape\fP(int\ *dir,
+'in +2
+'ll -2
+float\ *henv,
+float\ *venv,
+float\ *falloff);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfLightPoint::setFogScale\fP(float\ onsetScale,
+'in +2
+'ll -2
+float\ opaqueScale);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfLightPoint::getFogScale\fP(float\ *onsetScale,
+'in +2
+'ll -2
+float\ *opaqueScale);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfLightPoint::setPos\fP(int\ index,
+'in +2
+'ll -2
+pfVec3\ &pos);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfLightPoint::getPos\fP(int\ index,
+'in +2
+'ll -2
+pfVec3\ &pos);
+.in
+.ll
+.nf
+.fi
+.TP
+pfGeoSet*
+\f3\%pfLightPoint::getGSet\fP(void);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfLightPoint\fP is
+derived from the parent class \f3\%pfNode\fP,
+so each of these member functions of
+class \f3\%pfNode\fP
+are also directly usable with objects
+of class \f3\%pfLightPoint\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfNode\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfGroup *
+\f3\%pfNode::getParent\fP(int\ i);
+.PD 0
+.TP
+int
+\f3\%pfNode::getNumParents\fP(void);
+.PD 0
+.TP
+void
+\f3\%pfNode::setBound\fP(pfSphere\ *bsph,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::getBound\fP(pfSphere\ *bsph);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::clone\fP(int\ mode);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::bufferClone\fP(int\ mode,
+'in +2
+'ll -2
+pfBuffer\ *buf);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::flatten\fP(int\ mode);
+.PD 0
+.TP
+int
+\f3\%pfNode::setName\fP(const\ char\ *name);
+.PD 0
+.TP
+const char *
+\f3\%pfNode::getName\fP(void);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::find\fP(const\ char\ *pathName,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::lookup\fP(const\ char\ *name,
+'in +2
+'ll -2
+pfType*\ type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::isect\fP(pfSegSet\ *segSet,
+'in +2
+'ll -2
+pfHit\ **hits[]);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravMask\fP(int\ which,
+'in +2
+'ll -2
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.PD 0
+.TP
+uint
+\f3\%pfNode::getTravMask\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravFuncs\fP(int\ which,
+'in +2
+'ll -2
+pfNodeTravFuncType\ pre,
+pfNodeTravFuncType\ post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::getTravFuncs\fP(int\ which,
+'in +2
+'ll -2
+pfNodeTravFuncType\ *pre,
+pfNodeTravFuncType\ *post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravData\fP(int\ which,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfNode::getTravData\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravMode\fP(int\ which,
+'in +2
+'ll -2
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::getTravMode\fP(int\ which,
+'in +2
+'ll -2
+int\ mode)\ const;
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfNode\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfLightPoint\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfLightPoint\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+pfLightPoint is now obsoleted in favor of the \f3\%libpr\fP primitive
+pfLPointState. \f3\%pfLightPoint::getGSet\fP returns the underlying pfGeoSet
+from which the pfLPointState can be found:
+
+.Ex
+.nf
+
+gset = lpoint->getGSet();
+gstate = gset->getGState();
+lpstate = gstate->getAttr(PFSTATE_LPOINTSTATE);
+.Ee
+.fi
+.na
+
+
+A pfLightPoint is a pfNode that contains one or more light points.  The
+light point node is quite different from a pfLightSource; it is visible
+as one or more self-illuminated small points but these points do not
+illuminate surrounding objects. In contrast to this, a pfLightSource does
+illuminate scene contents but is itself not a visible object.  All the
+light points in a pfLightPoint node share all their attributes except
+point location and color.
+
+\f3\%new pfLightPoint\fP creates and returns a handle to a pfLightPoint.
+Like other pfNodes, pfLightPoints are always allocated from
+shared memory and cannot be created statically, on the stack or in
+arrays.  pfLightPoints should be deleted using \f3\%pfDelete\fP rather
+than the delete operator.
+\f2num\fP specifies the maximum number of individual light points the
+node may contain. The function
+\f3\%pfLightPoint::getNumPoints\fP returns this
+maximum number of light points that the pfLightPoint node
+can hold.  This is the value set when the light point
+node was created using \f3\%new pfLightPoint\fP and is
+the size of the internal position and color arrays used to represent
+the light points.
+
+\f3\%pfLightPoint::getClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfLightPoint\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfLightPoint::getClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking the
+virtual function \f3\%getType\fP on any instance of class
+\f3\%pfLightPoint\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use  the member
+function \f3\%isOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+\f3\%pfLightPoint::setSize\fP sets the screen size of each point of light in
+the pfLightPoint.  \f2size\fP is specified in pixels and is used as the
+argument to \f3\%pntsizef\fP.  Whenever possible, antialiased points are
+used but the actual representation of a light point depends on the
+hardware being used.  See the \f3\%pntsizef\fP man page for a description
+of available light point sizes on OpenGL hardware.  \f3\%pfLightPoint::getSize\fP
+returns the size of the pfLightPoint.
+
+\f3\%pfLightPoint::setColor\fP sets the color of light point \f2index\fP in the pfLightPoint
+to \f2clr\fP.  The actual color displayed depends on light point direction,
+shape, position, and fog.  \f2clr\fP specifies red, green, blue and alpha
+in the range 0.0 to 1.0.  A pfLightPoint is turned off with an alpha of
+0.0 since it will be rendered as completely transparent.
+\f3\%pfLightPoint::getColor\fP copies the \f2index\fPth color into \f2clr\fP.
+
+\f3\%pfLightPoint::setRot\fP is used for directional lights.  The direction of all
+light points in the pfLightPoint is the positive Y axis, rotated about the X
+axis by \f2elev\fP then rotated about the Z axis by \f2azim\fP.  \f2roll\fP
+only affects the light envelope as described below.  The direction
+vector is rotated by any transformations (see pfSCS, pfDCS) above
+the pfLightPoint in the hierarchy.
+
+\f3\%pfLightPoint::getRot\fP copies the pfLightPoint's rotation into \f2azim\fP,
+\f2elev\fP, and \f2roll\fP.
+
+\f3\%pfLightPoint::setShape\fP describes the intensity distribution of a light point
+about its direction vector.  \f2dir\fP is a symbolic token:
+.RS
+.TP 5
+\f3\%PFLP_OMNIDIRECTIONAL\fP
+the pfLightPoint will be drawn as omnidirectional light points.  Light
+distribution is equal in all directions.  All other arguments are
+ignored.
+.TP
+\f3\%PFLP_UNIDIRECTIONAL\fP
+the pfLightPoint will be drawn as unidirectional point lights.  Light
+distribution is an elliptical cone centered about the light direction
+vector.
+.TP
+\f3\%PFLP_BIDIRECTIONAL\fP
+the pfLightPoint will be drawn as bidirectional light points.  Light
+distribution is two elliptical cones centered about the positive and
+negative light direction vectors.
+.RE
+
+\f2henv\fP and \f2venv\fP are total angles (not half-angles) in degrees which
+specify the horizontal and vertical envelopes about the direction
+vector.  An envelope is a symmetric angular spread in a specific plane
+about the light direction vector.  The default direction is along the
+positive Y axis so the horizontal envelope is in the X plane and the
+vertical in the Z plane.  Both direction and envelopes are rotated by
+the \f3\%pfLightPoint::setRot\fP and any inherited transformations.  The default
+envelope angles are 360.0 degrees which is equivalent to an
+omnidirectional light.
+
+When the vector from the eyepoint to the light position is outside a
+light's envelope, the light point is not displayed.  If within, the
+intensity of the light point is computed based on the location of the
+eye within the elliptical cone.  Intensity ranges from 1.0 when the eye
+lies on the light direction vector to 0.0 on the edge of the cone.
+\f2falloff\fP is an exponent which modifies the intensity.  A value of 0
+indicates that there is no falloff and values > 0 increase the falloff
+rate.  The default \f2falloff\fP is 4.  As intensity decreases, the light
+point's transparency increases.
+
+\f3\%pfLightPoint::getShape\fP copies the pfLightPoint's shape parameters into
+\f2dir\fP, \f2henv\fP, \f2venv\fP, and \f2falloff\fP.
+
+In general, the real world intensity of emissive light points is much
+greater than that of reflective surfaces.  Consequently, when fog is
+active, light points should be more visible through the fog.
+\f3\%pfLightPoint::setFogScale\fP sets the fog range scale factors that affects all
+light points in the pfLightPoint.  \f2onsetScale\fP and \f2opaqueScale\fP multiply
+the onset and opaque ranges (\f3\%pfFog::setRange\fP) of the currently active
+fog.  Thus if the scale factors are greater than 1.0, the light points
+will be more visible through fog than reflective surfaces.  The default
+fog scale factors are both 4.0.  \f3\%pfLightPoint::getFogScale\fP copies the fog
+scale factors of the pfLightPoint into \f2onsetScale\fP and \f2opaqueScale\fP.
+
+\f3\%pfLightPoint::setPos\fP sets the position of light point with index \f2index\fP
+to \f2pos\fP.  \f2index\fP is clamped to the range [0, \f2num\fP-1].  All
+positions are transformed by any inherited transformations.  The final
+position and orientation of a light point \f2i\fP is transformed by \f3\%R *
+T[index] * M\fP where \f3\%R\fP is a rotation matrix defined by
+\f3\%pfLightPoint::setRot\fP, \f3\%T[i]\fP is the position of light point \f2i\fP, and
+\f3\%M\fP is the transformation inherited by the pfLightPoint from its
+hierarchy.
+
+\f3\%pfLightPoint::getPos\fP copies the \f2index\fPth position into \f2pos\fP.
+.SH NOTES
+
+Light point processing in OpenGL Performer has been subsumed by the
+new \f3\%pfLPointState\fP mechanism, which is both more powerful and
+more efficient. Application developers are encouraged to transition
+to these new light point facilities.
+
+\f3\%pfLightPoint\fP nodes, unlike \f3\%pfLPointState\fP GeoSets, do not provide
+size or intensity modulation based on distance to the viewer and the
+viewport size. Also, directional lights are significantly more expensive
+to cull than omnidirectional lights.
+
+Falloff distribution is cosine(incidence angle) ^ falloff.
+
+When sorting is enabled (see \f3\%pfChannel::setTravMode\fP and \f3\%PFCULL_SORT\fP),
+light points are drawn after opaque geometry unless the pfLightPoint node
+has a pre-draw or post-draw callback (see \f3\%pfNode::setTravFuncs\fP).
+.SH SEE ALSO
+pfNode,
+pfLPointState

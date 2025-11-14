@@ -1,0 +1,584 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfString" "3pf"
+.SH NAME
+.upperok
+.B pfNewString,
+.B pfGetStringClassType,
+.B pfStringMat,
+.B pfGetStringMat,
+.B pfStringMode,
+.B pfGetStringMode,
+.B pfStringFont,
+.B pfGetStringFont,
+.B pfStringString,
+.B pfGetStringString,
+.B pfStringBBox,
+.B pfGetStringBBox,
+.B pfStringSpacingScale,
+.B pfGetStringSpacingScale,
+.B pfStringColor,
+.B pfGetStringColor,
+.B pfGetStringCharGSet,
+.B pfGetStringCharPos,
+.B pfGetStringStringLength,
+.B pfStringGState,
+.B pfGetStringGState,
+.B pfDrawString,
+.B pfFlattenString,
+.B pfStringIsectMask,
+.B pfGetStringIsectMask,
+.B pfStringIsectSegs
+\- 
+String facility using pfFont
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'const\ pfGeoSet*\ \ \ 'u
+#include <Performer/pr.h>
+.nf
+.fi
+.TP
+pfString*
+\f3\%pfNewString\fP(void\ *arena);
+.nf
+.fi
+.TP
+pfType*
+\f3\%pfGetStringClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfStringMat\fP(pfString\ *string,
+'in +2
+'ll -2
+const\ pfMatrix\ mat);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetStringMat\fP(const\ pfString\ *string,
+'in +2
+'ll -2
+pfMatrix\ mat);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfStringMode\fP(pfString\ *string,
+'in +2
+'ll -2
+int\ mode,
+int\ val);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetStringMode\fP(const\ pfString\ *string,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfStringFont\fP(pfString\ *string,
+'in +2
+'ll -2
+pfFont*\ font);
+.in
+.ll
+.nf
+.fi
+.TP
+pfFont*
+\f3\%pfGetStringFont\fP(const\ pfString\ *string);
+.nf
+.fi
+.TP
+void
+\f3\%pfStringString\fP(pfString\ *string,
+'in +2
+'ll -2
+const\ char*\ cstr);
+.in
+.ll
+.nf
+.fi
+.TP
+const char*
+\f3\%pfGetStringString\fP(const\ pfString\ *string);
+.nf
+.fi
+.TP
+void
+\f3\%pfStringBBox\fP(pfString\ *string,
+'in +2
+'ll -2
+const\ pfBox\ *newBBox);
+.in
+.ll
+.nf
+.fi
+.TP
+const pfBox*
+\f3\%pfGetStringBBox\fP(pfString\ *string);
+.nf
+.fi
+.TP
+void
+\f3\%pfStringSpacingScale\fP(pfString\ *string,
+'in +2
+'ll -2
+float\ horiz,
+float\ vert,
+float\ depth);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetStringSpacingScale\fP(const\ pfString\ *string,
+'in +2
+'ll -2
+float\ *horiz,
+float\ *vert,
+float\ *depth);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfStringColor\fP(pfString\ *string,
+'in +2
+'ll -2
+float\ r,
+float\ g,
+float\ b,
+float\ a);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetStringColor\fP(const\ pfString\ *string,
+'in +2
+'ll -2
+float\ *r,
+float\ *g,
+float\ *b,
+float\ *a);
+.in
+.ll
+.nf
+.fi
+.TP
+const pfGeoSet*
+\f3\%pfGetStringCharGSet\fP(pfString\ *string,
+'in +2
+'ll -2
+int\ index);
+.in
+.ll
+.nf
+.fi
+.TP
+const pfVec3*
+\f3\%pfGetStringCharPos\fP(pfString\ *string,
+'in +2
+'ll -2
+int\ index);
+.in
+.ll
+.nf
+.fi
+.TP
+size_t
+\f3\%pfGetStringStringLength\fP(pfString\ *string);
+.nf
+.fi
+.TP
+void
+\f3\%pfStringGState\fP(pfString\ *string,
+'in +2
+'ll -2
+pfGeoState*\ gstate);
+.in
+.ll
+.nf
+.fi
+.TP
+pfGeoState*
+\f3\%pfGetStringGState\fP(const\ pfString\ *string);
+.nf
+.fi
+.TP
+void
+\f3\%pfDrawString\fP(pfString\ *string);
+.nf
+.fi
+.TP
+void
+\f3\%pfFlattenString\fP(pfString\ *string);
+.nf
+.fi
+.TP
+void
+\f3\%pfStringIsectMask\fP(pfString\ *string,
+'in +2
+'ll -2
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.nf
+.fi
+.TP
+uint
+\f3\%pfGetStringIsectMask\fP(pfString\ *string);
+.nf
+.fi
+.TP
+int
+\f3\%pfStringIsectSegs\fP(pfString\ *string,
+'in +2
+'ll -2
+pfSegSet\ *segSet,
+pfHit\ **hits[]);
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfString\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfString\fP.
+Casting an object of class \f3\%pfString\fP
+to an object of class \f3\%pfObject\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfGetGLHandle\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfString\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH PARAMETERS
+.TP \w'string\ \ 'u
+\f2string\fP
+identifies a pointer to a pfString
+.TP
+\f2font\fP
+identifies a pointer to a pfFont
+.SH DESCRIPTION
+
+\f3\%pfNewString\fP creates and returns a handle to a pfString.  \f2arena\fP
+specifies a malloc arena out of which the pfString is allocated or
+\f3\%NULL\fP for allocation off the process heap.  pfStrings can be
+deleted with \f3\%pfDelete\fP.
+
+\f3\%pfGetStringClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfString\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfGetStringClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking \f3\%pfGetType\fP on any instance of class
+\f3\%pfString\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use \f3\%pfIsOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+\f3\%pfStringMat\fP sets the transformation matrix for \f2string\fP to \f2mat\fP
+or to the identity matrix if \f2mat\fP is NULL.  Call \f3\%pfGetStringMat\fP
+to retrieve the matrix.
+
+Use \f3\%pfStringMode\fP and \f3\%pfGetStringMode\fP to set and get modes of
+the \f2string\fP.
+Use the \f3\%PFSTR_JUSTIFY\fP mode to set the justification of the
+string to one of the following:
+
+.RS
+.TP 5
+\f3\%PFSTR_FIRST\fP or \f3\%PFSTR_LEFT\fP
+Set the string to be left-justified; the first character will be immediately
+to the right of the origin.
+.TP
+\f3\%PFSTR_MIDDLE\fP or \f3\%PFSTR_CENTER\fP
+Set the string to be center-justified; the string will be centered at the
+origin.
+.TP
+\f3\%PFSTR_LAST\fP or \f3\%PFSTR_RIGHT\fP
+Set the string to be right-justified; the last character will be immediately
+to the left of the origin.
+.RE
+
+Use the \f3\%PFSTR_CHAR_SIZE\fP to specify the size, in bytes, of each
+character in the string. \f2val\fP is one of
+\f3\%PFSTR_CHAR\fP, \f3\%PFSTR_SHORT\fP, \f3\%PFSTR_INT\fP indicating that
+character sizes are sizeof(char), sizeof(short),
+and sizeof(int) respectively.
+
+Call \f3\%pfGetStringBBox\fP to retrieve the
+bounding box around \f2string\fP as if it were
+drawn using the assigned justification,
+drawing style, font, and character string.
+Call \f3\%pfStringBBox\fP to set this
+bounding box explicitly.
+
+\f3\%pfStringSpacingScale\fP
+and \f3\%pfGetStringSpacingScale\fP
+set and get the spacing scales of \f2string\fP.
+Normally after rendering a character, the rendering position is translated
+in x, y, and z by the character's spacing which is supplied by the
+pfFont associated with the pfString. This spacing is scaled by
+the supplied scale factors enabling greater/lesser distances
+between characters. Also, when the \f3\%PFSTR_AUTO_SPACING\fP mode
+is enabled, the spacing scales can be used to change the direction
+of the rendered string, for example, spacing scales of (0, -1, 0)
+will render the string vertically, suitable for labeling
+the vertical axis of a 2D graph.
+
+The default spacing scales are all 1.0  An interesting example is horizontal
+scale 0 and vertical scale -1, in which case the string is drawn downward
+like a neon sign outside a downtown bar and grill.
+
+\f3\%pfStringGState\fP and \f3\%pfGetStringGState\fP set and get the \f3\%pfGeoState\fP
+attached to \f2string\fP.  If no \f3\%pfGeoState\fP is attached, then \f2string\fP
+will be drawn with whatever graphics state is active at draw time.
+
+Call \f3\%pfStringFont\fP and \f3\%pfGetStringFont\fP to set or get the pfFont
+used by \f2string\fP.  Call \f3\%pfStringString\fP and
+\f3\%pfGetStringString\fP to set or get the character string for
+\f2string\fP.  \f3\%pfGetStringStringLength\fP
+will return the length of a \f3\%pfString\fP's current character string.
+\f3\%pfStringColor\fP and \f3\%pfGetStringColor\fP get and
+set \f2string's\fP color.
+
+\f3\%pfGetStringCharGSet\fP returns a pointer to the
+GeoSet currently being used to draw the character at place \f2index\fP in the
+pfString's string.
+\f3\%pfGetStringCharPos\fP likewise returns a pointer
+to a pfVec3 that specifies the exact location relative to the current
+transform where the character in position \f2index\fP in the string array
+will be drawn.
+Both of the above functions will return NULL if \f2index\fP is greater than
+or equal to the pfString's length - which may be obtained through
+\f3\%pfGetStringStringLength\fP.
+
+Call \f3\%pfDrawString\fP to draw the string, including applying the
+\f3\%pfGeoState\fP if available, the color, and the texture if this
+is a \f3\%PFSTR_TEXTURED\fP string.
+
+A \f3\%pfString\fP is normally composed of a \f3\%pfGeoSet\fP per character in
+the string.  Call \f3\%pfFlattenString\fP to flatten
+the character spacings into the individual GeoSets.  A flattened primitive is
+faster, but flattening has overhead which should be avoided if the
+string will be changing quickly, e.g. in every frame.  \f3\%pfFlattenString\fP
+Must be called every time you change the contents of the string geometry;
+e.g. after calling \f3\%pfStringString\fP.
+
+\f3\%pfStringIsectMask\fP enables
+intersections and sets the intersection mask for \f2string\fP.  \f2mask\fP is a 32-bit mask used to determine whether a
+particular pfString should be examined during a particular
+intersection request.  A non-zero bit-wise AND of the pfString's mask
+with the mask of the intersection request
+(\f3\%pfStringIsectSegs\fP) indicates that the
+pfString should be tested.  The default mask is all 1's, i.e.
+0xffffffff.
+
+\f3\%pfGetStringIsectMask\fP returns the
+intersection mask of the specified pfString.
+
+\f3\%pfStringIsectSegs\fP tests for intersection
+between the pfString \f2string\fP and the group
+of line segments specified in \f2string\fP.  This is done by testing
+against each of the pfGeoSets in the pfString.  The resulting
+intersections (if any) are returned in \f2hits\fP.  The return value
+of \f3\%pfStringIsectSegs\fP is the number of
+segments that intersected the pfString.  See \f3\%pfGSetIsectSegs\fP for
+intersection information returned from tests against the geometric
+primitives inside pfGeoSets.
+
+.Ex
+.nf
+
+
+.SH NOTES
+
+See \f3\%pfText\fP for sample code demonstrating \f3\%pfString\fP.
+.SH SEE ALSO
+pfFont,
+pfDelete,
+pfGeoSet,
+pfText

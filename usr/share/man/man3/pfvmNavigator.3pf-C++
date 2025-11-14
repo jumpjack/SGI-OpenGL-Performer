@@ -1,0 +1,528 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfvmNavigator" "3pf"
+.SH NAME
+.upperok
+.B pfvmNavigator
+\- 
+pfvViewer Module for Look-Around Navigation
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'void\ \ \ 'u
+#include <Performer/pfvm/pfvmNavigator.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfvmNavigator::pfvmNavigator\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfvmNavigator::setCoord\fP(\ pfVec3&\ _xyz,
+'in +2
+'ll -2
+pfVec3&\ _hpr\ );
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfvmNavigator::getCoord\fP(\ pfVec3&_xyz,
+'in +2
+'ll -2
+pfVec3&\ _hpr\ );
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfvmNavigator::setDefaultCoord\fP(\ pfVec3&\ _xyz,
+'in +2
+'ll -2
+pfVec3&\ _hpr\ );
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfvmNavigator::getDefaultCoord\fP(\ pfVec3&\ _xyz,
+'in +2
+'ll -2
+pfVec3&\ _hpr\ );
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfvmNavigator::getViewIndex\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfvmNavigator::setViewIndex\fP(int\ i);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfvmNavigator\fP is
+derived from the parent class \f3\%pfvModule\fP,
+so each of these member functions of
+class \f3\%pfvModule\fP
+are also directly usable with objects
+of class \f3\%pfvmNavigator\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfvModule\fP.
+
+.PD 0
+.TP \w'virtual\ void\ \ \ 'u
+int
+\f3\%pfvModule::getScope\fP();
+.PD 0
+.TP
+int
+\f3\%pfvModule::getScopeIndex\fP();
+.PD 0
+.TP
+pfvObject*
+\f3\%pfvModule::getScopeTarget\fP();
+.PD 0
+.TP
+int
+\f3\%pfvModule::autoScope\fP(\ int*scopeIndex\ );
+.PD 0
+.TP
+void
+\f3\%pfvModule::bindCallback\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfvModule::unbindCallback\fP(int\ which);
+.PD 0
+.TP
+int
+\f3\%pfvModule::getCBMask\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preConfig\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postConfig\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::enterView\fP(pfvView*v);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::exitView\fP(pfvView*v);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::enterWorld\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::exitWorld\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::sync\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::frame\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preCull\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postCull\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preDraw\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postDraw\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::overlay\fP(pfvDispChan*chan);
+.PD 0
+.TP
+int
+\f3\%pfvModule::bindKeys\fP(char*keys);
+.PD 0
+.TP
+int
+\f3\%pfvModule::unbindKeys\fP(char*keys)
+.PD 0
+.TP
+char*
+\f3\%pfvModule::getEventMask\fP()
+.PD 0
+.TP
+void
+\f3\%pfvModule::setEventMask\fP(char*\ str);
+.PD 0
+.TP
+virtual int
+\f3\%pfvModule::handleEvent\fP(int\ evType,
+'in +2
+'ll -2
+char\ key);
+.in
+.ll
+.PD 0
+.TP
+uint64_t
+\f3\%pfvModule::getViewMask\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfvModule\fP is itself derived from
+the parent class \f3\%pfvobject\fP, objects
+of class \f3\%pfvmNavigator\fP can also be used
+with these functions designed for
+objects of class \f3\%pfvobject\fP.
+
+.PD 0
+.TP \w'virtual\ int\ \ \ 'u
+virtual int
+\f3\%pfvObject::parseXml\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+virtual int
+\f3\%pfvObject::setXmlField\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+char*
+\f3\%pfvObject::getName\fP();
+.PD 0
+.TP
+void
+\f3\%pfvObject::setName\fP(char*_name);
+
+.PD
+.PP
+Since the class
+\f3\%pfvobject\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfvmNavigator\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfvmNavigator\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+pfvmNavigator is a pfvViewer module that allows user to navigate
+3d scenes in a Look-Around fashion using mouse and keyboard input.
+
+\f3\%setCoord()\fP will set current eye position to the provided xyz and hpr values.
+
+\f3\%getCoord()\fP will return the last eye position (xyz,hpr) computed by pfvmNavigator.
+
+\f3\%setDefaultCoord()\fP will set navigator's default eye position to xyz, hpr.
+
+\f3\%getDefaultCoord()\fP will return navigator's default eye position (xyz,hpr).
+
+\f3\%getViewIndex()\fP will return the index of the pfvView that pfvmNavigator is
+navigating. See notes on module scoping below for more details.
+
+\f3\%setViewIndex()\fP specifies the index of the pfvView that pfvmNavigator
+will be navigating. Note that currently, view index is over-written by
+pfvmNavigator in its postConfig callback, and the recommended way to associate
+pfvmNavigator modules to specific views is to scope them accordingly.
+
+.Ex
+.nf
+
+.Ee
+.fi
+.na
+
+Navigation with the pfvmNavigator module works as follows:
+.Ex
+.nf
+
+    o Hold left and right mouse buttons to strafe sideways
+      or move vertically.
+    o Hold middle mouse button to change heading and pitch,
+      and to carry on moving at current speed. Left clicking
+      while holding middle button down will accellerate;
+    o Right clicking while holding middle button down will
+      slow down (and eventually move backwards).
+    o Hold all three mouse buttons down together to go back
+      to default position.
+.Ee
+.fi
+.na
+
+Note that navgation parameters such as max speed, accell rate, reset position, etc
+are read from an xml configuration file.
+S
+
+.Ex
+.nf
+
+========
+\f3\%XML tags\fP
+========
+.Ee
+.fi
+.na
+
+
+.Ex
+.nf
+
+    <module>
+        <class>pfvmNavigator</class>
+        <data>
+            ...
+            parameters
+            ...
+        </data>
+    </module>
+.Ee
+.fi
+.na
+
+
+where \f3\%parameters\fP is one or more of the following:
+
+\f3\%<viewIndex>\fPint\f3\%</viewIndex>\fP specifies the index of the pfvView
+that pfvmNavigator will be navigating. Use of this token is not recommended.
+
+\f3\%<dzone>\fPfloat\f3\%</dzone>\fP specifies the fraction of the screen area over which
+mouse  will not cause navigator to change heading or pitch. Default value is 0.1.
+
+\f3\%<deltaH>\fPfloat\f3\%</deltaH>\fP specifies the rate of change in the value of
+Heading between consecutive frames. This value is multiplied by the horizontal
+distance between mouse and center of screen when user is rotating viewpoint.
+Default value is 0.1,
+
+\f3\%<deltaP>\fPfloat\f3\%</deltaP>\fP specifies the rate of change in the value of
+Pitch between consecutive frames. This value is multiplied by the vertical
+distance between mouse and center of screen when user is rotating viewpoint.
+Default value is 0.1,
+
+\f3\%<initSpeed>\fPfloat\f3\%</initSpeed>\fP specifies the speed of forward motion on
+the very first frame when user starts moving. The default value is 0.001.
+
+When accellerating or decellerating, current speed is multiplied (or divided)
+by a constant value, leading to an exponential speedup/slowdown. When slowing
+down, as soon as speed falls below a minimum value, direction of motion is
+reversed.
+
+\f3\%<minSpeed>\fPfloat\f3\%</minSpeed>\fP specifies the minimum speed mentioned above.
+The default value is 0.0004.
+
+\f3\%<maxSpeed>\fPfloat\f3\%</maxSpeed>\fP specifies the maximum forward/backward motion
+speed. The default value is 0.03.
+
+\f3\%<deltaSpeed>\fPfloat\f3\%</deltaSpeed>\fP specifies the constant value by which
+speed is multiplied or divided when speeding up or slowing down. The default
+value is 1.03.
+
+\f3\%<deltaStrafe>\fPfloat\f3\%</deltaStrafe>\fP specifies the speed at which strafing
+will occcur. This value is multiplied by the horizontal distance between mouse
+and center of screen when user is strafing. Default value is 0.05.
+
+\f3\%<deltaZ>\fPfloat\f3\%</deltaZ>\fP specifies the speed at which vertical motion
+will occcur. This value is multiplied by the vertical distance between mouse
+and center of screen when user is moving vertically. Default value is 0.05.
+
+
+\f3\%<default_xyz>\fPfloat,float,float\f3\%</default_xyz>\fP specifies the reset eye
+position.
+
+\f3\%<default_hpr>\fPfloat,float,float\f3\%</default_hpr>\fP pecifies the reset eye
+orientation.
+
+
+.Ex
+.nf
+
+=======
+\f3\%Scoping\fP
+=======
+.Ee
+.fi
+.na
+
+A pfvmNavigator module can be scoped globally or to a single view.
+
+If scoped to a specific view, pfvmNavigator will respond to input over
+that view only and will navigate eyepoint for that view.
+
+If scoped globally, pfvmNavigator will respond to input over view0 (the first
+view in pfvViewer's view-list), and will navigate its eyepoint.
+
+Scoping pfvmNavigator modules to specific pfvWorlds is not supported.
+
+
+.SH NOTES
+
+The source code for the pfvmNavigator Module is provided and can be
+found in /usr/share/Performer/src/pguide/libpfv/viewer/modules/pfvmNavigator
+
+For examples of pfvViewer XML configuration files, look at the sample .pfv
+files in /usr/share/Performer/config.
+
+.SH SEE ALSO
+pfvModule,
+pfvViewer,
+pfvXml

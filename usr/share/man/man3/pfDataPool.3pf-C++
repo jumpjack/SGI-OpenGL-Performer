@@ -1,0 +1,450 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfDataPool" "3pf"
+.SH NAME
+.upperok
+.B pfDataPool
+\- 
+Create, control and allocate from locked memory pools.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfDataPool*\ \ \ 'u
+#include <Performer/pr/pfDataPool.h>
+.nf
+.fi
+.TP
+static pfDataPool*
+\f3\%pfDataPool::create\fP(uint\ size,
+'in +2
+'ll -2
+char\ *name);
+.in
+.ll
+.nf
+.fi
+.TP
+static pfDataPool*
+\f3\%pfDataPool::attach\fP(char\ *name);
+.nf
+.fi
+.TP
+int
+\f3\%pfDataPool::getDPoolSize\fP(void);
+.nf
+.fi
+.TP
+const char*
+\f3\%pfDataPool::getName\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfDataPool::release\fP(void);
+.nf
+.fi
+.TP
+volatile void*
+\f3\%pfDataPool::alloc\fP(uint\ size,
+'in +2
+'ll -2
+int\ id);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfDataPool::free\fP(void\ *dpmem);
+.nf
+.fi
+.TP
+volatile void*
+\f3\%pfDataPool::find\fP(int\ id);
+.nf
+.fi
+.TP
+static int
+\f3\%pfDataPool::lock\fP(void\ *dpmem);
+.nf
+.fi
+.TP
+static int
+\f3\%pfDataPool::lock\fP(void\ *dpmem,
+'in +2
+'ll -2
+int\ spins,
+int\ block);
+.in
+.ll
+.nf
+.fi
+.TP
+static void
+\f3\%pfDataPool::unlock\fP(void\ *dpmem);
+.nf
+.fi
+.TP
+static int
+\f3\%pfDataPool::test\fP(void\ *dpmem);
+.nf
+.fi
+.TP
+void
+\f3\%pfDataPool::setAttachAddr\fP(void\ *addr);
+.nf
+.fi
+.TP
+void*
+\f3\%pfDataPool::getAttachAddr\fP(void);
+.nf
+.fi
+.TP
+static pfType *
+\f3\%pfDataPool::getClassType\fP(void);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfDataPool\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfDataPool\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+void\ *arena);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfDataPool\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH PARAMETERS
+.TP \w'dpool\ \ 'u
+\f2dpool\fP
+identifies a pfDataPool.
+.SH DESCRIPTION
+
+A pfDataPool is similar to a shared memory malloc arena but adds the
+ability to lock/unlock pfDataPool memory for multiprocessing
+applications.  The datapool functions allow related or unrelated
+processes to share data and provide a means for locking data blocks to
+eliminate data collision.  These functions use the shared arena
+functions (see \f3\%usinit\fP).
+
+\f3\%pfDataPool::create\fP creates and returns a
+handle to a pfDataPool.  \f2size\fP is the size in bytes of the
+pfDataPool.  \f2name\fP is the name of the pfDataPool and is also the
+name of the memory-mapped file used by the pfDataPool.  This file is
+created in the directory "/usr/tmp" unless the environment variable
+\f3\%PFTMPDIR\fP is defined, in which case the file is created in the
+directory named in the \f3\%PFTMPDIR\fP environment variable.  \f2name\fP
+should be unique among all pfDataPool names and only a single process
+should create a given pfDataPool with name \f2name\fP.
+
+\f3\%pfDataPool::getClassType\fP return
+the \f3\%pfType\fP* for the class \f3\%pfDataPool\fP.  The \f3\%pfType\fP*
+returned is the same as the \f3\%pfType\fP* returned by invoking
+\f3\%getType\fP on any instance of class
+\f3\%pfDataPool\fP.  Because OpenGL Performer allows subclassing of built-in
+types, when decisions are made based on the type of an object, it is
+usually better to use \f3\%isOfType\fP to test if
+an object is of a type derived from a Performer type rather than to
+test for strict equality of the \f3\%pfType\fP*'s.
+
+The member functions \f3\%pfDataPool::getDPoolSize\fP and \f3\%pfDataPool::getName\fP
+respectively return the size in bytes and the string name of a pfDataPool.
+
+\f3\%pfDataPool::attach\fP allows the calling
+process to attach to a pfDataPool with name \f2name\fP that may have
+been created by another process.  A handle to the found pfDataPool is
+returned or \f3\%NULL\fP if it was not found or could not be accessed.
+
+\f3\%pfDataPool::release\fP hides \f2dpool\fP so that
+no other processes may attach to it although all previously attached
+processes may still access it.  Additionally, a released pfDataPool
+will be removed from the file system (deleted) once all attached
+processes exit.  The member function
+\f3\%release\fP returns \f3\%TRUE\fP if successful and
+\f3\%FALSE\fP otherwise.
+
+\f3\%pfDataPool::alloc\fP returns a pointer to a
+block of memory of \f2size\fP bytes that was allocated out of
+the pfDataPool or \f3\%NULL\fP if there is not enough
+available memory.  \f2size\fP is in bytes and can
+range from 1 to the size of the pfDataPool.  The actual size allocated
+is always rounded up to the next 16 byte boundary.  \f2id\fP is an
+integer id assigned to the block of memory that is used to reference
+it by the member function \f3\%find\fP.  Block
+id's should be unique or the results are undefined.
+
+\f3\%pfDataPool::find\fP returns a pointer to a block
+of pfDataPool memory which is identified by \f2id\fP or \f3\%NULL\fP if
+\f2id\fP was not found.  The calling process must be attached to the
+datapool memory.
+
+The member function \f3\%free\fP frees the memory block previously allocated by
+\f3\%alloc\fP and makes it available to be reallocated.
+
+\f3\%pfDataPool::lock\fP and
+\f3\%pfDataPool::unlock\fP lock and unlock access to
+a block of pfDataPool memory that was allocated by
+\f3\%pfDataPool::alloc\fP.  When the lock cannot be
+acquired, \f3\%pfDataPool::lock\fP yields the
+processor causing the current thread to block until the lock is
+available.  Extra arguments to
+\f3\%pfDataPool::lock\fP provides more control by accepting arguments
+to control the spinning and blocking.  When \f2block\fP is \f2FALSE\fP,
+\f3\%pfDataPool::lock\fP returns rather than
+yielding the processor if the lock cannot be acquired.  \f2spins\fP
+specifies the number of times to spin before yielding or returning.  A
+\f2spins\fP value of -1 invokes the default, currently 600.
+\f3\%pfDataPool::lock\fP returns 1 upon acquisition of the lock, 0
+upon failure to acquire the lock and -1 upon error.
+\f3\%pfDataPool::unlock\fP relinquishes the lock on
+the block of memory.
+
+There are a fixed number of locks (currently 4096) allocated for each
+pfDataPool and a new lock is consumed when an allocation in that
+pfDataPool is first locked.  Subsequent releases and locks do not
+require further lock allocations.
+
+Example:
+.Ex
+.nf
+
+typedef struct SharedData
+{
+float a, b, c;
+} SharedData;
+
+pfDataPool *pool;
+SharedData *data;
+ :
+/* create a DataPool with room for 4 SharedData structures */
+pool = pfDataPool::create(4*sizeof(SharedData), "dpoolForSharedData");
+
+/* allocate SharedData structure in the data pool with ID=153 */
+data = (SharedData*)pool->alloc(sizeof(SharedData), 153);
+ :
+/* write to the DataPool with cooperative mutual exclusion */
+pfDataPool::lock((void*)data);
+data->a = 370.0;
+data->b = 371.0;
+data->c = 407.0;
+pfDataPool::unlock((void*)data);
+.Ee
+.fi
+.na
+
+
+\f3\%pfDataPool::lock\fP attempts to acquire a
+hardware lock associated with \f2dpmem\fP.  If another process has
+already acquired the lock, the calling process will not return until
+the lock is acquired.  Whether the process blocks or spins is a
+function of the machine configuration.  (see \f3\%usconfig\fP).
+\f3\%pfDataPool::unlock\fP unlocks \f2dpmem\fP.  A
+process which double-trips a lock by calling the
+member function \f3\%lock\fP twice in succession will block until the
+lock is unset by another process.  A process may unlock a lock that
+was locked by a different process.
+\f3\%pfDataPool::test\fP returns 0 if \f2dpmem\fP is
+unlocked and 1 if it is locked.
+
+pfDataPool memory may be accessed without using the lock and unlock
+feature; however this defeats the mutual exclusion feature provided by
+pfDataPool functions.
+
+A data pool must occupy the same range of virtual memory addresses in
+all processes that attach to it. \f3\%pfDataPool::attach\fP will fail if
+something else has already been mapped into the required address
+space, e.g. as a result of mmap or sbrk.  To minimize this risk, the
+member function \f3\%create\fP tries to place new datapools above the main
+shared memory arena created by \f3\%pfInitArenas\fP.  The address at which
+the next datapool will be created can be overridden by calling
+\f3\%pfDataPool::setAttachAddr\fP with the \f2addr\fP argument
+specifying the desired address.  An \f2addr\fP of NULL tells Performer
+to return to its normal placement efforts.  The next attachment
+address is returned by \f3\%pfDataPool::getAttachAddr\fP.
+
+In the absence of a shared memory arena created by \f3\%pfInitArenas\fP,
+\f3\%create\fP lets the kernel choose the data pool
+placement.
+
+Deleting a data pool with \f3\%pfDelete\fP or delete unmaps the
+data pool from virtual memory as well as deleting the pfDataPool
+data structure.
+
+.SH NOTES
+
+
+pfDataPool functionality is not currently supported under
+the single processor version of Performer on Linux.
+
+When a datapool is created, a file is created in "/usr/tmp" or
+\f3\%PFTMPDIR\fP.  The file name will end with the string ".pfdpool".  If
+\f3\%pfDataPool::release\fP is not called to unlink
+the datapool, this file will remain in the file system after the
+program exits, taking up disk space.
+
+When using pfDataPools between unrelated processes, you can reduce
+memory conflicts by having the application that uses more virtual
+memory create the datapool and having the smaller application attach
+to the datapool before allocating memory that might cause conflicts.
+Alternately, if an address is known to be safe for both applications,
+it can be specified using
+\f3\%pfDataPool::setAttachAddr\fP.
+.SH SEE ALSO
+amalloc,
+pfInitArenas,
+usconfig,
+usinit,
+ussetlock,
+ustestlock,
+usunsetlock

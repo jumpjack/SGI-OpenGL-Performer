@@ -1,0 +1,421 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfDispListOptimizer" "3pf"
+.SH NAME
+.upperok
+.B pfGetDLOptimizerTmpMemory,
+.B pfGetDLOptimizerTmpGSet,
+.B pfGetDLOptimizerMatrix,
+.B pfDLOptimizerCloneGSet,
+.B pfDLOptimizerOptimize,
+.B pfGetDLOptimizerChannel,
+.B pfGetDLOptimizerNumServers,
+.B pfGetDLOptimizerMyId,
+.B pfGetDLOptimizerOptimizationMask
+\- 
+Set and get pfDispListOptimizer environment, Allocate temporary objects.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'unsigned\ int\ \ \ 'u
+#include <Performer/pf.h>
+.nf
+.fi
+.TP
+void*
+\f3\%pfGetDLOptimizerTmpMemory\fP(pfDispListOptimizer*\ _op,
+'in +2
+'ll -2
+int\ size);
+.in
+.ll
+.nf
+.fi
+.TP
+pfGeoSet*
+\f3\%pfGetDLOptimizerTmpGSet\fP(pfDispListOptimizer*\ _op);
+.nf
+.fi
+.TP
+pfMatrix*
+\f3\%pfGetDLOptimizerMatrix\fP(pfDispListOptimizer*\ _op,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.nf
+.fi
+.TP
+pfGeoSet*
+\f3\%pfDLOptimizerCloneGSet\fP(pfDispListOptimizer*\ _op,
+'in +2
+'ll -2
+pfGeoSet\ *gset,
+unsigned\ int\ copyMask);
+.in
+.ll
+.nf
+.fi
+.TP
+pfGeoSet*
+\f3\%pfDLOptimizerOptimize\fP(pfDispListOptimizer*\ _op,
+'in +2
+'ll -2
+pfGeoSet\ *gset);
+.in
+.ll
+.nf
+.fi
+.TP
+pfChannel*
+\f3\%pfGetDLOptimizerChannel\fP(pfDispListOptimizer*\ _op);
+.nf
+.fi
+.TP
+int
+\f3\%pfGetDLOptimizerNumServers\fP(pfDispListOptimizer*\ _op);
+.nf
+.fi
+.TP
+int
+\f3\%pfGetDLOptimizerMyId\fP(pfDispListOptimizer*\ _op);
+.nf
+.fi
+.TP
+unsigned int
+\f3\%pfGetDLOptimizerOptimizationMask\fP(pfDispListOptimizer*\ _op);
+.fi
+
+.Ex
+.nf
+
+typedef pfGeoSet *(*pfSidekickFunc)(pfGeoSet *gset, pfDispListOptimizer *op, void *userData);
+.Ee
+.fi
+.na
+
+
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfDispListOptimizer\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfDispListOptimizer\fP.
+Casting an object of class \f3\%pfDispListOptimizer\fP
+to an object of class \f3\%pfObject\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfDispListOptimizer\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH DESCRIPTION
+
+
+A \f3\%pfDispListOptimizer\fP is the active component of any CULL_SIDEKICK
+process.  A CULL_SIDEKICK process allocates a \f3\%pfDispListOptimizer\fP for every
+pfDispList on every pfChannel on its pfPipe. An application never allocates a
+\f3\%pfDispListOptimizer\fP. Performer provides a pointer to a
+\f3\%pfDispListOptimizer\fP when invoking a CULL_SIDEKICK user function.
+
+The CULL_SIDEKICK set of processes runs in parallel with any CULL process.
+When the CULL process decides that some pfGeoSets are visible, it puts them on
+a pfDispList. The CULL_SIDEKICK process traverses this pfDispList as it fills
+up. The CULL_SIDEKICK tracks some graphic state elements defined on the
+pfDispList. When the CULL_SIDEKICK process hits a pfGeoSet, it has two choices:
+(1) If the application didn't specify a user function, the CULL_SIDEKICK
+process runs per-orimitive culling on the pfGeoSet primitives. (2) If the
+application specified a user function, the CULL_SIDEKICK process calls the user
+function providing a pointer to the \f3\%pfDispListOptimizer\fP object processing
+the current pfDispList.
+
+An application callback of type \f2pfSidekickFunc\fP receives as input a pointer to a pfGeoSet \f2gset\fP, a pointer to a \f3\%pfDispListOptimizer\fP \f2op\fP and a
+pointer to a user-data buffer \f2userData\fP.
+It may access the \f3\%pfDispListOptimizer\fP pointer in
+order to retrieve some contextual information about the calling CULL_SIDEKICK
+process and about the current graphic state. The application may also access
+the \f3\%pfDispListOptimizer\fP pointer in order to allocate temporary memory
+blocks and temporary pfGeoSets.
+The application should treat the \f2gset\fP pointer as read-only. \f2gset\fP isn't
+multi-buffered by default.
+
+\f3\%pfGetDLOptimizerMatrix\fP
+provides access to the current transformation matrices.  When the DRAW process
+renders \f2gset\fP it would load this matrix to OpenGL. \f2which\fP selects the
+returned matrix. It should be one of the following values:
+
+.RS
+.TP 5
+\f3\%PFSK_MODELVIEW\fP
+Return the MODELVIEW matrix.
+.TP
+\f3\%PFSK_PROJECTION\fP
+Return the PROJECTION matrix.
+.TP
+\f3\%PFSK_COMBINED\fP
+Return the concatenation of the the MODELVIEW and PROJECTION matrices.
+.RE
+
+\f3\%pfDLOptimizerCloneGSet\fP returns
+a temporary clone of \f2gset\fP. This clone pfGeoSet should not be used outside
+the context of the \f3\%pfDispListOptimizer\fP user function.  Performer keeps no
+reference counts on the temporary pfGeoSets. They are re-used as soon as the
+DRAW process finishes rendering their corresponding pfDispList. \f2copyMask\fP
+specifies what attributes of the original pfGeoSet are to be copied to the
+clone pfGeoSet. It is a bitwose OR of the constants: \f3\%PFSK_COORD3\fP,
+\f3\%PFSK_COLOR4\fP, \f3\%PFSK_NORMAL3\fP, \f3\%PFSK_TEXCOORD2\fP, \f3\%PFSK_ATTR_LENGTHS\fP.
+
+\f3\%pfGetDLOptimizerTmpMemory\fP
+returns a temporary buffer of side at least \f2size\fP bytes. This buffer use
+useful for replacing pfGeoSet attribute buffers. Similar to the temporary
+pfGeoSet above, this buffer should not be used outside the context of the
+\f3\%pfDispListOptimizer\fP user function.
+
+\f3\%pfDLOptimizerOptimize\fP runs the
+default optimization algorithm on \f2gset\fP. It returns a pointer to a pfGeoSet.
+This returned value may be any of the following:
+.RS
+.TP 5
+The same as \f2gset\fP -
+This means that the optimization algorithm left \f2gset\fP unchanged. Either
+because it is completely visible, or because its primitive type is not
+supported.
+.TP
+A new non-NULL pointer -
+This means that the optimization algorithm cloned \f2gset\fP and replaced its
+contents with the visible postions of the original pfGeoSet \f2gset\fP. A user
+function may make farther changes to the returned pfGeoSet, or it may clone it
+again and change the cloned pfGeoSet.
+.TP
+NULL -
+This means that the optimization algorithm decided that all the primitives in
+\f2gset\fP are not visible.
+.RE
+
+\f3\%pfGetDLOptimizerChannel\fP
+returns a pointer to the pfChannel where \f2gset\fP was visible.
+
+\f3\%pfGetDLOptimizerNumServers\fP
+returns the number of CULL_SIDEKICK processes participating in optimizing
+the pfDispLists in this pfPipe. The default number is 1. It may be changed
+by calling \f3\%pfMultithread\fP.
+
+\f3\%pfGetDLOptimizerMyId\fP returns the
+index of this CULL_SIDEKICK process. This index is always between zero and
+\f3\%pfGetDLOptimizerNumServers\fP.
+
+\f3\%pfGetDLOptimizerOptimizationMask\fP
+returns the optimization mask for this CULL_SIDEKICK process. The optimization
+mask is specified per-pfPipe using \f3\%pfMultithreadParami\fP (see man page).
+
+The \f3\%pfDispListOptimizer\fP user function should return a pfGeoSet pointer.
+This pointer replaces the original \f2gset\fP pointer on the pfDispList. In other
+words, instead of rendering \f2gset\fP, the DRAW process would render the
+returned pfGeoSet. The user function may also return NULL. This means that
+the original pfGeoSet \f2gset\fP should be skipped by the DRAW process.
+
+Here is a sample user function. This function changes the contents of one
+vertex of a pfGeoSet.
+
+.Ex
+.nf
+
+pfGeoSet *
+myUserFunction(pfGeoSet *gset, pfDispListOptimizer *op, void *userData)
+{
+    pfGeoSet    *new_gset;
+    float       *v;
+    ushort      *ilist;
+
+    // Clone gset. Request a complete copy of all its attributes
+    new_gset = op -> cloneGSet(gset,
+                                PFSK_COORD3 |
+                                PFSK_COLOR4 |
+                                PFSK_NORMAL3 |
+                                PFSK_TEXCOORD2 |
+                                PFSK_ATTR_LENGTHS);
+
+    // Get a pointer to the PFGS_COORD3 attribute of the cloned pfGeoSet
+    new_gset -> getAttrLists(PFGS_COORD3, &v, &ilist);
+
+    // Set the first vertex of the cloned pfGeoSet to (10,10,10)
+    v[0] = 10.0;
+    v[1] = 10.0;
+    v[2] = 10.0;
+
+     // Return the cloned pfGeoset: tell the pfDispListOptimizer to
+     // replace the pointer `gset' by `new_gset' in the display list.
+     // The DRAW process shall render new_gset instead of gset.
+    return new_gset;
+}
+.Ee
+.fi
+.na
+
+
+An application can turn optimization of specific pfGeoSets on or off
+by calling \f3\%pfGSetOptimize\fP. By default,
+all pfGeoSets are optimized.
+
+.SH SEE ALSO
+pfMultithreadParami,
+pfMultithreadParamf,
+pfMultithreadParam,
+pfMultiprocess

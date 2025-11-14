@@ -1,0 +1,504 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfMesh" "3pf"
+.SH NAME
+.upperok
+.B pfMesh
+\- 
+Keeps track of topology of an object
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfMeshVertex\ *\ \ \ 'u
+#include <Performer/pf/pfMesh.h>
+.nf
+.fi
+.TP
+pfMesh *
+\f3\%pfMesh::pfMesh\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfMesh::setFlags\fP(int\ which,
+'in +2
+'ll -2
+int\ value);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfMesh::getFlags\fP(int\ which);
+.nf
+.fi
+.TP
+void
+\f3\%pfMesh::setVal\fP(int\ which,
+'in +2
+'ll -2
+float\ \ val);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfMesh::getVal\fP(int\ which,
+'in +2
+'ll -2
+float\ *val);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfMesh::setAttr\fP(int\ which,
+'in +2
+'ll -2
+void\ *attr);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfMesh::getAttr\fP(int\ which,
+'in +2
+'ll -2
+void\ **attr);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfMesh::getNumVertices\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfMesh::setNumVertices\fP(int\ num);
+.nf
+.fi
+.TP
+pfMeshVertex *
+\f3\%pfMesh::getVertex\fP(int\ i);
+.nf
+.fi
+.TP
+pfVec3 *
+\f3\%pfMesh::getVertexCoords\fP(int\ i);
+.nf
+.fi
+.TP
+int
+\f3\%pfMesh::getEdgeType\fP(int\ v,
+'in +2
+'ll -2
+int\ v1);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfMesh::getNumFaces\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfMesh::setNumFaces\fP(int\ num);
+.nf
+.fi
+.TP
+void
+\f3\%pfMesh::addGeoSet\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ currentPart,
+pfMatrix\ *xform);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfMesh::addTriangle\fP(pfVec3\ *v1,
+'in +2
+'ll -2
+pfVec3\ *v2,
+pfVec3\ *v3,
+pfMatrix\ *xform,
+int\ part,
+pfGeoState\ *gstate);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfMesh::addFace\fP(pfVec3\ **verts,
+'in +2
+'ll -2
+int\ num,
+pfMatrix\ *xform,
+int\ part,
+pfGeoState\ *gstate);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfMesh::getTriangle\fP(int\ t,
+'in +2
+'ll -2
+int\ *v1,
+int\ *v2,
+int\ *v3);
+.in
+.ll
+.nf
+.fi
+.TP
+pfMeshFace *
+\f3\%pfMesh::getFace\fP(int\ t);
+.nf
+.fi
+.TP
+pfBox *
+\f3\%pfMesh::getBBox\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfMesh::setBBox\fP(pfBox\ *b);
+.nf
+.fi
+.TP
+pfSphere *
+\f3\%pfMesh::getGridBsphere\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfMesh::setGridBsphere\fP(pfSphere\ *b);
+.nf
+.fi
+.TP
+void
+\f3\%pfMesh::splitVertices\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfMesh::updateMesh\fP(void);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfMesh\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfMesh\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfMesh\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+A pfMesh is a high level OpenGL Performer class, it is derived from
+a pfObject for memory allocation purposes.
+A pfMesh is used to store the information about a topology of an object.
+A pfMesh stores the object as a collection of pfMeshVertices and
+flat pfMeshFaces (these two classes are described their corresponding man
+pages). It is possible to query the mesh to determine the
+information about neighbors of a given vertex or a face. This information
+is required by various algorithms, for example, for evaluating subdivision
+surfaces or for simplification of objects.
+
+You can build a pfMesh for a given object in several ways.
+First, you can use the function \f3\%pfdAffNodeToMesh\fP that parses a
+given node and adds all its geometry to the mesh.
+Second, you can write your own traverser and for each
+pfGeoSet you can call the function
+\f3\%pfMesh::addGeoSet\fP.
+Third, you can call the function
+\f3\%pfMesh::addTriangle\fP or
+\f3\%pfMesh::addFace\fP and add each face separately.
+Fourth, in case you would like to have full control over the topology
+stored in the pfMesh you can directly set the array of faces and vertices.
+To do that you can create the corresponding arrays by calling
+\f3\%pfMesh::setNumFaces\fP and
+\f3\%pfMesh::setNumVertices\fP and then set
+each face and vertex separately. You can get the pointer to the array item
+by calling the function \f3\%pfMesh::getVertex\fP
+and \f3\%pfMesh::getFace\fP, respectively.
+
+When using function \f3\%pfMesh::addGeoSet\fP
+you can specify the pfGeoSet, the number of a mesh part and the current
+transformation. The information about parts can be used to mark edges.
+Each edge is automatically marked as
+.RS
+.TP 19
+\f3\%PFM_EDGE_NORMAL\fP
+edge with two adjacent faces.
+.TP
+\f3\%+PFM_EDGE_BOUNDARY\fP
+edge with one adjacent face to the left of the edge
+\f3\%-PFM_EDGE_BOUNDARY\fP
+edge with one adjacent face to the right of the edge
+.TP
+\f3\%PFM_EDGE_SPLIT\fP
+edge with more than one adjacent face (it can happen in case of non-manifold
+surfaces).
+.RE
+
+You can mark edges between different parts as  \f3\%PFM_EDGE_CREASE\fP, if
+flag \f3\%PFM_FLAG_CREASES_BETWEEN_PARTS\fP is set (see below). Note, that
+also edges between faces with different pfGeoState are usually marked as
+creases.
+
+The part index and the transformation is also provided to functions
+\f3\%pfMesh::addTriangle\fP and
+\f3\%pfMesh::addFace\fP.
+In addition, you need to set also the pfGeoState of the triangle or face.
+
+When setting vertices and faces directly and accessing them through a pointer
+you need to set all vertex and face parameters. See man page for pfMeshFace
+and pfMeshVertex.
+
+The function \f3\%pfMesh::splitVertices\fP
+has to be called after all vertices are set, regardless which of the
+four methods is used. This functions performs extra post-processing that
+cleans the mesh in cases the object is not a manifold (see man page
+for pfMeshVertex for more details).
+
+.br
+
+The following flags can be set to 0 or 1:
+.RS
+.TP 25
+\f3\%PFM_FLAG_TRIANGULATE\fP
+if this flag is set quads and polygon processed in
+\f3\%pfMesh::addGeoSet\fP are triangulated.
+Used, for example, for Loop subdivision. It is off by default.
+
+.TP
+\f3\%PFM_FLAG_TEST_ORIENTATION\fP
+if set the normal at the first vertex of a face is
+compared with the face normal and if they point in the opposite directions
+the order of vertices is is changed. Off by default.
+
+.TP
+\f3\%PFM_FLAG_CREASES_BETWEEN_PARTS\fP
+automatically mark edges between different parts as creases. On by default.
+
+.TP
+\f3\%PFM_FLAG_CREASES_BETWEEN_GEOSTATES\fP
+automatically mark edges between pfGeoSets with different pfGeoStates.
+On by default.
+
+.TP
+\f3\%PFM_FLAG_QUAD_TSTRIPS\fP
+if set set triangle strips processed in
+\f3\%pfMesh::addGeoSet\fP are converted
+to quads, even if the quads are not planar. Off by default.
+
+.TP
+\f3\%PFM_FLAG_USE_VERTEX_GRID\fP
+if set a grid is used when adding faces and checking for existing vertices.
+You have to set the bounding sphere of the mesh to be able to used the grid
+\f3\%pfMesh::setGridBsphere\fP.
+Off by default.
+
+.RE
+
+The following values can be set:
+.RS
+.TP 24
+\f3\%PFM_EPSILON\fP
+the epsilon is used when comparing vertices. The default is 1e-6 or if the
+grid is defined, 1e-6 multiplied by a ratio of grid diameter to grid
+resolution along x axis.
+
+.TP
+\f3\%PFM_VERTEX_GRID_SIZE_X\fP
+.TP
+\f3\%PFM_VERTEX_GRID_SIZE_Y\fP
+.TP
+\f3\%PFM_VERTEX_GRID_SIZE_Z\fP
+.TP
+\f3\%PFM_VERTEX_GRID_SIZE\fP
+set the resolution of the grid used for comparing
+vertices. Either one value at the time, or all three at once.
+The default grid size is 32x32x32.
+
+.RE
+
+You can also query the bounding box of the mesh using
+\f3\%pfMesh::getBBox\fP. This bounding box is
+computed automatically around the mesh vertices.
+
+You can use the function \f3\%pfMesh::updateMesh\fP
+to automatically detect which vertices have been changed and marked them
+and the corresponding faces. This can be used in case of dynamic control
+meshes (see man page for pfSubdivSurface for an example). Since each
+vertex stores both the pointer to the original vertex location and the
+vertex coordinates any changes can be easily detected by
+comparing these values.
+
+.br
+
+.SH SEE ALSO
+pfMeshFace,
+pfMeshVertex,
+pfdAddNodeToMesh,
+pfSubdivSurface,
+pfObject,
+pfNode

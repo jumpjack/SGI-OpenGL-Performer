@@ -1,0 +1,693 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "gpu" "3pf"
+.SH NAME
+.upperok
+.B pfdLoadFile_gpu
+\- 
+Loader for loading xml based .gpu Performer files
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfNode*\ \ \ 'u
+pfNode*
+\f3\%pfdLoadFile_gpu\fP(const\ char\ *fileName);
+.fi
+.SH DESCRIPTION
+
+
+\f3\%pfdLoadFile_gpu\fP loads .gpu files, an XML based database
+format which allows users to add shader programs and parameters
+to existing databases more easily.
+
+The XML tag hierarchy is as follows:
+
+.RS
+<gpuData>
+.RS
+<Database>
+.RS
+<Node>
+.RS
+<VertexProgram />
+.br
+<FragmentProgram />
+.br
+<ProgramParameter>
+.RS
+<ProgramType />
+.br
+<ParameterType />
+.br
+<Index />
+
+<Value />
+
+<Callback />
+.RE
+</ProgramParameter>
+.br
+
+<VertexShader />
+.br
+<FragmentShader />
+.br
+<ShaderUniform>
+.RS
+<Value />
+
+<Callback />
+.RE
+</ShaderUniform>
+
+<Material>
+.RS
+<Face />
+.br
+<ColorMode />
+.br
+<Ambient />
+.br
+<Diffuse />
+.br
+<Specular />
+.br
+<Shininess />
+.RE
+</Material>
+
+<Texture>
+.RS
+<TextureUnit />
+
+<File />
+
+<Slice />
+
+<Volume />
+
+<NegativeXFile />
+.br
+<PositiveXFile />
+.br
+<NegativeYFile />
+.br
+<PositiveYFile />
+.br
+<NegativeZFile />
+.br
+<PositiveZFile />
+.RE
+</Texture>
+.RE
+</Node>
+.RE
+
+.RS
+<Root>
+.RS
+<VertexProgram />
+.br
+<FragmentProgram />
+.br
+<ProgramParameter>
+.RS
+<ProgramType />
+.br
+<ParameterType />
+.br
+<Index />
+
+<Value />
+
+<Callback />
+.RE
+</ProgramParameter>
+.br
+
+<VertexShader />
+.br
+<FragmentShader />
+.br
+<ShaderUniform>
+.RS
+<Value />
+
+<Callback />
+.RE
+</ShaderUniform>
+
+<Material>
+.RS
+<Face />
+.br
+<ColorMode />
+.br
+<Ambient />
+.br
+<Diffuse />
+.br
+<Specular />
+.br
+<Shininess />
+.RE
+</Material>
+
+<Texture>
+.RS
+<TextureUnit />
+
+<File />
+
+<Slice />
+
+<Volume />
+
+<NegativeXFile />
+.br
+<PositiveXFile />
+.br
+<NegativeYFile />
+.br
+<PositiveYFile />
+.br
+<NegativeZFile />
+.br
+<PositiveZFile />
+.RE
+</Texture>
+.RE
+</Root>
+.RE
+</Database>
+.RE
+</gpuData>
+.RE
+
+VertexProgram, FragmentProgram, and ProgramParameter tags should be used
+in conjunction to define data related to assembly style gpu programs.
+VertexShader, FragmentShader, and ShaderUniform tags should be used
+together to define data related to GLslang style gpu shaders.  These
+tags cannot be mixed.
+
+All tag names can be in any case.
+
+\f3\%Specific Tag Information\fP
+
+Attributes are strings included in an opening tag (e.g.,
+
+.RS
+<Node name="tire">
+.RE
+
+where name is an attribute of the Node tag).
+
+Subtags are tags included in the body of the tag (e.g.,
+
+.RS
+<Node>
+.RS
+<Material />
+.RE
+</Node>
+.RE
+
+where material is a subtag of Node tag).
+
+Values are data in the body of a tag only enclosed by that tag (e.g.,
+
+.RS
+<Index>6</Index>
+.RE
+
+where the value of the Index tag is 6).
+
+<gpuData>
+.br
+Subtags:
+.RS
+<Database>
+.RE
+
+This tag is the top level container, and may contain as many <Database> tags
+as desired.
+
+<Database>
+.br
+Attributes:
+.RS
+\f3\%file\fP - mandatory attribute which indicates the file to load to
+be modified by the subtags of this tag.
+.RE
+
+Subtags:
+.RS
+<Node>
+.br
+<Root>
+.RE
+
+This a high level container.  The subtags enable specifying whether the
+data should be applied to a subtree rooted at a specified node (found
+by name), or applied to the entire tree.  If a <Database> tag includes
+both <Node> and <Root> tags, then any data from the <Root> will be
+applied first and then overwritten by specific data from <Node> tags.
+
+<Node>
+.br
+Attributes:
+.RS
+\f3\%name\fP - name of the node in the scenegraph to apply the data to.
+.RE
+
+Subtags:
+.RS
+<VertexProgram>
+.br
+<FragmentProgram>
+.br
+<ProgramParameter>
+.br
+<VertexShader>
+.br
+<FragmentShader>
+.br
+<ShaderUniform>
+.br
+<Material>
+.br
+<Texture>
+.RE
+
+This tag is a container to the data to be applied to the node specified by
+the name attribute.  This is a cascading application - that is, applying the
+data to a node will also apply the data to all children of the node.
+
+<Root>
+.br
+Subtags:
+.RS
+<VertexProgram>
+.br
+<FragmentProgram>
+.br
+<ProgramParameter>
+.br
+<VertexShader>
+.br
+<FragmentShader>
+.br
+<ShaderUniform>
+.br
+<Material>
+.br
+<Texture>
+.RE
+
+This tag is a container to the data to be applied to the entire database
+loaded.
+
+<VertexProgram>
+.br
+Value:
+.RS
+The name of the file containing the vertex program to apply
+.RE
+
+This tag specifies the vertex program to apply to a subtree of the parent
+node tag.  The program should be in the ARB_vertex_program format.
+
+<FragmentProgram>
+.br
+Value:
+.RS
+The name of the file containing the fragment program to apply
+.RE
+
+This tag specifies the fragment program to apply to a subtree of the parent
+node tag.  The program should be in the ARB_fragment_program format.
+
+<ProgramParameter>
+.br
+Attributes:
+.RS
+\f3\%name\fP - an optional string with the parameter name.
+.RE
+
+Subtags:
+.RS
+<ProgramType>
+.br
+<ParameterType>
+.br
+<Index>
+.br
+<Value>
+.br
+<Callback>
+.RE
+
+This tag specifies data related to a single program parameter used with
+the ARB_vertex_program and ARB_fragment_program style gpu programs.
+There are two different types of parameters, set value parameters, and
+callback parameters.  All parameters require valid <ProgramType>,
+<ParameterType>, and <Index> tags.  Set value parameters require the
+<Value> tag.  Callback parameters require the <Callback> tag.
+These two tags should not be mixed.
+
+<ProgramType>
+.br
+Value:
+.RS
+The type of the program the parameteris used with, either \f3\%vertex\fP
+or \f3\%fragment\fP
+.RE
+
+<ParameterType>
+.br
+Value:
+.RS
+The type of parameter, either \f3\%local\fP or \f3\%environment\fP.
+.RE
+
+<Index>
+.br
+Value:
+.RS
+An integer which indicates which location this parameter will be
+placed.  This location is the index used in the corresponding
+program to access the value associated to this parameter.
+.RE
+
+<Value>
+.br
+Attributes:
+.RS
+\f3\%size\fP - the number of elements of the specified type
+in the value.
+
+\f3\%type\fP - the data type of the value elements, and must be
+one of:  \f3\%float\fP, \f3\%int\fP, \f3\%sampler1D\fP, \f3\%sampler2D\fP,
+\f3\%sampler3D\fP, \f3\%samplerCube\fP, \f3\%sampler1DShadow\fP, or
+\f3\%sampler2DShadow\fP.
+.RE
+
+Value:
+.RS
+A comma separated list of elements, of the type described in
+the \f3\%type\fP attribute, of the length indicated in the
+\f3\%size\fP attribute.
+.RE
+
+This tag is only used with set value parameters.  Default size is 1,
+and default type is float.  Other types or sizes must be specified
+with the appropriate attributes.  The sampler data types are only
+appropriate for shader uniforms, and not for program parameters.
+An example of a fully specified <Value> tag:
+
+.RS
+<Value size="4" type="float">0.25, 0.5, 0.35, 1.0</Value>
+.RE
+
+<Callback>
+.br
+Attributes:
+.RS
+\f3\%modifier\fP - describes the modification done to the input provided by
+the callback parameter done before setting to the program parameter.
+Can be one of \f3\%inverse\fP, \f3\%transpose\fP, or \f3\%inverseTranspose\fP.
+For certain parameters, only certain modifiers will have effect.
+
+\f3\%value\fP - a single floating point value used in conjunction with
+parameter to calculate output.
+.RE
+
+Value:
+.RS
+The parameter used for callback to calculate parameter value. Legal
+callback types are, with \f3\%value\fP attribute information :
+.RS
+\f3\%ModelMatrix\fP - ignores callback value
+.br
+\f3\%ViewMatrix\fP - ignores callback value
+.br
+\f3\%ViewPosition\fP - ignores callback value
+.br
+\f3\%Timer\fP - callback value indicates time when timer resets to zero
+.RE
+.RE
+
+Callback tags indicate that resulting data passed to a program parameter or
+shader uniform will come from updated graphics state.  The value of the
+tag indicates which parameter is the input.  This can be modified by the
+specification of a \f3\%modifier\fP or used in conjunction with a single
+\f3\%value\fP, specifiable by attributes, to calculate a resulting output
+value which will be updated per frame on a parameter.  Callbacks which
+reference matrices can be modified by the above modifiers (inverse,
+transpose, and inverse transpose).
+
+For example, a valid callback to set the value of a uniform to the
+inverse of the model matrix would be:
+
+.RS
+<Callback modifier="inverse">ModelMatrix</Callback>
+.RE
+
+or to set a timer which cycles every 60 seconds:
+
+.RS
+<Callback value="60.0">Timer</Callback>
+.RE
+
+<VertexShader>
+.br
+Value:
+.RS
+The name of the file containing the vertex shader to apply
+.RE
+
+This tag specifies the vertex shader to apply to a subtree of the parent
+node tag.  The program should be written in ARB_shading_language_100
+format.
+
+<FragmentShader>
+.br
+Value:
+.RS
+The name of the file containing the fragment shader to apply
+.RE
+
+This tag specifies the fragment shader to apply to a subtree of the parent
+node tag.  The program should be written in ARB_shading_language_100
+format.
+
+<ShaderUniform>
+.br
+Attributes:
+.RS
+\f3\%name\fP - a mandatory string with the parameter name.
+.RE
+
+Subtags:
+.RS
+<Value>
+.br
+<Callback>
+.RE
+
+This tag specifies data related to a single program parameter used with
+the ARB_shading_language style gpu programs.  There are two different types
+of parameters, set value parameters, and callback parameters.  All
+parameters require valid <ProgramType>, <ParameterType>, and <Index>
+tags.  Set value parameters require the <Value> tag.  Callback parameters
+require the <Callback> tag.  These two tags should not be mixed.  Unlike
+program parameters, the name attribute is mandatory, as names are used for
+indexing instead of integers in GLslang programs.
+
+<Material>
+.br
+Subtags:
+.RS
+<Face>
+.br
+<ColorMode>
+.br
+<Ambient>
+.br
+<Diffuse>
+.br
+<Specular>
+.br
+<Shininess>
+.RE
+
+Describes a material to apply to all geometry under the given node.
+
+<Face>
+.br
+Value:
+.RS
+Either \f3\%front\fP, \f3\%back\fP, or \f3\%both\fP, describing which face of the
+geometry this material effects.  The default is \f3\%front\fP.
+.RE
+
+<ColorMode>
+.br
+Value:
+.RS
+Either \f3\%ambient\fP, \f3\%diffuse\fP, \f3\%ambientAndDiffuse\fP, \f3\%specular\fP,
+or \f3\%off\fP, indicating the color material mode used by this material.
+Color material mode indicates the per vertex colors are used to
+modify current material values.  The default is \f3\%off\fP.
+.RE
+
+<Ambient>
+.br
+<Diffuse>
+.br
+<Specular>
+.br
+Value:
+.RS
+Four comma separated floating point values describing the appropriate
+material property.
+.RE
+
+<Shininess>
+.br
+Value:
+.RS
+A single floating point value describing the shininess of the surface.
+.RE
+
+<Texture>
+.br
+Attributes:
+.RS
+\f3\%type\fP - mandatory attribute describing the format of the texture,
+either \f3\%2D\fP, \f3\%3D\fP, or \f3\%CubeMap\fP.
+.RE
+
+Subtags:
+.RS
+<TextureUnit>
+.br
+<File>
+.br
+<Volume>
+.br
+<Slice>
+.br
+<NegativeXFile>
+.br
+<PositiveXFile>
+.br
+<NegativeYFile>
+.br
+<PositiveYFile>
+.br
+<NegativeZFile>
+.br
+<PositiveZFile>
+.RE
+
+Describes a texture to apply to all geometry under the given node.  A
+texture must be have a type of either \f3\%2D\fP, \f3\%3D\fP, or \f3\%CubeMap\fP.
+All texture types must include the <TextureUnit> tag.  2D types must
+have a single <File> tag.  3D textures have either a single
+<Volume> tag, or several <Slice> tags, with each slice describing a
+single 2D layer of the 3D texture.  Cubemaps can be specified with one
+each of the <NegativeXFile>, <PositiveXFile>, <NegativeYFile>,
+<PositiveYFile>, <NegativeZFile>, and <PositiveZFile> tags.
+
+<TextureUnit>
+.br
+Value:
+.RS
+A single integer indicating which texture unit the texture will be
+placed in.
+.RE
+
+<File>
+.br
+Value:
+.RS
+The filename for a 2D texture
+.RE
+
+<Volume>
+.br
+Attributes:
+.RS
+\f3\%width\fP - integer, measuring distance of the range of the x (or s)
+coordinate in texels.
+
+\f3\%height\fP - integer, measuring distance of the range of the y (or t)
+coordinate in texels.
+
+\f3\%depth\fP - integer measuring distance of the range of the z (or u)
+coordinate in texels.
+.RE
+
+Value:
+.RS
+The name of the file with the data.
+.RE
+
+3D texture data can be supplied in a raw format, where the data is in
+RGBA format, with each channel being an unsigned byte (i.e., each four-tuple
+of color data is an unsigned int).  The size of the texture must be
+specified in the attributes to insure correct loading of the data.
+
+<Slice>
+.br
+Value
+.RS
+The filename of the next file in the stack.
+.RE
+
+Slice tags must be specified in the order they are to be added to the
+stack to create the 3D texture, with earlier slices related to lower
+z values.  All slices of a volume must have equal dimensions, data type,
+and number of components.
+
+<NegativeXFile>
+.br
+<PositiveXFile>
+.br
+<NegativeYFile>
+.br
+<PositiveYFile>
+.br
+<NegativeZFile>
+.br
+<PositiveZFile>
+.br
+Value:
+.RS
+The filename of the file used for the appropriate side of the cube.
+.RE
+
+These tags are only used for cube map textures.  All files of a single
+cube map must have equal dimensions, data type, and number of components.
+
+Two sample .gpu files are provided, in
+/usr/share/Performer/data/marblecow/marblecow.gpu and
+/usr/share/Performer/data/plastictorus/torus.gpu.  These samples will only
+work on platforms which support either OpenGL 2.0 or the
+GL_ARB_shading_language_100 extension.
+
+.SH NOTES
+
+The libpfdb source code, object code and documentation are provided
+as unsupported software.  Routines are subject to change in future
+releases.
+
+.SH SEE ALSO
+pfdLoadFile(3pf),
+pfVertexProgram,
+pfFragmentProgram,
+pfGProgramParms,
+pfShaderProgram,
+pfMaterial,
+pfTexture

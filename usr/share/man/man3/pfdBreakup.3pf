@@ -1,0 +1,50 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfdBreakup" "3pf"
+.SH NAME
+.upperok
+.B pfdBreakup
+\- 
+Create an artificial hierarchy from unstructured input geometry.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfNode\ *\ \ \ 'u
+#include <Performer/pfdu.h>
+.nf
+.fi
+.TP
+pfNode *
+\f3\%pfdBreakup\fP(pfGeode\ *geode,
+'in +2
+'ll -2
+float\ geodeSize,
+int\ stripLength,
+int\ geodeChild);
+.in
+.ll
+.fi
+.SH DESCRIPTION
+
+\f3\%pfdBreakup\fP is now deprecated.  This function simply calls
+\f3\%pfdSpatializeGraph\fP with an octree level which reflects the given
+maximum geode size, the given strip length, and
+PFD_BREAKUP_GEOSETS | PFD_SPATIALIZE_GRAPH as the flags.  The geodeChild
+parameter is currently ignored.  For more control over breaking up and
+spatializing a scene graph, see the \f3\%pfdSpatializeGraph\fP man page.
+\f3\%pfdSpatializeGraph\fP has additional options, and works on both
+indexed and non-indexed geometry for all primitive types.
+
+.SH NOTES
+
+The input geode is not deleted.
+
+The libpfdu source code, object code and documentation are provided
+as unsupported software.  Routines are subject to change in future
+releases.
+.SH SEE ALSO
+pfGeoSet,
+pfGeoArray,
+pfGeode,
+pfNode,
+pfdOptimizeGraph

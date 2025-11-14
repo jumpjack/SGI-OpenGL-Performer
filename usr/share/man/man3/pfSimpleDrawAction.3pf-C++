@@ -1,0 +1,270 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfSimpleDrawAction" "3pf"
+.SH NAME
+.upperok
+.B pfSimpleDrawAction
+\- 
+Simplest draw action which clears channel and allows user to toggle stats and set draw style
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType*\ \ \ 'u
+#include <Performer/pfx/pfSimpleDrawAction.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfSimpleDrawAction::pfSimpleDrawAction\fP();
+.nf
+.fi
+.TP
+static pfType*
+\f3\%pfSimpleDrawAction::getClassType\fP(void);
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfSimpleDrawAction::preDraw\fP(pfChannel\ *,
+'in +2
+'ll -2
+pfViewer\ *);
+.in
+.ll
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfSimpleDrawAction::postDraw\fP(pfChannel\ *,
+'in +2
+'ll -2
+pfViewer\ *);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSimpleDrawAction::setDrawStyle\fP(int\ drawStyle);
+.nf
+.fi
+.TP
+int
+\f3\%pfSimpleDrawAction::getDrawStyle\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfSimpleDrawAction::setDrawStatsStatus\fP(int\ onOrOff);
+.nf
+.fi
+.TP
+int
+\f3\%pfSimpleDrawAction::getDrawStatsStatus\fP();
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfSimpleDrawAction\fP is
+derived from the parent class \f3\%pfDrawAction\fP,
+so each of these member functions of
+class \f3\%pfDrawAction\fP
+are also directly usable with objects
+of class \f3\%pfSimpleDrawAction\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfDrawAction\fP.
+
+.PD 0
+.TP \w'virtual\ void\ \ \ 'u
+virtual void
+\f3\%pfDrawAction::preDraw\fP(pfChannel\ *,
+'in +2
+'ll -2
+pfViewer\ *);
+.in
+.ll
+.PD 0
+.TP
+virtual void
+\f3\%pfDrawAction::postDraw\fP(pfChannel\ *,
+'in +2
+'ll -2
+pfViewer\ *);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfDrawAction\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfSimpleDrawAction\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfSimpleDrawAction\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+
+\f3\%new pfSimpleDrawAction\fP creates and returns a handle to a \f3\%pfSimpleDrawAction\fP. Like other \f3\%pfDrawAction\fPs, \f3\%pfSimpleDrawAction\fPs are always allocated from shared memory and can be deleted by the calling \f3\%pfDelete()\fP.
+
+This particular draw action allows the user to turn on and off stats display and set the draw style. By default, the draw style is set to PFUSTYLE_FILLED and the stats are off. The draw style may be changed via \f3\%pfSimpleDrawAction::setDrawStyle()\fP and retrieved via \f3\%pfSimpleDrawAction::getDrawStyle()\fP.
+
+The stats display may set turned on or off via \f3\%pfSimpleDrawAction::setDrawStatsStatus(int onOrOff)\fP and the current value may be retrieved via \f3\%pfSimpleDrawAction::getDrawStatsStatus()\fP.
+
+.SH NOTES
+
+There is a sample of how to implement draw actions in the /usr/share/Perfomer/src/pguide/libpfx/ directory.
+
+The libpfx source code, object code and documentation are provided as
+unsupported software.  Routines are subject to change in future releases.
+
+The most recent version of this software may be found at the following URL:
+http://oss.sgi.com/projects/performer/.
+
+.SH SEE ALSO
+pfSimpleDrawAction,
+pfViewer,
+pfuPreDrawStyle,
+pfuPostDrawStyle,
+pfChannel

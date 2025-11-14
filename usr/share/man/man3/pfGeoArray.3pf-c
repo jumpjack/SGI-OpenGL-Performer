@@ -1,0 +1,1557 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfGeoArray" "3pf"
+.SH NAME
+.upperok
+.B pfNewGArray,
+.B pfGetGArrayClassType,
+.B pfGArraySetAttr,
+.B pfGArraySetMultiAttr,
+.B pfNumAttrsOfTypeGArray,
+.B pfRemoveAttrGArray,
+.B pfDisableAttrGArray,
+.B pfEnableAttrGArray,
+.B pfGArrayIndexArray,
+.B pfGetGArrayIndexArray,
+.B pfAllowCacheGArray,
+.B pfUpdateDataGArray,
+.B pfGetGArrayNumAttrs,
+.B pfGetGArrayNthAttr,
+.B pfGArrayIsStandardArray,
+.B pfGetGArrayArrayMemSize,
+.B pfGArrayDrawIndex,
+.B pfGArrayXformAttr,
+.B pfGArraySetupCoords,
+.B pfGArrayCleanupCoords,
+.B pfNewVAttr,
+.B pfVAttrAll,
+.B pfVAttrName,
+.B pfGetVAttrName,
+.B pfGetVAttrGLFunc,
+.B pfGetVAttrClientState,
+.B pfGetVAttrMask,
+.B pfGetVAttrInstance,
+.B pfGetVAttrMaskOff,
+.B pfVAttrPtr,
+.B pfGetVAttrPtr,
+.B pfVAttrStride,
+.B pfGetVAttrStride,
+.B pfVAttrDataType,
+.B pfGetVAttrDataType,
+.B pfVAttrSize,
+.B pfGetVAttrSize,
+.B pfVAttrCopy,
+.B pfVAttrCompare
+\- 
+Create, modify and query geometry set objects that use vertex arrays
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'unsigned\ short\ \ \ 'u
+#include <Performer/pr.h>
+.nf
+.fi
+.TP
+pfGeoArray*
+\f3\%pfNewGArray\fP(void\ *arena);
+.nf
+.fi
+.TP
+pfType*
+\f3\%pfGetGArrayClassType\fP(void);
+.nf
+.fi
+.TP
+pfVertexAttr*
+\f3\%pfGArraySetAttr\fP(pfGeoArray*\ _garray,
+'in +2
+'ll -2
+int\ attrType,
+int\ size,
+GLenum\ type,
+GLenum\ stride,
+void\ *ptr);
+.in
+.ll
+.nf
+.fi
+.TP
+pfVertexAttr*
+\f3\%pfGArraySetMultiAttr\fP(pfGeoArray*\ _garray,
+'in +2
+'ll -2
+int\ attrType,
+int\ stage,
+int\ size,
+GLenum\ type,
+GLenum\ stride,
+void\ *ptr);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfNumAttrsOfTypeGArray\fP(const\ pfGeoArray*\ _garray,
+'in +2
+'ll -2
+int\ attrType);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfRemoveAttrGArray\fP(pfGeoArray*\ _garray,
+'in +2
+'ll -2
+pfVertexAttr\ *ai);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfDisableAttrGArray\fP(pfGeoArray*\ _garray,
+'in +2
+'ll -2
+pfVertexAttr\ *ai);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfEnableAttrGArray\fP(pfGeoArray*\ _garray,
+'in +2
+'ll -2
+pfVertexAttr\ *ai);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGArrayIndexArray\fP(pfGeoArray*\ _garray,
+'in +2
+'ll -2
+unsigned\ int\ *iarray);
+.in
+.ll
+.nf
+.fi
+.TP
+unsigned int*
+\f3\%pfGetGArrayIndexArray\fP(const\ pfGeoArray*\ _garray);
+.nf
+.fi
+.TP
+void
+\f3\%pfAllowCacheGArray\fP(pfGeoArray*\ _garray,
+'in +2
+'ll -2
+int\ x);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfUpdateDataGArray\fP(pfGeoArray*\ _garray);
+.nf
+.fi
+.TP
+int
+\f3\%pfGetGArrayNumAttrs\fP(const\ pfGeoArray*\ _garray);
+.nf
+.fi
+.TP
+pfVertexAttr*
+\f3\%pfGetGArrayNthAttr\fP(const\ pfGeoArray*\ _garray,
+'in +2
+'ll -2
+int\ n);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGArrayIsStandardArray\fP(pfGeoArray*\ _garray,
+'in +2
+'ll -2
+pfVertexAttr\ *ai,
+int\ *gtype,
+int\ *gindex);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetGArrayArrayMemSize\fP(pfGeoArray*\ _garray,
+'in +2
+'ll -2
+pfVertexAttr\ *ai,
+int\ *elemSize);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGArrayDrawIndex\fP(pfGeoArray*\ _garray);
+.nf
+.fi
+.TP
+int
+\f3\%pfGArrayXformAttr\fP(pfGeoArray*\ _garray,
+'in +2
+'ll -2
+GLenum\ attrType,
+int\ ptType,
+pfMatrix\ *xform);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGArraySetupCoords\fP(pfGeoArray\ *dis);
+.nf
+.fi
+.TP
+void
+\f3\%pfGArrayCleanupCoords\fP(pfGeoArray\ *dis);
+.nf
+.fi
+.TP
+pfVertexAttr*
+\f3\%pfNewVAttr\fP(pfGeoArray\ *parent,
+'in +2
+'ll -2
+int\ attrType,
+void\ *arena);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfVAttrAll\fP(pfVertexAttr*\ _vattr,
+'in +2
+'ll -2
+void\ *ptr,
+GLsizei\ stride,
+GLenum\ type,
+short\ size);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfVAttrName\fP(pfVertexAttr*\ _vattr,
+'in +2
+'ll -2
+char\ *name);
+.in
+.ll
+.nf
+.fi
+.TP
+char*
+\f3\%pfGetVAttrName\fP(const\ pfVertexAttr*\ _vattr);
+.nf
+.fi
+.TP
+pfFunc
+\f3\%pfGetVAttrGLFunc\fP(const\ pfVertexAttr*\ _vattr);
+.nf
+.fi
+.TP
+GLenum
+\f3\%pfGetVAttrClientState\fP(const\ pfVertexAttr*\ _vattr);
+.nf
+.fi
+.TP
+unsigned short
+\f3\%pfGetVAttrMask\fP(const\ pfVertexAttr*\ _vattr);
+.nf
+.fi
+.TP
+short
+\f3\%pfGetVAttrInstance\fP(const\ pfVertexAttr*\ _vattr);
+.nf
+.fi
+.TP
+short
+\f3\%pfGetVAttrMaskOff\fP(const\ pfVertexAttr*\ _vattr);
+.nf
+.fi
+.TP
+void
+\f3\%pfVAttrPtr\fP(pfVertexAttr*\ _vattr,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.nf
+.fi
+.TP
+void*
+\f3\%pfGetVAttrPtr\fP(const\ pfVertexAttr*\ _vattr);
+.nf
+.fi
+.TP
+void
+\f3\%pfVAttrStride\fP(pfVertexAttr*\ _vattr,
+'in +2
+'ll -2
+GLsizei\ stride);
+.in
+.ll
+.nf
+.fi
+.TP
+GLsizei
+\f3\%pfGetVAttrStride\fP(const\ pfVertexAttr*\ _vattr);
+.nf
+.fi
+.TP
+void
+\f3\%pfVAttrDataType\fP(pfVertexAttr*\ _vattr,
+'in +2
+'ll -2
+GLenum\ type);
+.in
+.ll
+.nf
+.fi
+.TP
+GLenum
+\f3\%pfGetVAttrDataType\fP(const\ pfVertexAttr*\ _vattr);
+.nf
+.fi
+.TP
+void
+\f3\%pfVAttrSize\fP(pfVertexAttr*\ _vattr,
+'in +2
+'ll -2
+short\ size);
+.in
+.ll
+.nf
+.fi
+.TP
+short
+\f3\%pfGetVAttrSize\fP(const\ pfVertexAttr*\ _vattr);
+.nf
+.fi
+.TP
+int
+\f3\%pfVAttrCopy\fP(pfVertexAttr*\ _vattr,
+'in +2
+'ll -2
+const\ pfVertexAttr\ *_src);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfVAttrCompare\fP(const\ pfVertexAttr*\ _vattr,
+'in +2
+'ll -2
+const\ pfVertexAttr\ *_obj);
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfGeoArray\fP is
+derived from the parent class \f3\%pfGeoSet\fP,
+so each of these member functions of
+class \f3\%pfGeoSet\fP
+are also directly usable with objects
+of class \f3\%pfGeoArray\fP.
+Casting an object of class \f3\%pfGeoArray\fP
+to an object of class \f3\%pfGeoSet\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfGeoSet\fP.
+
+.PD 0
+.TP \w'islAppearance*\ \ \ 'u
+void
+\f3\%pfCompileGSet\fP(pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfDrawGSet\fP(pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfDrawHlightedGSet\fP(pfGeoSet*\ gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetNumPrims\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ num);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetNumPrims\fP(const\ pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetPrimType\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetPrimType\fP(const\ pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetPrimLengths\fP(pfGeoSet*\ gset,
+'in +2
+'ll -2
+int\ *lengths);
+.in
+.ll
+.PD 0
+.TP
+int *
+\f3\%pfGetGSetPrimLengths\fP(const\ pfGeoSet*\ gset);
+.PD 0
+.TP
+int
+\f3\%pfGetGSetPrimLength\fP(const\ pfGeoSet*\ gset,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetAttr\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ attr,
+int\ bind,
+void\ *alist,
+ushort\ *ilist);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetAttrBind\fP(const\ pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ attr);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetGSetAttrLists\fP(const\ pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ attr,
+void\ **alist,
+ushort\ **ilist);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetAttrRange\fP(const\ pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ attr,
+int\ *minIndex,
+int\ *maxIndex);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetMultiAttr\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ attr,
+int\ index,
+int\ bind,
+void\ *alist,
+ushort\ *ilist);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetMultiAttrBind\fP(const\ pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ attr,
+int\ index);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetGSetMultiAttrLists\fP(const\ pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ attr,
+int\ index,
+void\ **alist,
+ushort\ **ilist);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetMultiAttrRange\fP(const\ pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ attr,
+int\ index,
+int\ *minIndex,
+int\ *maxIndex);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetDecalPlane\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+pfPlane\ *plane);
+.in
+.ll
+.PD 0
+.TP
+pfPlane *
+\f3\%pfGetGSetDecalPlane\fP(pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetDrawMode\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetDrawMode\fP(const\ pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetGState\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+pfGeoState\ *gstate);
+.in
+.ll
+.PD 0
+.TP
+pfGeoState *
+\f3\%pfGetGSetGState\fP(const\ pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetGStateIndex\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ id);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetGStateIndex\fP(const\ pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetLineWidth\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+float\ width);
+.in
+.ll
+.PD 0
+.TP
+float
+\f3\%pfGetGSetLineWidth\fP(const\ pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetPntSize\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+float\ size);
+.in
+.ll
+.PD 0
+.TP
+float
+\f3\%pfGetGSetPntSize\fP(const\ pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetHlight\fP(pfGeoSet*\ gset,
+'in +2
+'ll -2
+pfHighlight\ *hlight);
+.in
+.ll
+.PD 0
+.TP
+pfHighlight *
+\f3\%pfGetGSetHlight\fP(const\ pfGeoSet*\ gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetDrawBin\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+short\ bin);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetDrawBin\fP(const\ pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetDrawOrder\fP(pfGeoSet\ *\ gset,
+'in +2
+'ll -2
+unsigned\ int\ order);
+.in
+.ll
+.PD 0
+.TP
+unsigned int
+\f3\%pfGetGSetDrawOrder\fP(const\ pfGeoSet\ *gset)
+.PD 0
+.TP
+void
+\f3\%pfGSetPassFilter\fP(uint\ mask);
+.PD 0
+.TP
+uint
+\f3\%pfGetGSetPassFilter\fP(void);
+.PD 0
+.TP
+void
+\f3\%pfHideGSetStripPrim\fP(const\ pfGeoSet*\ gset,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUnhideGSetStripPrim\fP(const\ pfGeoSet*\ gset,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsGSetStripPrimHidden\fP(const\ pfGeoSet*\ gset,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfQueryGSet\fP(const\ pfGeoSet*\ gset,
+'in +2
+'ll -2
+uint\ which,
+void*\ dst);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMQueryGSet\fP(const\ pfGeoSet*\ gset,
+'in +2
+'ll -2
+uint*\ which,
+void*\ dst);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetBBox\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+pfBox\ *box,
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetBBox\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+pfBox\ *box);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetBBoxFlux\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+pfFlux\ *flux);
+.in
+.ll
+.PD 0
+.TP
+pfFlux*
+\f3\%pfGetGSetBBoxFlux\fP(pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetIsectMask\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.PD 0
+.TP
+uint
+\f3\%pfGetGSetIsectMask\fP(pfGeoSet\ *gset);
+.PD 0
+.TP
+int
+\f3\%pfGSetIsectSegs\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+pfSegSet\ *segSet,
+pfHit\ **hits[]);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetPassList\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+pfPassList\ *passList);
+.in
+.ll
+.PD 0
+.TP
+pfPassList *
+\f3\%pfGetGSetPassList\fP(pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetUpdateCteRefs\fP(pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetCalcTexBBox\fP(pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetTexBBox_i\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+uint\ centerS,
+uint\ centerT,
+uint\ halfwidth,
+uint\ halfheight);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetTexBBox_f\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+float\ minS,
+float\ maxS,
+float\ minT,
+float\ maxT);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetTexBBox_i\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+uint*\ centerS,
+uint*\ centerT,
+uint*\ halfwidth,
+uint*\ halfheight);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetTexBBox_f\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+float*\ minS,
+float*\ maxS,
+float*\ minT,
+float*\ maxT);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetCteAttr\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ which,
+void*\ val);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetGSetCteAttr\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetAppearance\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+islAppearance\ *appearance);
+.in
+.ll
+.PD 0
+.TP
+islAppearance*
+\f3\%pfGetGSetAppearance\fP(const\ pfGeoSet*\ gset);
+.PD 0
+.TP
+int
+\f3\%pfGSetIsShaded\fP(pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfQuickCopyGSet\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+pfGeoSet\ *src);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetQuickAttr\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ _attr,
+void*\ _alist,
+unsigned\ short*\ _ilist);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetQuickMultiAttr\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ _attr,
+int\ _index,
+void*\ _alist,
+unsigned\ short*\ _ilist);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetQuickPrimLengths\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ *_lengths);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfQuickResetGSet\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ extRefOnly);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetOptimize\fP(int\ _state);
+.PD 0
+.TP
+int
+\f3\%pfGetGSetOptimize\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfFluxedGSetInit\fP(pfFluxMemory\ *fmem);
+
+.PD
+.PP
+Since the class
+\f3\%pfGeoSet\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfGeoArray\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfGetGLHandle\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfGeoArray\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH PARAMETERS
+.TP \w'garray\ \ 'u
+\f2garray\fP
+identifies a pfGeoArray.
+
+.SH DESCRIPTION
+
+The pfGeoArray (short for "Geometry Array") is a new OpenGL
+Performer data structure aimed at replacing the existing pfGeoSet.
+Conceptually, pfGeoArrays are very similar to pfGeoSets, but they allow
+the user to define new sets of attributes, in addition to the
+standard vertex coordinates, normals, texture coordinates, or colors.
+These attributes can be used by vertex or fragment programs applied
+to the primitives (see pfVertexProgram and pfFragmentProgram).
+Also, pfGeoArrays are rendered using vertex arrays
+and vertex objects making the rendering much more efficient. pfGeoArrays
+can be up to 10 times faster than pfGeoSets on Onyx4.
+
+Each pfGeoArray is a collection of geometry
+with one primitive type, such as points, lines, triangles.
+Vertex coordinates, normals, colors, texture coordinates, and user defined
+attributes are used to specify the primitives.
+There are two ways how the attributes are accessed. First,
+each attribute is specified per vertex, there is no notion of
+attribute per primitive or an overall attribute. Second,
+a single list of unsigned integers is used to index all attributes
+of a pfGeoArray.
+
+Indexing provides a more general mechanism for specifying geometry than
+hardwired attribute lists and in many cases provide a substantial
+memory savings due to shared attributes. Nonindexed pfGeoArrays's are
+sometimes easier to construct and may exhibit better caching behavior.
+In our experience, though, indexing is often desirable approach, especially
+when your primitives share many vertices. Also, if you have a primitive
+with many triangle strips it is better to create a single
+pfGeoArray contating indexed triangles than to have a set of short
+pfGeoArrays, each containing one triangle strip.  The pfdOptimizeGraph
+functionality can be extremely useful for converting from pfGeoSet
+data to very fast pfGeoArray data.
+
+\f3\%pfNewGArray\fP creates and returns a handle to a pfGeoArray.  \f2arena\fP
+specifies a malloc arena out of which the pfGeoArray is allocated or
+\f3\%NULL\fP for allocation off the process heap.  pfGeoArrays can be
+deleted with \f3\%pfDelete\fP.
+
+.SS pfGeoArray Attributes
+
+Attributes can be specified through the use of the
+\f3\%pfGArraySetAttr\fP and
+\f3\%pfGArraySetMultiAttr\fP functions.  These
+functions add or replace an attribute if it already exists. These take one of
+the following tokens for the \f2attrType\fP parameter:
+
+.RS
+PFGA_COORD_ARRAY
+.br
+PFGA_NORMAL_ARRAY
+.br
+PFGA_TEX_ARRAY
+.br
+PFGA_COLOR_ARRAY
+.br
+PFGA_COLOR2_ARRAY
+.br
+PFGA_FOG_ARRAY
+.br
+PFGA_WEIGHT_ARRAY
+.br
+PFGA_GENERIC_ARRAY
+.RE
+
+Some of these attributes require specific OpenGL extensions for their use.
+The PFGA_COLOR2_ARRAY attribute requires the GL_ARB_secondary_color
+extension, the PFGA_FOG_ARRAY requires the GL_EXT_fog_coord extension,
+and the PFGA_WEIGHT_ARRAY attribute requires the GL_ARB_vertex_blend extension.
+The PFGA_GENERIC_ARRAY token indicates the use of generic attributes as
+described in the OpenGL GL_ARB_vertex_program extension.  The location of
+some generic attributes overlap the locations of traditional attributes.  If
+multiple attributes share the same location, Performer does not attempt to fix
+this problem, and will simply use the most recently specified attribute.  The
+PFGA_TEX_COORD_ARRAY, PFGA_GENERIC_ARRAY, and PFGA_WEIGHT_ARRAY attribute types
+may be specified with a non-zero \f2stage\fP parameter, indicating the texture
+unit, generic location, or weight unit to place the data.
+
+The size for an attribute type must be one of 2, 3 or 4. The data
+type is one of GL_DOUBLE, GL_FLOAT, GL_INT, GL_UNSIGNED_INT, GL_UNSIGNED_SHORT,
+GL_SHORT, GL_UNSIGNED_BYTE, and GL_BYTE.
+
+The setAttr functions return a pointer to a pfVertexAttr which contains the related
+data to the newly created attribute.  This data can be updated through the use
+of the pfVertexAttr interface.  The name, data pointer, stride, data type and
+size of an attribute can be modified using the following functions:
+
+.RS
+\f3\%pfVAttrName\fP
+.br
+\f3\%pfVAttrPtr\fP
+.br
+\f3\%pfVAttrStride\fP
+.br
+\f3\%pfVAttrDataType\fP
+.br
+\f3\%pfVAttrSize\fP
+.RE
+
+You can also remove an attribute using the function
+\f3\%pfGArrayRemoveAttr\fP.
+
+Multitexturing is supported by adding multiple \f3\%PFGA_TEX_ARRAY\fP
+vertex attributes and specifying different stages. For example:
+
+.Ex
+.nf
+
+pfGeoArray *gArray = pfNewGArray();
+
+pfGArrayMultiAttr(gArray, PFGA_TEX_ARRAY, 0, 2, GL_FLOAT, 0, baseCoords);
+pfGArrayMultiAttr(gArray, PFGA_TEX_ARRAY, 1, 2, GL_FLOAT, 0, bumpCoords);
+
+/* set name for the two sets of tex coords we've just assigned */
+pfVArrayName( pfGArrayQueryAttrTypeStage(gArray, PFGA_TEX_ARRAY, 0), "base texture coords");
+pfVArrayName( pfGArrayQueryAttrTypeStage(gArray, PFGA_TEX_ARRAY, 1), "bump texture coords");
+.Ee
+.fi
+.na
+
+
+Additionally, a user can disable and enable attributes using the
+\f3\%pfDisableAttrGeoArray\fP and
+\f3\%pfEnableAttrGeoArray\fP functions.  These
+functions do not remove the attributes from the pfGeoArray, but simply
+disable and enable specific attributes for rendering.
+
+For convenience, the function
+\f3\%pfGetGArrayArrayMemSize\fP is provided to
+quickly calculate the size in client memory the array of a data a single
+attribute consumes.  This does not neccesarily equal the amount of graphics
+memory the attribute uses, but gives the number of bytes from beginning to
+end that the pfGeoArray expects are used by the data array of an attribute.
+
+In OpenGL Performer 3.2, all of the methods used to set attributes such as vertex
+coords, colors, etc, can be used via the existing \f3\%pfGeoSet\fP interface. In that
+sense, replace a call from 'pfNewGSet' with a call to
+'pfNewGArray' may be all that's required to use this
+new functionality. Note that indices will be copied if this happens because
+although \f3\%pfGeoSet\fPs use unsigned shorts to store indices, \f3\%pfGeoArrays\fP
+use unsigned ints. Also, if more than one attribute for a geoset is specified
+with different indices then the attributes will be unrolled and the indices ignored.
+
+Also note that when using get methods which require a token which specify
+which attribute is requested, the token should be one of the \f3\%pfGeoSet\fP (and
+not \f3\%pfGeoArray\fP) tokens. For example:
+
+.Ex
+.nf
+
+int min, max;
+pfGeoArray *gArray = ...;
+
+/* this is ok: */
+pfGetGArrayAttrRange(gArray, PFGS_COORD3, &min, &max);
+
+/* this is incorrect */
+pfGetGArrayAttrRange(gArray, PFGA_COORD_ARRAY, &min, &max);
+.Ee
+.fi
+.na
+
+
+In future releases of OpenGL Performer this problem will be resolved but
+with OpenGL Performer 3.2 a conflict exists between the tokens used for
+\f3\%pfGeoSet\fPs and \f3\%pfGeoArray\fPs. The underlying principle to keep in mind
+is that when using methods which are defined in the \f3\%pfGeoSet\fP class use
+\f3\%pfGeoSet\fP tokens and when using methods defined only in \f3\%pfGeoArray\fP
+then use \f3\%pfGeoArray\fP tokens.
+
+Note that since the pfGeoArray attributes are rendered in the order
+they were added, it is possible to interleave the attributes with
+your own callbacks, by creating special "callback" type with a function
+mask 0 (no callback data), or function mask 0x1 (callback data are used).
+
+It is possible to index the attributes, although unlike in a pfGeoSet,
+a single index list is used for all attributes.
+The optional attribute index list is a list
+of unsigned short integers. The index list is specified using the function
+\f3\%pfGArrayIndexArray\fP.
+
+If attribute and index lists are allocated from the \f3\%pfMalloc\fP
+routines, \f3\%pfGArraySetAttr\fP and
+\f3\%pfVAttrPtr\fP will correctly
+update the reference counts of the lists.  Specifically,
+they will decrement the reference
+counts of the old lists and increment the reference counts of the new
+lists.  It will also free any lists whose reference counts reach 0.
+When a pfGeoArray is deleted with \f3\%pfDelete\fP, all pfMalloc'ed lists
+will have their reference counts decremented by one and will be freed
+if their count reaches 0.
+
+When pfGeoArrays are copied with \f3\%pfCopy\fP, all pfMalloc'ed lists of the
+source pfGeoArray will have their reference counts incremented by one and
+those pfMalloc'ed lists of the destination pfGeoArray will have their
+reference counts decremented by one.  \f3\%pfCopy\fP copies lists only by
+reference (only the pointer is copied) and will not free any lists
+whose reference counts reach 0.
+
+Attribute data may be any of the following types of memory:
+.RS
+.TP 5
+1.
+Data allocated with \f3\%pfMalloc\fP. This is the usual, and recommended
+memory type for pfGeoArray index and attribute arrays.
+.TP
+2.
+Static, malloc(), amalloc(), usmalloc() etc, data subsequently referred to
+as non-pfMalloc'ed data.
+This type of memory is not generally recommended since it does not
+support reference counting or other features provided by \f3\%pfMalloc\fP.
+In particular, the use of static data is highly discouraged and may
+result in segmentation violations.
+.TP
+3.
+pfFlux memory.  In a pipelined, multiprocessing environment,
+a pfFlux provides multiple data buffers which allow frame-accurate
+data modifications to pfGeoArray attribute arrays like coordinates
+(facial animation), and texture coordinates (ocean waves, surf).
+\f3\%pfGArrayAddAttr\fP and
+\f3\%pfGArrayAttrPtr\fP
+and will accept a pfFlux* or pfFluxMemory* for the attribute list
+(index lists do not support pfFlux) and the pfGeoArray
+will select the appropriate buffer when rendered or intersected with.
+See pfFlux for more details.
+
+Since pfGeoArrays are chached using vertex array objects, if you
+want to animate some attributes, you need to either disable
+caching using function
+\f3\%pfGArrayAllowCache\fP
+or call the function \f3\%pfGArrayUpdateData\fP
+each time you change any of the attribute data.
+.TP
+4.
+pfCycleBuffer and pfCycleMemory.  However pfCycleBuffer has been obsoleted
+by pfFlux.  See pfCycleBuffer for more details.
+.RE
+
+Performer allows mixing pfMalloc'ed, pfFlux and pfCycleBuffer attributes on
+a single \f3\%pfGeoArray\fP.
+
+
+.SS pfGeoArray Primitive Types
+
+Example 1:
+.Ex
+.nf
+
+/* Set up a non-indexed, TRISTRIP pfGeoArray */
+
+garray = pfNewGArray(NULL);
+pfGSetPrimType(garray, PFGS_TRISTRIPS);
+pfGSetNumPrims(garray, 1);
+lengths[0] = 4;
+pfGSetPrimLengths(gset, lengths);
+
+coords = (pfVec3*) pfMalloc(sizeof(pfVec3) * 4, NULL);
+colors = (pfVec4*) pfMalloc(sizeof(pfVec4) * 4, NULL);
+
+pfGArraySetAttr(garray, PFGA_COORD_ARRAY, 3, GL_FLOAT, 0, coords);
+pfGArraySetAttr(garray, PFGA_COLOR_ARRAY, 4, GL_FLOAT, 0, colors);
+.Ee
+.fi
+.na
+
+
+
+\f3\%pfGetGSetClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfGeoArray\fP.  The \f3\%pfType\fP* returned by
+\f3\%pfGetGSetClassType\fP is the same as
+the \f3\%pfType\fP* returned by invoking \f3\%pfGetType\fP on any instance of class \f3\%pfGeoArray\fP.  Because
+OpenGL Performer allows subclassing of built-in types, when decisions are
+made based on the type of an object, it is usually better to use
+\f3\%pfIsOfType\fP to test if an
+object is of a type derived from a Performer type rather than to test
+for strict equality of the \f3\%pfType\fP*'s.
+
+.SH NOTES
+
+The following example shows one way to create a pfGeoArray defining a
+hexahedron, which is also known as a cube.
+.Ex
+.nf
+
+static pfVec3 coords[] =
+{
+    {-1.0, -1.0,  1.0}, /* front */
+    { 1.0, -1.0,  1.0},
+    { 1.0,  1.0,  1.0},
+    {-1.0,  1.0,  1.0},
+
+    {-1.0, -1.0,  1.0}, /* left */
+    {-1.0,  1.0,  1.0},
+    {-1.0,  1.0, -1.0},
+    {-1.0, -1.0, -1.0},
+
+    {-1.0, -1.0, -1.0}, /* back */
+    {-1.0,  1.0, -1.0},
+    { 1.0,  1.0, -1.0},
+    { 1.0, -1.0, -1.0},
+
+    { 1.0, -1.0,  1.0}, /* right */
+    { 1.0, -1.0, -1.0},
+    { 1.0,  1.0, -1.0},
+    { 1.0,  1.0,  1.0},
+
+    {-1.0,  1.0,  1.0}, /* top */
+    { 1.0,  1.0,  1.0},
+    { 1.0,  1.0, -1.0},
+    {-1.0,  1.0, -1.0},
+
+    {-1.0, -1.0,  1.0}, /* bottom */
+    {-1.0, -1.0, -1.0},
+    { 1.0, -1.0, -1.0},
+    { 1.0, -1.0,  1.0}
+};
+
+static pfVec3 norms[] =
+{
+    { 0.0,  0.0,  1.0},
+    { 0.0,  0.0,  1.0},
+    { 0.0,  0.0,  1.0},
+    { 0.0,  0.0,  1.0},
+
+    {-1.0,  0.0,  0.0},
+    {-1.0,  0.0,  0.0},
+    {-1.0,  0.0,  0.0},
+    {-1.0,  0.0,  0.0},
+
+    { 0.0,  0.0, -1.0},
+    { 0.0,  0.0, -1.0},
+    { 0.0,  0.0, -1.0},
+    { 0.0,  0.0, -1.0},
+
+    { 1.0,  0.0,  0.0},
+    { 1.0,  0.0,  0.0},
+    { 1.0,  0.0,  0.0},
+    { 1.0,  0.0,  0.0},
+
+    { 0.0,  1.0,  0.0},
+    { 0.0,  1.0,  0.0},
+    { 0.0,  1.0,  0.0},
+    { 0.0,  1.0,  0.0},
+
+    { 0.0, -1.0,  0.0},
+    { 0.0, -1.0,  0.0},
+    { 0.0, -1.0,  0.0},
+    { 0.0, -1.0,  0.0}
+};
+
+/* Convert static data to pfMalloc'ed data */
+static void*
+memdup(void *mem, size_t bytes, void *arena)
+{
+    void *data = pfMalloc(bytes, arena);
+    memcpy(data, mem, bytes);
+    return data;
+}
+
+/* Set up a PFGS_QUADS pfGeoArray */
+
+garray = pfNewGArray(NULL);
+pfGSetPrimType(garray, PFGS_QUADS);
+pfGSetNumPrims(garray, 6);
+
+pfGArraySetAttr(garray, PFGA_COORD_ARRAY, 3, GL_FLOAT, 0,
+		memdup(coords, sizeof(coords), NULL));
+pfGArraySetAttr(garray, PFGA_NORMAL_ARRAY, 3, GL_FLOAT, 0,
+		memdup(norms, sizeof(norms), NULL));
+.Ee
+.fi
+.na
+
+Unlike pfGeoSets we cannot index vertex coordinates and normals separately,
+resulting in a bigger memory requirements. The extra storage is worth the
+reduced rendering times, though.
+
+Another example of creating pfGeoArrays can be found in
+libpfdu/pfdConvertToGeoArrays.C and src/pguide/libpr/C++/geoArray.C.
+
+
+.SS Converting pfGeoSets to pfGeoArrays
+
+Since using pfGeoArrays can be much faster on some platforms, such us Onyx4,
+you can convert your geometry from pfGeoSets to pfGeoArrays using two
+functions: \f3\%pfdConvertGeoSetToGeoArray\fP and
+\f3\%pfdConvertNodeGeoSetsToGeoArrays\fP. The first function converts an
+individial pfGeoSet into a pfGeoArray. The second function traverses
+a pfNode and replaces all its pfGeoSets to pfGeoArrays.
+The parameter flags can be set to 0 or to PFD_CONVERT_TO_INDEXED_GEOARRAYS.
+In the second case the loader tries to avoid the use of lengths array and
+it converts strips to indexed lines or triangles.
+
+Also, it is possible to use a pseudoloader .geoa to convert the geometry
+from pfGeoSets to pfGeoArrays during loading. The pseudoloader
+is used as follows: perfly file.ext.geoa. The pseudoloader calls
+\f3\%pfdConvertNodeGeoSetsToGeoArrays\fP with the flag
+PFD_CONVERT_TO_INDEXED_GEOARRAYS set. You can overwrite this default
+by setting the environment variable PFD_CONVERT_TO_INDEXED_GEOARRAYS to 0.
+
+.br
+
+NOTES
+
+On some hardware, the implementation of hardware cached vertex arrays may
+not be efficient.  In these cases, you may want to try to disable vertex
+buffer objects by setting environment variable
+PF_USE_VERTEX_BUFFER_OBJECTS to 0.  On hardware that doesn't have
+support for the vertex_buffer_object or vertex_array_object extensions,
+while pfGeoArrays will still render correctly, they may not be as fast
+as rendering pfGeoSets, which are optimized for immediate mode rendering.
+
+Additionally, the rules for obtaining maximum performance with scene graphs
+involving pfGeoArrays can be different than those using pfGeoSets.  For
+example, since unique pfGeoArrays will use different chunks of grahics
+memory, it is preferable to use instancing as much as possible.  This implies
+that flattening scene graphs with instanced pfGeoArrays may actually hurt
+performance.
+
+.SH SEE ALSO
+pfGeoSet,
+pfApplyGState,
+pfColortable,
+pfCopy,
+pfCycleBuffer,
+pfDecal,
+pfDelete,
+pfDisable,
+pfDispList,
+pfEnable,
+pfFlux,
+pfFluxMemory,
+pfGeoState,
+pfHit,
+pfISL,
+pfLPointState,
+pfMalloc,
+pfMaterial,
+pfNewHlight,
+pfObject,
+pfOptimizeGraph,
+pfGSetIsectSegs,
+pfShadeModel,
+pfState,
+pfDispListOptimizer

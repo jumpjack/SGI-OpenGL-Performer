@@ -1,0 +1,510 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfvDispPWin" "3pf"
+.SH NAME
+.upperok
+.B pfvDispPWin
+\- 
+Configure one or more pipe-windows through an XML file or API calls.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'virtual\ pfvDispChan*\ \ \ 'u
+#include <Performer/pfv/pfvDisplay.h>
+.nf
+.fi
+.TP
+virtual int
+\f3\%pfvDispPWin::config\fP();
+.nf
+.fi
+.TP
+pfPipeWindow*
+\f3\%pfvDispPWin::getHandle\fP();
+.nf
+.fi
+.TP
+pfvDispPipe*
+\f3\%pfvDispPWin::getPipe\fP();
+.nf
+.fi
+.TP
+virtual pfvDispChan*
+\f3\%pfvDispPWin::createChan\fP(pfvXmlNode*\ xml);
+.nf
+.fi
+.TP
+int
+\f3\%pfvDispPWin::getNumChans\fP();
+.nf
+.fi
+.TP
+pfvDispChan*
+\f3\%pfvDispPWin::getChan\fP(int\ i);
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvDispPWin::setTitle\fP(char*\ _title);
+.nf
+.fi
+.TP
+char*
+\f3\%pfvDispPWin::getTitle\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvDispPWin::setFullScreen\fP(int\ v);
+.nf
+.fi
+.TP
+int
+\f3\%pfvDispPWin::getFullScreen\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvDispPWin::setOrigin\fP(int\ x,
+'in +2
+'ll -2
+int\ y);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfvDispPWin::getOrigin\fP(\ int*\ x,
+'in +2
+'ll -2
+int*\ y\ );
+.in
+.ll
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvDispPWin::setSize\fP(\ int\ w,
+'in +2
+'ll -2
+int\ h\ );
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfvDispPWin::getSize\fP(\ int*w,
+'in +2
+'ll -2
+int*h\ );
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfvDispPWin::updateOrigSize\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvDispPWin::setBorder\fP(int\ b);
+.nf
+.fi
+.TP
+int
+\f3\%pfvDispPWin::getBorder\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvDispPWin::setVisualId\fP(int\ id);
+.nf
+.fi
+.TP
+int
+\f3\%pfvDispPWin::getVisualId\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvDispPWin::setFBConfigAttrs\fP(\ int*\ attr\ );
+.nf
+.fi
+.TP
+virtual int*
+\f3\%pfvDispPWin::getFBConfigAttrs\fP();
+.nf
+.fi
+.TP
+virtual int
+\f3\%pfvDispPWin::setManaged\fP(int\ mngd);
+.nf
+.fi
+.TP
+virtual int
+\f3\%pfvDispPWin::getManaged\fP();
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfvDispPWin\fP is
+derived from the parent class \f3\%pfvObject\fP,
+so each of these member functions of
+class \f3\%pfvObject\fP
+are also directly usable with objects
+of class \f3\%pfvDispPWin\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfvObject\fP.
+
+.PD 0
+.TP \w'virtual\ int\ \ \ 'u
+virtual int
+\f3\%pfvObject::parseXml\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+virtual int
+\f3\%pfvObject::setXmlField\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+char*
+\f3\%pfvObject::getName\fP();
+.PD 0
+.TP
+void
+\f3\%pfvObject::setName\fP(char*_name);
+
+.PD
+.PP
+Since the class
+\f3\%pfvObject\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfvDispPWin\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfvDispPWin\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+The \f3\%pfvDispPWin\fP class is essentially a libpfv wrapper for the libpf
+pfPipeWindow class. It allows a PipeWindow object to be configured through an
+XML file or through API calls.
+A \f3\%pfvDispPWin\fP cannot be created through its constructor (which is
+protected). Instead, it has to be created through the createPWin method on
+the parent pfvDispPipe class. (see man page for pfvDispPipe).
+All pfvDispPWin objects should be created before calling
+\f3\%pfvDisplayMngr::preConfig\fP.
+
+\f3\%pfvDispPWin::config\fP is where the libpf pfPipeWindow object associated
+with the pfvDispPWin object is created and configured. After creating the
+pfPipeWindow, \f3\%pfvDispPWin::config\fP will set its title, origin, size and
+decorations. Lastly, all channels in pwins chan-list will automatically be
+configured from this method.
+Note that \f3\%pfvDispPWin::config\fP is automatically called from method
+\f3\%pfvDispPipe::config\fP called on pwin's parent-pipe. This in turn is
+automatically called by method pfvDisplayMngr::config, so \f3\%pfvDispPWin::config\fP
+should not usually be called by application code.
+
+\f3\%pfvDispPWin::getHandle\fP returns a handle to the pfPipeWindow object
+associated with pfvDispPWin. This must be called after pfvDispPWin::config or it
+will return NULL.
+
+\f3\%pfvDispPWin::getPipe\fP returns a handle to the parent pfvDispPipe for this
+pfvDispPWin. This is guaranteed not to be NULL as the only way to create a
+pfvDispPWin is through a method on its parent pipe.
+
+\f3\%pfvDispPWin::createChan\fP creates a new pfvDispChan object on this pipewindow,
+and returns a handle to it. Note that newly created channel will be added to both
+pwin's chan-list and to Display Manager's global chan-list. The index associated
+with chan will be its position in Display Manager's global chan-list.
+
+\f3\%pfvDispPWin::getNumChans\fP returns the number of channels currently in pwin's
+chan-list.
+
+\f3\%pfvDispPWin::getChan\fP returns a handle to the ith channel in pwin's chan-list, if i is a valid index; NULL otherwise.
+
+\f3\%pfvDispPWin::setTitle\fP sets the title of the pipe window to _title. Must be
+called before \f3\%pfvDispPWin::config\fP.
+
+\f3\%pfvDispPWin::getTitle\fP returns the string last passed as an argument to
+\f3\%pfvDispPWin::setTitle\fP, or NULL if no title was set on pwin.
+
+\f3\%pfvDispPWin::setFullScreen\fP determines whether pwin should occupy the
+whole screen. If so, values of origin and size provided through \f3\%pfvDispPWin::setOrigin\fP and \f3\%pfvDispPWin::setSize\fP will be ignored. Must be
+called before \f3\%pfvDispPWin::config\fP.
+
+\f3\%pfvDispPWin::getFullScreen\fP returns whether or not pwin has been set to be a
+full-screen window through method \f3\%pfvDispPWin::setFullScreen\fP.
+
+\f3\%pfvDispPWin::setOrigin\fP sets origin of pwin to the provided x,y values. x and y
+are integer values and represent pixel offsets from the lower-left corner of screen.
+
+\f3\%pfvDispPWin::getOrigin\fP returns the current origin of pwin.
+
+\f3\%pfvDispPWin::setSize\fP sets the size of the pipe window to w and h. w and h
+are integer values and represent window size in pixels.
+
+\f3\%pfvDispPWin::getSize\fP returns current size in pixels of pipe window,
+
+\f3\%pfvDispPWin::updateOrigSize\fP updates pwin's origin and size values to match
+actual origin and size of pipe window, This method should be called on each frame
+if the values returned by \f3\%pfvDispPWin::getOrigin\fP and \f3\%pfvDispPWin::getSize\fP
+need to be reliable at run-time, as user could resize or move window without
+libpfv knowing about it.
+
+\f3\%pfvDispPWin::setBorder\fP determines whether pwin should have a border or not.
+This method should be called before \f3\%pfvDispPWin::configure\fP.
+
+\f3\%pfvDispPWin::getBorder\fP returns whether pwin has been configured to have a
+border or not.
+
+\f3\%pfvDispPWin::setVisualId\fP allows you to directly set the OpenGL X visual id
+to be used in configuring the resulting OpenGL/X window. See man page for
+pfPipeWindow. This method should be called before \f3\%pfvDispPWin::configure\fP.
+
+\f3\%pfvDispPWin::getVisualId\fP returns the visual id last set through \f3\%pfvDispPWin::setVisualId\fP, 0 if no visual id was set.
+
+\f3\%pfvDispPWin::setFBConfigAttrs\fP provides a window system independent list of
+attribute tokens, attr, to describe the desired framebuffer configuration of the
+Pipe Window. See man pages for pfWindow::setFBConfigAttrs and pfuChooseFBConfig.
+
+\f3\%pfvDispPWin::getFBConfigAttrs\fP returns a pointer to the array of tokens
+passed on to \f3\%pfvDispPWin::setFBConfigAttrs\fP. By default the first element
+of this array is equal to 0.
+
+\f3\%pfvDispPWin::setManaged\fP determines whether pwin should be directly managed
+by the Display Manager, or whether pwin is intended to be redirected to an
+external GUI Toolkit window (eg: Motif or GTK). By default, all pwins are managed,
+meaning that Display Manager will create and manage window and drawable for it.
+
+\f3\%pfvDispPWin::getManaged\fP returns whether pwin has been configured to be
+managed by Display Manager (the default), or is intended to be redirected to
+an external GUI Toolkit (such as Motif or GTK).
+
+
+.br
+\f3\%XML FILE CONFIGURATION\fP
+
+A pfDispPWin object can be fully configured using an xml tag
+by passing an XmlNode to \f3\%pfvDispPipe::createPWin\fP.
+If a <pwin> tag is found inside a pipe tag <pipe> the pipe will
+autimatically create a new pwin by parsing <pwin> tag.
+
+The list of valid tags inside <pwin> is:
+
+.RS
+.TP 14
+\f3\%<name>\fP
+a string that should uniquely identify pwin
+.TP 14
+\f3\%<fullscreen>\fP
+a boolean specifying whether pwin should occupy the whole screen
+.TP 14
+\f3\%<orig>\fP
+two comma-separated floats specifying pwin's origin
+.TP 14
+\f3\%<size>\fP
+two comma-separated floats specifying pwin's size
+.TP 14
+\f3\%<border>\fP
+a boolean specifying whether pwin should have a border or not
+.TP 14
+\f3\%<title>\fP
+sets the title of the pipe window
+.TP 14
+\f3\%<visualId>\fP
+an int, specifying the OpenGL X visual id for this pwin
+.TP 14
+\f3\%<fbConfig>\fP
+describing the desired framebuffer configuration. This tag should
+contain a number of child tags, each corresponding to a frame-buffer
+attribute token which will be passed on to method pfuChooseFBConfig
+during configuration of pipe window.
+The following is a list of all accepted tags, and their corresponding
+frame-buffer configuration tokens (see man pfWindow::setFBConfigAttrs):
+
+.Ex
+.nf
+
+  <rgba>          ->  PFFB_RGBA
+  <doubleBuffer>  ->  PFFB_DOUBLEBUFFER
+  <red>           ->  PFFB_RED_SIZE
+  <green>         ->  PFFB_GREEN_SIZE
+  <blue>          ->  PFFB_BLUE_SIZE
+  <alpha>         ->  PFFB_ALPHA_SIZE
+  <depth>         ->  PFFB_DEPTH_SIZE
+  <stencil>       ->  PFFB_STENCIL_SIZE
+  <accum_red>     ->  PFFB_ACCUM_RED_SIZE
+  <accum_green>   ->  PFFB_ACCUM_GREEN_SIZE
+  <accum_blue>    ->  PFFB_ACCUM_BLUE_SIZE
+  <accum_alpha>   ->  PFFB_ACCUM_ALPHA_SIZE
+  <sample_bufs>   ->  PFFB_SAMPLE_BUFFER
+  <samples>       ->  PFFB_SAMPLES
+.Ee
+.fi
+.na
+
+.TP 14
+\f3\%<managed>\fP
+A boolean determining whether pwin should be directly managed by the
+Display Manager (defaut is 1).
+.TP 14
+\f3\%<chan>\fP
+creates a new pfvDispChan object on this pipewindow. See man page for
+pfvDispChan for details.
+.RE
+
+.SH NOTES
+
+
+
+.SH SEE ALSO
+pfvXml,
+pfvDisplayMngr,
+pfvViewer,
+pfvDispPipe,
+pfvDispChan,
+pfPipeWindow,
+pfuChooseFBConfig

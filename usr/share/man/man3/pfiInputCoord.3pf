@@ -1,0 +1,55 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfiInputCoord" "3pf"
+.SH NAME
+.upperok
+.B pfiGetInputCoordClassType,
+.B pfiNewInputCoord,
+.B pfiInputCoordVec,
+.B pfiGetInputCoordVec
+\- 
+pfiInputCoord functions.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfiInputCoord\ *\ \ \ 'u
+#include <Performer/pfui.h>
+.nf
+.fi
+.TP
+pfType*
+\f3\%pfiGetInputCoordClassType\fP(void);
+.nf
+.fi
+.TP
+pfiInputCoord *
+\f3\%pfiNewInputCoord\fP(void\ *arena);
+.nf
+.fi
+.TP
+void
+\f3\%pfiInputCoordVec\fP(pfiInputCoord\ *ic,
+'in +2
+'ll -2
+float\ *vec);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfiGetInputCoordVec\fP(pfiInputCoord\ *ic,
+'in +2
+'ll -2
+float\ *vec);
+.in
+.ll
+.fi
+.SH DESCRIPTION
+
+\f3\%pfiInputCoord\fP functions.
+.SH NOTES
+
+The libpfui source code, object code and documentation are provided
+as unsupported software.  Routines are subject to change in future
+releases.

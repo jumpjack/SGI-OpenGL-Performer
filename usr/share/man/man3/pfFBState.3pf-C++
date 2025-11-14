@@ -1,0 +1,644 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfFBState" "3pf"
+.SH NAME
+.upperok
+.B pfFBState
+\- 
+Create, modify, and query frame buffer state objects
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType*\ \ \ 'u
+#include <Performer/pr/pfFBState.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfFBState::pfFBState\fP();
+.nf
+.fi
+.TP
+static pfType*
+\f3\%pfFBState::getClassType\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::setStencilOp\fP(GLenum\ stencilfail,
+'in +2
+'ll -2
+GLenum\ zfail,
+GLenum\ zpass);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::setStencilFunc\fP(GLenum\ func,
+'in +2
+'ll -2
+GLint\ ref,
+GLuint\ mask);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::setStencilMask\fP(GLuint\ mask);
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::getStencilOp\fP(GLenum\ *stencilfail,
+'in +2
+'ll -2
+GLenum\ *zfail,
+GLenum\ *zpass);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::getStencilFunc\fP(GLenum\ *func,
+'in +2
+'ll -2
+GLint\ *ref,
+GLuint\ *mask);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::getStencilMask\fP(GLuint\ *mask);
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::setBlendFunc\fP(GLenum\ sfactor,
+'in +2
+'ll -2
+GLenum\ dfactor);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::getBlendFunc\fP(GLenum\ *sfactor,
+'in +2
+'ll -2
+GLenum\ *dfactor);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::setBlendEquation\fP(GLenum\ mode);
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::getBlendEquation\fP(GLenum\ *mode);
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::setBlendColor\fP(GLfloat\ r,
+'in +2
+'ll -2
+GLfloat\ g,
+GLfloat\ b,
+GLfloat\ a);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::getBlendColor\fP(GLfloat\ *r,
+'in +2
+'ll -2
+GLfloat\ *g,
+GLfloat\ *b,
+GLfloat\ *a);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::setDepthFunc\fP(GLenum\ func);
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::setDepthRange\fP(GLclampd\ near,
+'in +2
+'ll -2
+GLclampd\ far);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::getDepthFunc\fP(GLenum\ *func);
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::getDepthRange\fP(GLclampd\ *near,
+'in +2
+'ll -2
+GLclampd\ *far);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::setDepthMask\fP(GLboolean\ flag);
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::getDepthMask\fP(GLboolean\ *flag);
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::setColorMask\fP(GLboolean\ r,
+'in +2
+'ll -2
+GLboolean\ g,
+GLboolean\ b,
+GLboolean\ a);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::getColorMask\fP(GLboolean\ *r,
+'in +2
+'ll -2
+GLboolean\ *g,
+GLboolean\ *b,
+GLboolean\ *a);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::setEnable\fP(GLenum\ mode,
+'in +2
+'ll -2
+int\ flag);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::getEnable\fP(GLenum\ mode,
+'in +2
+'ll -2
+int\ *flag);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::setColorMatrix\fP(GLfloat\ *matrix);
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::getColorMatrix\fP(GLfloat\ *matrix);
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::setShadeModel\fP(GLenum\ mode);
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::getShadeModel\fP(GLenum*\ mode);
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::setPixelBias\fP(GLfloat\ r,
+'in +2
+'ll -2
+GLfloat\ g,
+GLfloat\ b,
+GLfloat\ a);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::getPixelBias\fP(GLfloat\ *r,
+'in +2
+'ll -2
+GLfloat\ *g,
+GLfloat\ *b,
+GLfloat\ *a);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::setPixelScale\fP(GLfloat\ r,
+'in +2
+'ll -2
+GLfloat\ g,
+GLfloat\ b,
+GLfloat\ a);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::getPixelScale\fP(GLfloat\ *r,
+'in +2
+'ll -2
+GLfloat\ *g,
+GLfloat\ *b,
+GLfloat\ *a);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::setPixelMap\fP(GLenum\ which,
+'in +2
+'ll -2
+GLsizei\ size,
+GLfloat\ *pixmapValues);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::getPixelMap\fP(GLenum\ which,
+'in +2
+'ll -2
+GLsizei\ *size,
+GLfloat\ *pixmapValues);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::apply\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfFBState::makeBasicState\fP();
+.nf
+.fi
+.TP
+static void
+\f3\%pfFBState::applyBasicState\fP();
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfFBState\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfFBState\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+void\ *arena);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfFBState\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+A pfFBState encapsulates OpenGL modes which are used by the \f3\%pfShader\fP that are
+not encapsulated by pfGeoState. pf\f3\%FB\fPState tracks mainly \f3\%F\fPrame
+\f3\%B\fPuffer operations and OpenGL pixel transfer modes.
+
+A pfFBState is mainly used to apply per-pass state in a \f3\%pfShader\fP
+specification or it may be used to modify OpenGL state within a draw
+callback. It is preferable to use pfFBState inside a draw callback
+rather than direct OpenGL calls, since performer can track whatever
+state changes pfFBState makes.
+
+pfFBState modes can be either locally specified or inherited. When a
+pfFBState is applied, any mode that it does not explicitly set will be
+inherited from a global pfFBState. When pfFBStates are applied from
+within shader passes, there are two notions of global state; the
+shader default state which is common to all passes, and the global
+performer pfFBState. Whichever modes are not explicitly specified by
+the local pfFBState are inherited from the \f3\%pfShader\fP default
+state. Whichever modes are not set by either the local state or the
+\f3\%pfShader\fP default state will be inherited from the global
+pfFBState. When applying pfFBStates inside a draw callback, there is
+no shader default state, so any modes not specified by the local state
+will be inherited from the global state.
+
+Performer's global pfFBState can not be changed, it's fixed. See
+\f3\%pfFBState::makeBasicState()\fP for a
+description of its state settings.
+
+pfFBStates do not inherit state from each other, only from the global
+state or the \f3\%pfShader\fP default state if it is present, so there is
+no need to worry about OpenGL state leaking between successive
+pfFBState applications.
+
+All the pfFBState functions which \f3\%get\fP or \f3\%set\fP modes wrap OpenGL
+funcions which perform the corresponding state change. The function
+descriptions below list which OpenGL functions map to pfFBState
+functions. Please consult the OpenGL manual pages for a detailed
+description of what these functions do. Each of the functions in pfFBState
+takes the same parameters as the corresponding OpenGL function.
+
+Each \f3\%set\fP function has a corresponding \f3\%get\fP function which
+returns the corresponding value, so the pfFBState accessor functions
+are not documented in this page.
+
+\f3\%pfFBState::setStencilOp, pfFBState::setStencilFunc, pfFBState::setStencilMask \fP
+correspond to the OpenGL funcions \f3\%glStencilOp, glStencilFunc,\fP and
+\f3\%glStencilMask\fP. These functions control the operation of the stencil
+buffer and the stencil test.
+
+\f3\%pfFBState::setBlendFunc, pfFBState::setBlendEquation, pfFBState::setBlendColor\fP
+correspond to the OpenGL functions \f3\%glBlendFunc, glBlendEquationEXT, \fPand\f3\% glBlendColorEXT\fP. They are used to control the way incoming pixels are blended
+with those already in the frame buffer.
+
+\f3\%pfFBState::setDepthFunc,pfFBState::setDepthRange, \fPand\f3\% pfFBState::setDepthMask\fP control the operation of the depth buffer. They correspond to the OpenGL
+functions \f3\%glDepthFunc, glDepthRange, \fPand\f3\% glDepthMask\fP
+
+\f3\%pfFBState::setColorMask\fP controls which color
+channels in the frame buffer are modified by rendering commands. This function
+corresponds to \f3\%glColorMask\fP in OpenGL.
+
+\f3\%pfFBState::setEnable\fP controls which OpenGL modes
+are enabled and which are disabled. For all modes except \f3\%GL_MAP_COLOR\fP,
+either \f3\%glEnable\fP or \f3\%glDisable\fP will be called depending on the value of
+the second parameter. For the \f3\%GL_MAP_COLOR\fP mode, \f3\%glPixelTransferf\fP will
+be used to turn pixel maps on and off. The following modes are currently
+supported:
+.PP
+.RS
+\f3\%GL_BLEND\fP
+.br
+\f3\%GL_DEPTH_TEST\fP
+.br
+\f3\%GL_STENCIL_TEST\fP
+.br
+\f3\%GL_SAMPLE_ALPHA_TO_MASK_SGIS\fP
+.br
+\f3\%GL_SAMPLE_ALPHA_TO_ONE_SGIS\fP
+.br
+\f3\%GL_MAP_COLOR\fP
+.br
+\f3\%GL_MULTISAMPLE_SGIS\fP
+.br
+\f3\%GL_LINE_SMOOTH\fP
+.br
+\f3\%GL_POINT_SMOOTH\fP
+.RE
+
+\f3\%pfFBState::setColorMatrix\fP sets the currently
+active color matrix. The color matrix is applied to all colors going through
+the OpenGL pixel pipeline; texture downloads, framebuffer to texture copies and
+framebuffer in-place copies. The color matrix is specified in OpenGL by calling
+\f3\%glMatrixMode(GL_COLOR)\fP followed by \f3\%glLoadMatrixf(<matrix>)\fP.
+
+\f3\%pfFBState::setShadeModel\fP is used to control
+whether OpenGL flat shades or smooth shades triangles. The corresponding OpenGL
+function is \f3\%glShadeModel\fP
+
+\f3\%pfFBState::setPixelBias\fP and \f3\%pfFBState::setPixelScale\fP set the pixel scale and
+bias on pixel pipeline operations. These functions correspond to the
+\f3\%glPixelTransferf\fP function call with \f3\%GL_RED_SCALE, GL_RED_BIAS,
+GL_GREEN_SCALE, GL_GREEN_BIAS, GL_BLUE_SCALE, GL_BLUE_BIAS, GL_ALPHA_SCALE\fP and \f3\%GL_ALPHA_BIAS\fP as the \f3\%pname\fP parameter.
+
+\f3\%pfFBState::setPixelMap\fP controls the color lookup
+table which is applied in the pixel transfer pipeline. When colors are
+generated during rendering operations, their color can acutally be used as an
+index into this lookup table which determines the color that is actually
+written into the framebuffer. This function corresponds to the OpenGL function
+\f3\%glPixelMapfv\fP.
+
+\f3\%pfFBState::apply\fP is used to apply a pfFBState as
+the currently active one. This function should be only called from within the
+draw process, which is the only process guaranteed to have an OpenGL context
+active. This function will apply all state elements that the specified
+pfFBState modifies and will inherit the rest from the global pfFBState.
+
+\f3\%pfFBState::makeBasicState\fP sets up the
+pfFBState it's invoked on to represent the OpenGL state that performer has
+traditionally expected to be applied for its standard unshaded rendering:
+.PP
+.RS
+\f3\%GL_DEPTH_TEST\fP is enabled and set to \f3\%GL_LEQUAL\fP
+.br
+\f3\%GL_STENCIL_TEST\fP is disabled
+.br
+\f3\%GL_BLEND\fP is disabled
+.br
+\f3\%GL_SAMPLE_ALPHA_TO_MASK_SGIS\fP is disabled
+.br
+\f3\%GL_SAMPLE_ALPHA_TO_ONE_SGIS\fP is disabled
+.br
+\f3\%glColorMask\fP is \f3\%(GL_ONE, GL_ONE, GL_ONE, GL_ONE)\fP
+.br
+The color matrix is identity
+.br
+\f3\%glShadeModel\fP is \f3\%GL_SMOOTH\fP
+.br
+\f3\%Pixel Scale\fP is \f3\%(1, 1, 1, 1)\fP
+.br
+\f3\%Pixel Bias\fP is \f3\%(0, 0, 0, 0)\fP
+.br
+No pixel maps are specified and \f3\%GL_MAP_COLOR\fP is disabled
+.br
+\f3\%GL_MULTISAMPLE_SGIS\fP is disabled
+.br
+\f3\%GL_POINT_SMOOTH\fP and \f3\%GL_LINE_SMOOTH\fP are disabled
+.RE
+
+\f3\%pfFBState::applyBasicState\fP is a static
+function which is used to undo any changes that pfFBState has made to the
+OpenGL state that Performer traditionally expects. Using this function is
+equivalent to calling \f3\%pfFBState::makeBasicState\fP
+followed by \f3\%pfFBState::apply\fP, except that no pfFBState
+pointer is required. Performer calls this function at the beginning of every frame.
+.Ex
+.nf
+
+
+.SH SEE ALSO
+pfShader,
+pfShaderManager

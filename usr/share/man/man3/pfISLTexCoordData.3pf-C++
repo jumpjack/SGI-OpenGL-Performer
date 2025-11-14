@@ -1,0 +1,228 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfISLTexCoordData" "3pf"
+.SH NAME
+.upperok
+.B pfISLTexCoordData
+\- 
+Data wrapper for shader callbacks
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'islAppearance*\ \ \ 'u
+#include <Performer/pf/pfISL.h>
+.nf
+.fi
+.TP
+void *
+\f3\%pfISLTexCoordData::borrowMemory\fP(int\ size);
+.nf
+.fi
+.TP
+islAppearance*
+\f3\%pfISLTexCoordData::getAppearance\fP();
+.nf
+.fi
+.TP
+pfGeoSet*
+\f3\%pfISLTexCoordData::getGSet\fP();
+.nf
+.fi
+.TP
+pfMatrix*
+\f3\%pfISLTexCoordData::getModelview\fP();
+.nf
+.fi
+.TP
+pfMatrix*
+\f3\%pfISLTexCoordData::getViewmat\fP();
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfGeoSet\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfGeoSet\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+void\ *arena);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfGeoSet\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+This is a utility class that is passed as a parameter to callback functions
+registered with \f3\%pfShaderTexCoordFunc\fP and \f3\%pfShaderTexComputeFunc\fP. It is
+used to wrap a set of handy data to have when performing the operation requested
+by the callback.
+
+\f3\%pfISLTexCoordData::borrowMemory\fP is
+used to borrow memory which will be used for rendering the specified pfGeoSet
+in the current frame. This memory will be reclaimed by Performer on the next
+frame and it is very quick to allocate and deallocate. An example of where
+to use it would be for the texture coordinate array that Performer requests
+for rendering a particular pfGeoSet.
+
+\f3\%pfISLTexCoordData::getGSet\fP returns the
+pfGeoSet that is currently being shaded.
+
+\f3\%pfISLTexCoordData::getAppearance\fP
+returns the islAppearance that is currently active.
+
+\f3\%pfISLTexCoordData::getModelview\fP
+returns the composite matrix of all transformations between the current
+pfGeoSet and the top of the scene graph.
+
+\f3\%pfISLTexCoordData::getViewmat\fP returns
+the current viewing matrix that corresponds to the current pfChannel's eye
+position.

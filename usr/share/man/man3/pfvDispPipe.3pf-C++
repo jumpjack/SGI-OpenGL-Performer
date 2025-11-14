@@ -1,0 +1,337 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfvDispPipe" "3pf"
+.SH NAME
+.upperok
+.B pfvDispPipe
+\- 
+Configure one or more hardware pipes through an XML file or API calls.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'virtual\ pfvDispPWin*\ \ \ 'u
+#include <Performer/pfv/pfvDisplay.h>
+.nf
+.fi
+.TP
+virtual int
+\f3\%pfvDispPipe::config\fP();
+.nf
+.fi
+.TP
+pfPipe*
+\f3\%pfvDispPipe::getHandle\fP();
+.nf
+.fi
+.TP
+virtual pfvDispPWin*
+\f3\%pfvDispPipe::createPWin\fP(pfvXmlNode*xml=NULL);
+.nf
+.fi
+.TP
+int
+\f3\%pfvDispPipe::getNumPWins\fP();
+.nf
+.fi
+.TP
+pfvDispPWin*
+\f3\%pfvDispPipe::getPWin\fP(int\ index);
+.nf
+.fi
+.TP
+pfvDispPWin*
+\f3\%pfvDispPipe::findPWin\fP(char*\ _name);
+.nf
+.fi
+.TP
+int
+\f3\%pfvDispPipe::setWSConnName\fP(\ char*\ _name\ );
+.nf
+.fi
+.TP
+char*
+\f3\%pfvDispPipe::getWSConnName\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfvDispPipe::setScreen\fP(int\ _screen);
+.nf
+.fi
+.TP
+int
+\f3\%pfvDispPipe::getScreen\fP();
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfvDispPipe\fP is
+derived from the parent class \f3\%pfvObject\fP,
+so each of these member functions of
+class \f3\%pfvObject\fP
+are also directly usable with objects
+of class \f3\%pfvDispPipe\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfvObject\fP.
+
+.PD 0
+.TP \w'virtual\ int\ \ \ 'u
+virtual int
+\f3\%pfvObject::parseXml\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+virtual int
+\f3\%pfvObject::setXmlField\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+char*
+\f3\%pfvObject::getName\fP();
+.PD 0
+.TP
+void
+\f3\%pfvObject::setName\fP(char*_name);
+
+.PD
+.PP
+Since the class
+\f3\%pfvObject\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfvDispPipe\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfvDispPipe\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+The \f3\%pfvDispPipe\fP class is a libpfv wrapper for the libpf
+\f3\%pfPipe\fP class. It allows a pipe object to be configured through an
+XML file or programatically through the API.  A \f3\%pfvDispPipe\fP cannot
+be created directly, instead, it has to be created through the
+\f3\%createPipe\fP method on the \f3\%pfvDisplayMngr\fP class or a derived class
+such as the \f3\%pfvViewer\fP.  All \f3\%pfvDispPipe\fP objects must be created
+before calling \f3\%pfDisplayMngr::preConfig\fP.
+
+\f3\%pfvDispPipe::config\fP initializes a graphics pipe to a
+user-requested screen index or to a named Display connection and then
+iterates through all \f3\%pfvDispWin\fPs in the pipe and calls
+\f3\%pfvDispPWin::config\fP on each one.  This method is called from the
+\f3\%pfvDisplayMngr::config\fP function and normally should not be called
+by application code.
+
+\f3\%pfvDispPipe::getHandle\fP returns a handle to the \f3\%pfPipe\fP object
+associated with this \f3\%pfvDispPipe\fP. This function must be called after
+\f3\%pfvDisplayMngr::config\fP or it will return NULL.
+
+\f3\%pfvDispPipe::createPWin\fP creates a new \f3\%pfvDispPWin\fP object on
+this pipe, and returns a handle to it. The newly created
+\f3\%pfvDispPWin\fP will be added to both this \f3\%pfvDispPipe\fP's
+\f3\%pfvDispPWin\fP list, and \f3\%pfvDisplayMngr\fP global \f3\%pfvDispPWin\fP
+list. The index associated with the \f3\%pfvDispPWin\fP will be its
+position in Display Manager's global \f3\%pfvDispPWin\fP list. The optional
+\f2xml\fP parameter can be used to supply an XML field which describes the
+configuration of the \f3\%pfvDispPWin\fP. If the \f2xml\fP parameter is NULL, a
+\f3\%pfvDispPWin\fP will be constructed that contains no \f3\%pfvDispChan\fP's.
+
+\f3\%pfvDispPipe::getNumPWins\fP returns the number of \f3\%pfvDispPWin\fP's
+currently in the \f3\%pfvDispPipe\fP's \f3\%pfvDispPWin\fP list.
+
+\f3\%pfvDispPipe::getPWin\fP returns a pointer to the \f3\%pfvDispPWin\fP stored
+at the specified index in the \f3\%pfvDispPipe's\fP window list. If the index
+is invalid, the return value is NULL.
+
+\f3\%pfvDispPipe::findPWin\fP returns a pointer to the first
+\f3\%pfvDispPWin\fP in the \f3\%pfvDispPipe\fP's \f3\%pfvDispPWin\fP list whose
+name matches \f2_name\fP. If no \f3\%pfvDispPWin\fP's name matches, this
+function returns NULL.
+
+\f3\%pfvDispPipe::setWSConnName\fP is used to specify an X server and
+default screen for the successive opening of the window. This method
+must be called before \f3\%pfvDispPipe::config\fP is called. Note that
+\f3\%pfvDispPipe::config\fP will be called automatically by method
+pfvDispMngr::postConfig and should not be called by application code
+directly.
+
+\f3\%pfvDispPipe::getWSConnName\fP returns the the name of the X Display that
+was specified via \f3\%pfvDispPipe::setWSConnName\fP.
+
+\f3\%pfvDispPipe::setScreen\fP specifies the hardware screen (graphics
+pipeline) used for rendering by the \f3\%pfPipe\fP associated with this
+\f3\%pfvDispPipe\fP. Refer to \f3\%pfPipe\fP man page for more information.
+
+\f3\%pfvDispPipe::getScreen\fP will return the screen index set through
+\f3\%pfvDispPipe::setScreen\fP, or -1 if screen has not been set.
+
+.SH NOTES
+
+\f3\%XML FILE CONFIGURATION\fP
+
+A pfDispPipe object can be fully configured using an xml tag, by calling
+method \f3\%parseXml()\fP or by passing an XmlNode to
+\f3\%pfDisplayMngr::createPipe\fP.
+If a <pipe> tag is found inside a display manager tag <display>, Display
+Manager will automatically create a new pipe by parsing the <pipe> tag.
+
+The list of valid tags inside <pipe> is:
+
+.RS
+.TP 14
+\f3\%<name>\fP
+a string that will uniquely identify the pipe
+.TP 14
+\f3\%<screen>\fP
+a screen index
+.TP 14
+\f3\%<wsconnName>\fP
+window server connection name. See man page for pfPipeWindow,
+method setWSConnectionName.
+.TP 14
+\f3\%<pwin>\fP
+sets up a pfvDispPWin. See man page pfvDispPWin for details.
+.RE
+
+.SH SEE ALSO
+pfvXml,
+pfvDisplayMngr,
+pfvViewer,
+pfvDispPWin,
+pfPipe,
+pfPipeWindow

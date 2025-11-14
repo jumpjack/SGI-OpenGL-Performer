@@ -1,0 +1,353 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfShaderObject" "3pf"
+.SH NAME
+.upperok
+.B pfShaderObject
+\- 
+Class for specifying GLSL shader objects
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'const\ char*\ \ \ 'u
+#include <Performer/pr/pfShaderObject.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfShaderObject::pfShaderObject\fP();
+.nf
+.fi
+.TP
+\ 
+\f3\%pfShaderObject::pfShaderObject\fP(int\ type,
+'in +2
+'ll -2
+GLint\ numStrings,
+const\ GLcharARB\ **strings=NULL,
+GLint\ *lengths=NULL);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfShaderObject::getShaderObject\fP()\ const;
+.nf
+.fi
+.TP
+int
+\f3\%pfShaderObject::setShaderType\fP(int\ shdType);
+.nf
+.fi
+.TP
+const char*
+\f3\%pfShaderObject::getName\fP()\ const;
+.nf
+.fi
+.TP
+void
+\f3\%pfShaderObject::setName\fP(const\ char\ *name);
+.nf
+.fi
+.TP
+void
+\f3\%pfShaderObject::load\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfShaderObject::setSource\fP(GLcharARB\ *src);
+.nf
+.fi
+.TP
+void
+\f3\%pfShaderObject::setSource\fP(GLint\ numStrings,
+'in +2
+'ll -2
+const\ GLcharARB\ **src,
+GLint\ *lengths);
+.in
+.ll
+.nf
+.fi
+.TP
+char*
+\f3\%pfShaderObject::getSource\fP()\ const;
+.nf
+.fi
+.TP
+int
+\f3\%pfShaderObject::getCompileStatus\fP()\ const;
+.nf
+.fi
+.TP
+GLboolean
+\f3\%pfShaderObject::compile\fP(char\ **log\ =\ NULL);
+.nf
+.fi
+.TP
+GLhandleARB
+\f3\%pfShaderObject::getHandle\fP()\ const;
+.nf
+.fi
+.TP
+int
+\f3\%pfShaderObject::getAttr\fP(int\ what)\ const;
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfShaderObject::getClassType\fP(void);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfShaderObject\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfShaderObject\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+void\ *arena);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfShaderObject\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+The \f3\%pfShaderObject\fP is a class that encapsulates the functionality
+associated with either vertex or fragment programs used by OpenGL's
+shading language (GLSL).
+
+.br
+
+A \f3\%pfShaderObject\fP is represented by a string containing the source code
+and a shader type. A collection of \f3\%pfShaderObject\fPs can be assembled to
+form a valid \f3\%pfShaderProgram\fP which can then be used as a piece of state
+used by \f3\%pfGeoState\fP via the \f3\%PFSTATE_SHADPROG\fP attribute.
+
+\f3\%new\fP(arena) allocates a pfShaderObject from the specified memory arena,
+or from the heap if \f2arena\fP is NULL.  \f3\%new\fP allocates a pfShaderObject
+from the default memory arena (see \f3\%pfGetSharedArena\fP).  Like other
+pfObjects, pfShaderObjects cannot be created statically, automatically on
+the stack or in arrays.  pfShaderObjects should be deleted with \f3\%pfDelete\fP
+rather than the delete operator.
+
+
+\f3\%pfShaderObject::getClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfShaderObject\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfShaderObject::getClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking  the
+virtual function \f3\%getType\fP on any instance of class
+\f3\%pfShaderObject\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use  the member
+function \f3\%isOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+.br
+
+A \f3\%pfShaderObject\fP can be specified either by loading the source
+explicitely by simply specifying the filename via
+\f3\%pfShaderObject::setName\fP. The location
+for shader objects specified by filename correspond to the semantics
+of \f3\%pfFindFile\fP and hence the \f3\%PFPATH\fP environment variable can be
+used to specify the location of source files. In order to retreive
+the name of the currently shader source you can use
+\f3\%pfShaderObject::getName\fP. If the
+return srting is NULL it means that the source is inlined and not
+loaded from an external file. If the shader source is loaded from a
+file one must also call \f3\%pfShaderObject::load\fP
+in order to load the source code into the shader object.
+
+The source code for the shader object can also be specified explicitely
+via \f3\%pfShaderObject::setSource\fP. The
+corresponding get method is
+\f3\%pfShaderObject::getSource\fP.
+
+In addition to setting the source in the form of either a filename
+or an ASCII string one must also specify the shader type for a
+\f3\%pfShaderObject\fP. By default this is set to -1 (invalid) and must
+be set to either \f3\%PFSHAD_FRAGMENT_SHADER\fP or \f3\%PFSHD_VERTEX_SHADER\fP
+via \f3\%pfShaderObject::setShaderType\fP. One
+can also retreive the shader type for a given \f3\%pfShaderObject\fP via
+\f3\%pfShaderObject::getShaderType\fP.
+
+If either the source code for the shader object or the type for the
+shader object have changed the compilation status for the shader
+object will change. One can determine the necessity for recompiling
+a given \f3\%pfShaderObject\fP by calling
+\f3\%pfShaderObject::getCompileStatus\fP
+which will return 1 if recompilation is required and 0 otherwise.
+This is used internally to determine if a \f3\%pfShaderProgram\fP needs to
+be re-linked and hence shouldn't normally be called from a user side
+program.
+
+A \f3\%pfShaderObject\fP may be compiled via
+\f3\%pfShaderObject::compile\fP.
+The log for the compilation process will be stored in the \f2log\fP parameter.
+If successful the compilation will return 1 and 0 otherwise.
+
+Once a \f3\%pfShaderObject\fP has been bound to the current graphics context
+it is possible to retreive it's GL handle via
+\f3\%pfShaderObject::getHandle\fP. The handle
+gets created as needed during the compilation process. If the \f3\%pfShaderObject\fP
+has not yet been compiled then the handle will be NULL.
+
+
+
+.SH SEE ALSO
+pfShaderProgram,
+pfGeoState,
+pfObject,
+pfFindFile.

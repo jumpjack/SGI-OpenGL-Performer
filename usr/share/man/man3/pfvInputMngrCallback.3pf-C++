@@ -1,0 +1,120 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfvInputMngrCallback" "3pf"
+.SH NAME
+.upperok
+.B pfvInputMngrCallback
+\- 
+Bind User-Callback-functions to specific keyboard keys.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'uint64_t\ \ \ 'u
+#include <Performer/pfv/pfvInput.h>
+.nf
+.fi
+.TP
+void
+\f3\%pfvInputMngrCallback::enable\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfvInputMngrCallback::disable\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfvInputMngrCallback::getEnabled\fP();
+.nf
+.fi
+.TP
+uint64_t
+\f3\%pfvInputMngrCallback::getViewMask\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfvInputMngrCallback::setViewMask\fP(uint64_t\ mask);
+.nf
+.fi
+.TP
+char*
+\f3\%pfvInputMngrCallback::getEventMask\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfvInputMngrCallback::setEventMask\fP(char*\ str);
+.nf
+.fi
+.TP
+int
+\f3\%pfvInputMngrCallback::bindKeys\fP(char*keys);
+.nf
+.fi
+.TP
+int
+\f3\%pfvInputMngrCallback::pfvInputMngrCallback::unbindKeys\fP(char*keys);
+.fi
+.SH DESCRIPTION
+
+The pfvInputMngrCallback class allows user callbacks to be registered and
+associated with specific key presses over one or more views.
+
+pfvInputMngrCallback objects should not be created directly through their
+constructor (which is protected). Instead, pfvInputMngrCallback objects
+should be created through the pfvInputMngr::addCallback method. (see man
+page for pfvInputMngr).
+
+\f3\%pfvInputMngrCallback::enable\fP and \f3\%pfvInputMngrCallback::disable\fP
+allow user to enable and disable a callback without deleting it.
+The associated user-callback will only be called if pfvInputMngrCallback
+is enabled.
+
+\f3\%pfvInputMngrCallback::getEnabled\fP returns 1 if pfvInputMngrCallback is
+currently enabled, 0 otherwise.
+
+\f3\%pfvInputMngrCallback::getViewMask\fP returns the 64-bit viewMask
+associated with pfvInputMngrCallback.
+
+\f3\%pfvInputMngrCallback::setViewMask\fP sets the 64-bit viewMask associated
+with pfvInputMngrCallback to mask. If mask is non-zero, only key-presses
+over views included in viewMask will cause user-callback to be called.
+
+\f3\%pfvInputMngrCallback::getEventMask\fP returns a zero-terminated sorted
+string  in which each character is a key value, as defined in pfvInput.h,
+indicating which key-presses should cause user-callback to be called by
+Input Manager.
+
+\f3\%pfvInputMngrCallback::setEventMask\fP sets the EventMask of
+pfvInputMngrCallback to str. str must be a zero-terminated string
+in which each character is a key value, as defined in pfvInput.h,
+indicating which key-presses should cause user-callback to be called.
+Note that str does not need to be sorted, and duplicate enties found
+in str will be ignored.
+
+\f3\%pfvInputMngrCallback::bindKeys\fP adds the keys encoded in the zero-terminated
+string str to the list of strings associated with pfvInputMngrCallback.
+Note that str does not need to be sorted, and duplicate enties found
+in str will be ignored.
+
+\f3\%pfvInputMngrCallback::unbindKeys\fP removes the keys encoded in the
+zero-terminated string str from the list of strings associated with
+pfvInputMngrCallback.
+Note that str does not need to be sorted, and duplicate enties found
+in str will be ignored.
+
+
+
+.SH NOTES
+
+
+
+.SH SEE ALSO
+pfvXml,
+pfvInputMngr,
+pfvDisplayMngr,
+pfvViewer,
+pfvView,
+pfuGetEventStream

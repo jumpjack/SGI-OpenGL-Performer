@@ -1,0 +1,357 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfGProgramParms" "3pf"
+.SH NAME
+.upperok
+.B pfGProgramParms
+\- 
+class used to define parameters for GPU programs
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfType\ *\ \ \ 'u
+#include <Performer/pr/pfGProgram.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfGProgramParms::pfGProgramParms\fP();
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfGProgramParms::getClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfGProgramParms::setParameters\fP(int\ index,
+'in +2
+'ll -2
+int\ type,
+int\ count,
+void*\ ptr);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGProgramParms::update\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfGProgramParms::getNumParameters\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfGProgramParms::getParameters\fP(int\ i,
+'in +2
+'ll -2
+int\ *ix,
+int\ *type,
+int\ *count,
+void\ **v);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGProgramParms::getParametersByIndex\fP(int\ ix,
+'in +2
+'ll -2
+int\ *type,
+int\ *count,
+void\ **v);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGProgramParms::getType\fP();
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfGProgramParms\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfGProgramParms\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+void\ *arena);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfGProgramParms\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+
+The \f3\%pfGProgramParms\fP is a class that is used to store parameters
+of GPU programs, specifically of pfVertexPrograms and pfFragmentPrograms.
+Vertex programs are used by the GPU to transform vertices into normalized
+device coordinates, and can perform various other calculations to influence
+the values input to fragment programs.  Fragment programs are used to
+compute the color and depth value of each fragment as it is being
+rendered. pfGProgramParms are used to set parameters that can be used
+by vertex or fragment programs.
+
+\f3\%new pfGProgramParms\fP allocates a pfGProgram from the specified memory arena,
+or from the heap if \f2arena\fP is NULL.  \f3\%new\fP allocates a pfGProgram
+from the default memory arena (see \f3\%pfGetSharedArena\fP).  Like other
+pfObjects, pfGPrograms cannot be created statically, automatically on
+the stack or in arrays.  pfGPrograms should be deleted with \f3\%pfDelete\fP
+rather than the delete operator.
+The \f2ptype\fP parameter to the constructor is one of
+.RS
+.TP
+\f3\%PFGP_FRAGMENT_LOCAL\fP
+local parameters of a single fragment program.
+.TP
+\f3\%PFGP_FRAGMENT_ENV\fP
+environment parameters. Shared between all fragment programs.
+.TP
+\f3\%PFGP_VERTEX_LOCAL\fP
+environment parameters of a single vertex program.
+.TP
+\f3\%PFGP_VERTEX_ENV\fP
+environment parameters. Shared between all vertex programs.
+.RE
+
+Additionally, these type tokens are used as the \f2index\fP parameter to the
+\f3\%pfGeoState::setMultiAttr\fP function to identify
+which set of program parameters are being set.  That is, for each type of
+parameters (of those listed above) needed, a single pfGProgramParms object
+can be created, with all needed parameters of that type.  Each of these
+objects can then be added to a pfGeoState, if desired, where the type of
+the object is the index to the
+\f3\%pfGeoState::setMultiAttr\fP function call.
+
+\f3\%pfGProgram::getClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfGProgramParms\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfGProgramParms::getClassType\fP
+is the same as the \f3\%pfType\fP* returned by invoking  the
+virtual function \f3\%getType\fP on any instance of class
+\f3\%pfGProgramParms\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use  the member
+function \f3\%isOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+A pfGProgramParms is a set of indexed quadruples of floating point
+values, that are used as parameters for vertex and fragment programs.
+The values are specified using function
+\f3\%pfGProgramParms::setParameters\fP,
+The \f2index\fP specifies the first index of the specified parameters
+(the index by which the parameters are accessed in the GPU program)
+and the \f2count\fP specifies how many indices will be set.  The
+\f2type\fP argument indicates the data type of the parameter, and
+currently must be PF_GPP_FLOAT_4, indicating that data is \f2count\fP vectors
+of 4 floats.  The \f2ptr\fP argument is a pointer to the data.
+
+For example, the following code:
+
+.Ex
+.nf
+
+pfGeoState *geoState;
+pfGProgramParms *parms;
+float data[8];
+
+// Compute data ...
+
+parms = new pfGProgramParms(PFGP_FRAGMENT_LOCAL, arena);
+parms->setParameters(0, PF_GPP_FLOAT_4, 2, data);
+
+geoState->setMultiAttr(PFGP_FRAGMENT_LOCAL, parms);
+.Ee
+.fi
+.na
+
+
+sets up some 8 value data as a local variable, accessible in indices 0
+and 1 of a fragment program, and sets to the correct location of the
+pfGeoState.
+
+The data will be copied, so the pointer can be discarded, and needn't be
+in shared memory.  Setting a parameter with the same index as a previous
+parameter will overwrite the previous (i.e., two different parameters of
+type PFGP_VERTEX_ENV cannot both have index 2), but parameters with
+different types may share the same indices.  The number of parameters used
+(and index maximums) are system specific limits.
+
+The number of existing parameters in a pfGProgramParms can be queried
+using \f3\%pfGProgramParms:getNumParameters\fP.
+The parameters can be queried either by the order they were specified
+using \f3\%pfGProgramParms:getParameters\fP
+or by the index they are accessed, using
+\f3\%pfGProgramParms:getParametersByIndex\fP.
+
+You can apply the pfGProgramParms using
+\f3\%pfGProgramParms::apply\fP, but only in the
+draw process.  If a pfGProgramParms structure is modified after it has been
+applied, \f3\%pfGProgramParms::update\fP will need
+to be called for the change to take effect.
+
+See the man pages for pfVertexProgram, pfFragmentProgram, and pfGProgram
+and the sample code
+in /usr/share/Performer/src/pguide/libpf/C++/gprogram.C.
+
+.SH SEE ALSO
+pfGProgram,
+pfVertexProgram,
+pfFragmentProgram,
+pfObject.

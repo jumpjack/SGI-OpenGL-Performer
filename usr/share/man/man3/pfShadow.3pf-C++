@@ -1,0 +1,520 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfShadow" "3pf"
+.SH NAME
+.upperok
+.B pfShadow
+\- 
+Controls rendering of shadows under selected objects.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfDirData\ *\ \ \ 'u
+#include <Performer/pf/pfShadow.h>
+.nf
+.fi
+.TP
+void
+\f3\%pfShadow::setNumCasters\fP(int\ index);
+.nf
+.fi
+.TP
+int
+\f3\%pfShadow::getNumCasters\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfShadow::setShadowCaster\fP(int\ index,
+'in +2
+'ll -2
+pfNode\ *caster,
+pfMatrix\ &mat);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfShadow::adjustCasterCenter\fP(int\ index,
+'in +2
+'ll -2
+pfVec3\ *trans);
+.in
+.ll
+.nf
+.fi
+.TP
+pfNode *
+\f3\%pfShadow::getShadowCaster\fP(int\ index);
+.nf
+.fi
+.TP
+pfMatrix *
+\f3\%pfShadow::getShadowCasterMatrix\fP(int\ index);
+.nf
+.fi
+.TP
+void
+\f3\%pfShadow::setNumSources\fP(int\ num);
+.nf
+.fi
+.TP
+int
+\f3\%pfShadow::getNumSources\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfShadow::setSourcePos\fP(int\ index,
+'in +2
+'ll -2
+float\ x,
+float\ y,
+float\ z,
+float\ w);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfShadow::getSourcePos\fP(int\ index,
+'in +2
+'ll -2
+float\ *x,
+float\ *y,
+float\ *z,
+float\ *w);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfShadow::setLight\fP(int\ index,
+'in +2
+'ll -2
+pfLight\ *light);
+.in
+.ll
+.nf
+.fi
+.TP
+pfLight *
+\f3\%pfShadow::getLight\fP(int\ index);
+.nf
+.fi
+.TP
+void
+\f3\%pfShadow::setAmbientFactor\fP(int\ light,
+'in +2
+'ll -2
+float\ factor);
+.in
+.ll
+.nf
+.fi
+.TP
+float
+\f3\%pfShadow::getAmbientFactor\fP(int\ light);
+.nf
+.fi
+.TP
+void
+\f3\%pfShadow::setTextureBlendFunc\fP(_pfBlendFunc\ blendFunc);
+.nf
+.fi
+.TP
+void
+\f3\%pfShadow::addChannel\fP(pfChannel\ *channel);
+.nf
+.fi
+.TP
+void
+\f3\%pfShadow::updateView\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfShadow::updateCaster\fP(int\ index,
+'in +2
+'ll -2
+pfMatrix\ &mat);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfShadow::apply\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfShadow::draw\fP(pfChannel\ *chan);
+.nf
+.fi
+.TP
+void
+\f3\%pfShadow::setFlags\fP(int\ which,
+'in +2
+'ll -2
+int\ value);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfShadow::getFlags\fP(int\ which);
+.nf
+.fi
+.TP
+void
+\f3\%pfShadow::setVal\fP(int\ caster,
+'in +2
+'ll -2
+int\ light,
+int\ which,
+float\ \ val);
+.in
+.ll
+.nf
+.fi
+.TP
+float
+\f3\%pfShadow::getVal\fP(int\ caster,
+'in +2
+'ll -2
+int\ light,
+int\ which);
+.in
+.ll
+.nf
+.fi
+.TP
+pfDirData *
+\f3\%pfShadow::getDirData\fP(int\ caster,
+'in +2
+'ll -2
+int\ light);
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfShadow\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfShadow\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfShadow\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+A pfShadow is used to control rendering of shadows under selected
+objects. The user can specify a set of objects and a set of light sources.
+The class takes over the drawing and renders shadows for each combination
+of a shadow caster and a light source. Shadows are rendered by projecting
+the objects as seen from the light source into a texture and projecting the
+texture onto a scene. To avoid computing the texture for each frame,
+a set of textures is precomputed at the first frame, then for each
+frame the best representative is chosen and warped to approximate the
+correct shadow.
+
+.br
+A pfShadow is not part of the scene graph, it is created
+separately by the application process.
+Once created the user can specify the number of shadow casters
+by calling
+\f3\%pfShadow::setNumCasters\fP and
+then set each caster using
+\f3\%pfShadow::setShadowCasters\fP.
+Each shadow caster is specified by a scene graph node and a matrix that
+contains the transformation of the node with respect to the scene graph root.
+Shadow casters are indexed from 0 to the number of casters minus 1.
+Similarly, the number of light sources is set by function
+\f3\%pfShadow::setNumSources\fP.
+A light source is defined by its position or direction, set by
+\f3\%pfShadow::setSourcePos\fP
+or
+\f3\%pfShadow::setLight\fP.
+The class initialization is completed by calling
+\f3\%pfShadow::apply\fP.
+
+A pfShadow needs information about the current eye position and view
+direction.
+Since this information is not directly accessible in a draw process it
+is necessary to call
+\f3\%pfShadow::addChannel\fP
+for each channel (at the beginning of the application).
+Whenever the view changes the application process has to call
+\f3\%pfShadow::updateView\fP.
+Even if the view does not change, this function has to be called at
+least once in a single process mode or as many times as the number of buffers
+in a pfFlux in MP mode.
+Without updating the view the shadow is not rendered correctly.
+
+Example:
+.Ex
+.nf
+
+pfShadow *shd = new pfShadow;
+
+shd->setNumCasters(2);
+shd->setShadowCaster(0, node1, matrix1);
+shd->setShadowCaster(1, node2, matrix2);
+
+shd->setNumSources(1);
+shd->setSourcePos(0, x1, y1, z1, w1);
+
+shd->addChannel(channel);
+
+shd->apply();
+.Ee
+.fi
+.na
+
+
+See a sample implementation of shadows in
+perf/samples/pguide/libpf/C++/shadowsNew.
+
+.br
+
+ADDITIONAL PARAMETERS
+
+As the caster is projected into a shadow texture the center of the projection
+corresponds with the center of the bounding box of the caster's node. When the
+shadow texture is skewed to approximate shadows from slightly different
+direction its is best if the center of the projection corresponds with the
+center of the object. The bounding box center may not coincide with
+the center of the object (in case of some long protruding parts) and
+function
+\f3\%pfShadow::adjustCasterCenter\fP
+can be used to shift the bounding box center towards the object center.
+
+The shadow texture is used to darken the scene pixels when
+the texture texel is set to 1. The amount by which the scene pixel is darkened
+can be set by
+\f3\%pfShadow::setAmbientFactor\fP.
+The default value is 0.6
+
+For each combination shadow caster-light source it is possible to specify
+how many shadow textures are used, what their sizes are, and the set
+of directions, for which the textures are precomputed.
+The number of textures and their size can be set by
+\f3\%pfShadow::setVal\fP, where the first parameter
+is PFSHD_PARAM_TEXTURE_SIZE or PFSHD_PARAM_NUM_TEXTURES.
+The set of directions can be controlled by getting the pointer
+to the corresponding pfDirData (a class that stores data associated with a
+set of directions), using
+\f3\%pfShadow::getDirData\fP.
+Then you can either select the default mode (see below)
+or specify the directions directly. See class pfDirData for more details.
+By default there is one texture of size 512x512 and the direction corresponds
+to the light direction (or a vector from a point light source to the object
+center). If there are more textures, the original light direction is
+rotated around a horizontal direction, assuming that the object will mostly
+keep its horizontal position (for example a helicopter or a plane).
+
+
+.br
+RENDERING
+
+The user has to call the draw function provided by the class
+\f3\%pfShadow::draw\fP otherwise shadows are not rendered.
+Before the first frame is rendered all required shadow textures are
+precomputed. A warning is printed if the window size is smaller than the
+texture dimensions. Make sure that the window is not obscured, otherwise
+the textures would not be correct.
+
+By default only the closest shadow texture is selected for any direction
+and it is skewed so that it approximates the correct shadow. Optionally,
+a flag PFSHD_BLEND_TEXTURES can be set using
+\f3\%pfShadow::setFlags\fP. In this case two closest
+textures are selected and blended together, resulting in smoother transitions.
+Also, instead of a linear blend between the textures, the user can define
+a blend function, mapping values 0-1 to interval 0-1. The blend function
+can be set using
+\f3\%pfShadow::setTextureBlendFunc\fP.
+
+Every time the caster changes its position or orientation with respect to the
+light source, it is necessary to update its matrix using
+\f3\%pfShadow::updateCaster\fP
+(the caster is identified by its index).
+When the caster's matrix changes the shadow of the caster changes as well.
+In this case, the set of precomputed shadow textures is searched to find one
+or two closest representatives.
+
+A visual with an alpha channel has to be selected for the rendering to work.
+See sample code in perf/samples/pguide/libpf/C++/shadowsNew.C for an example
+of how to get a visual with an alpha channel.
+.br
+
+LIMITATIONS
+
+Since pfShadow is using its own draw function you cannot use it together
+with pfVolFog.
+
+pfShadow is using cull programs to cull out geometry that is not affected by the
+shadow to make the multi-pass drawing more efficient. At present, though,
+the cull program used by pfShadow class overwrites any other cull program
+specified by the user. Note: make sure that you do not overwrite TravMode
+in your application by setting it to PFCULL_ALL, the mode is set by
+pfShadow when \f3\%pfShadow::apply\fP is called.
+
+When projecting a caster into a shadow texture, \f3\%pfSwitch\fP children
+are selected according to switch value. In case of \f3\%pfLOD\fP the finest level
+is chosen. Also, \f3\%pfSequences\fP are ignored,
+which can be useful in case of helicopter rotors, for example.
+
+.SH SEE ALSO
+pfObject,
+pfDirData,
+pfTexture,
+pfCullProgram

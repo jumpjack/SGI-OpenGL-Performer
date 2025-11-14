@@ -1,0 +1,303 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfGProgram" "3pf"
+.SH NAME
+.upperok
+.B pfGProgram
+\- 
+Generic/GPU program base class
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfType\ *\ \ \ 'u
+#include <Performer/pr/pfGProgram.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfGProgram::pfGProgram\fP();
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfGProgram::getClassType\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfGProgram::loadProgram\fP(const\ char\ *filename);
+.nf
+.fi
+.TP
+void
+\f3\%pfGProgram::setProgram\fP(const\ char\ *code);
+.nf
+.fi
+.TP
+void
+\f3\%pfGProgram::setProgram\fP(const\ char\ *code,
+'in +2
+'ll -2
+int\ length);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGProgram::getProgram\fP(char\ **code);
+.nf
+.fi
+.TP
+int
+\f3\%pfGProgram::getProgramLength\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfGProgram::getNativeProgramLength\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfGProgram::isValid\fP();
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfGProgram\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfGProgram\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+void\ *arena);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfGProgram\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+The \f3\%pfGProgram\fP is a general class that is used to set GPU programs,
+specifically pfVertexProgram and pfFragmentProgram (see the respective
+man pages). GPU is a programmable graphics processing unit of a modern
+graphics hardware, used for example in Onyx4.
+Vertex programs are used by the GPU to
+modify various parameters of each vertex. Similarly, fragment programs
+are used to modify the color and depth value of each fragment, pixel as
+it is being rendered.
+A description of vertex and fragment program instruction set is beyond
+the scope of this man page. You can find it in OpenGL extension registry at
+http://oss.sgi.com/projects/ogl-sample/registry/ under
+GL_ARB_vertex_program and GL_ARB_fragment_program.
+
+\f3\%new\fP(arena) allocates a pfGProgram from the specified memory arena,
+or from the heap if \f2arena\fP is NULL.  \f3\%new\fP allocates a pfGProgram
+from the default memory arena (see \f3\%pfGetSharedArena\fP).  Like other
+pfObjects, pfGPrograms cannot be created statically, automatically on
+the stack or in arrays.  pfGPrograms should be deleted with \f3\%pfDelete\fP
+rather than the delete operator.
+
+\f3\%pfGProgram::getClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfGProgram\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfGProgram::getClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking  the
+virtual function \f3\%getType\fP on any instance of class
+\f3\%pfGProgram\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use  the member
+function \f3\%isOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+.br
+
+A pfGProgram is a sequence of assembly-like instructions that are
+specified in a string, with new line character separating each instruction,
+or from a text file. If the program is specified in a string, you use
+method \f3\%pfGProgram::setProgram\fP.
+The first parameter is the string defining the program.
+Optionally, you can specify the length, in case you want to
+load only part of the string.
+If the program is loaded from a text file, you use the method
+\f3\%pfGProgram::loadProgram\fP.
+
+You can apply the pfGProgram using
+\f3\%pfGProgram::apply\fP, but only in the draw process.
+Once the pfGProgram has been applied, you can query its
+state using the following methods:
+\f3\%pfGProgram::getProgramLength\fP, which
+return the number of instructions of the program,
+\f3\%pfGProgram::getNativeProgramLength\fP,
+which returns the number of instructions used by the specific GPU,
+and \f3\%pfGProgram::isValid\fP, which returns
+1 if the program has been successfully loaded into the GPU.
+
+You should not use a pfGProgram directly, but one if the classes
+subclassed from it.
+Currently, there are two classes of specific GPU programs subclassed from
+pfGProgram: pfVertexProgram and pfFragmentProgram.
+A pfVertexProgram or a pfFragmentProgram programs is set in a
+pfGeoState and they are enabled in a pfGeoState. Also, the user parameters
+for the vertex and fragment programs can be defined using the class
+pfGProgramParams.
+See the man pages
+for pfVertexProgram, pfFragmentProgram, and pfGProgramParams
+and the sample code
+in /usr/share/Performer/src/pguide/libpf/C++/gprogram.C.
+
+.SH SEE ALSO
+pfVertexProgram,
+pfFragmentProgram,
+pfGProgramParms,
+pfGeoState,
+pfTexture,
+pfObject.

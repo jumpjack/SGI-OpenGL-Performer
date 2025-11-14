@@ -1,0 +1,471 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfViewer" "3pf"
+.SH NAME
+.upperok
+.B pfViewer,
+.B viewAll
+\- 
+Abstract base class for all pfViewers
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType\ *\ \ \ 'u
+#include <Performer/pfx/pfViewer.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfViewer::pfViewer\fP(pfPipe*\ p=NULL,
+'in +2
+'ll -2
+int\ numChannels=1,
+int\ stereoMode=PFVIEWER_MONO,
+int\ *attrs\ =\ NULL);
+.in
+.ll
+.nf
+.fi
+.TP
+static pfType *
+\f3\%pfViewer::getClassType\fP(void);
+.nf
+.fi
+.TP
+pfLightSource*
+\f3\%pfViewer::getHeadLight\fP()\ const;
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::setHeadLight\fP(pfLightSource\ *headlight);
+.nf
+.fi
+.TP
+pfEarthSky *
+\f3\%pfViewer::getESky\fP()\ const;
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::setESky\fP(pfEarthSky\ *eSky);
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::loadModel\fP(char\ *filename,
+'in +2
+'ll -2
+int\ optimize\ =\ 1);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::setSceneGraph\fP(pfNode\ *newRoot,
+'in +2
+'ll -2
+int\ optimize\ =\ 0);
+.in
+.ll
+.nf
+.fi
+.TP
+pfNode *
+\f3\%pfViewer::getSceneGraph\fP()\ const;
+.nf
+.fi
+.TP
+pfChannel *
+\f3\%pfViewer::getChannel\fP(int\ i\ =\ 0);
+.nf
+.fi
+.TP
+int
+\f3\%pfViewer::getNumChannels\fP()\ const;
+.nf
+.fi
+.TP
+pfPipeWindow*
+\f3\%pfViewer::getPipeWindow\fP()\ const;
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::resetToHomePosition\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::saveHomePosition\fP();
+.nf
+.fi
+.TP
+pfScene*
+\f3\%pfViewer::getScene\fP(int\ whichChannel\ =\ 0)\ const;
+.nf
+.fi
+.TP
+int
+\f3\%pfViewer::getWidth\fP()\ const;
+.nf
+.fi
+.TP
+int
+\f3\%pfViewer::getHeight\fP()\ const;
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::setWidth\fP(int\ width);
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::setHeight\fP(int\ height);
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::setWinSizes\fP(int\ width,
+'in +2
+'ll -2
+int\ height);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::setOriginSize\fP(int\ origX,
+'in +2
+'ll -2
+int\ origY,
+orig\ width,
+int\ height);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::getXOrigin\fP()\ const;
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::getYOrigin\fP()\ const;
+.nf
+.fi
+.TP
+Window
+\f3\%pfViewer::getXWin\fP();
+.nf
+.fi
+.TP
+Window
+\f3\%pfViewer::getGXWin\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::setDisplay\fP(Display\ *);
+.nf
+.fi
+.TP
+Display*
+\f3\%pfViewer::getDisplay\fP()\ const;
+.nf
+.fi
+.TP
+pfCoord&
+\f3\%pfViewer::getView\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::setInterOcularDistance\fP(float\ distance);
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::setConvergenceRatio\fP(float\ ratio);
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::setView\fP(pfCoord&\ view);
+.nf
+.fi
+.TP
+pfDrawAction *
+\f3\%pfViewer::getDrawAction\fP(int\ i\ =\ 0);
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::setDrawAction\fP(int\ i,
+'in +2
+'ll -2
+pfDrawAction\ *drawAction);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfViewer::getStereoMode\fP();
+.nf
+.fi
+.TP
+void
+\f3\%viewAll\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfViewer::show\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::setLoadNewModelFlag\fP(int\ flag);
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::setLoadFilename\fP(const\ char\ *filename);
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::setXWin\fP(Window\ win);
+.nf
+.fi
+.TP
+void
+\f3\%pfViewer::setGXWin\fP(Window\ win);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfViewer\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfViewer\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfViewer\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+
+A \f3\%pfViewer\fP is an abstract base class which derives from \f3\%pfObject\fP. It is the base class used to derive all other pfViewer classes including \f3\%pfGUIViewer\fP, \f3\%pfSimpleViewer\fP, \f3\%pfMotifViewer\fP, \f3\%pfGTKViewer\fP, etc ... It works hand in hand with the \f3\%pfViewerManager\fP and in fact, cannot exist without it. When creating a \f3\%pfViewer\fP with new, in addition to creating a new viewer, you are also registering it with the \f3\%pfViewerManager\fP.
+
+Creation and use of the viewer's derived from this class is similar to that of dealing with a \f3\%pfPipeWindow\fP however there are some notable differences. For starters, you should not specify channel draw callbacks for the channels associated with the \f3\%pfPipeWindow\fP that is encapsulated by your \f3\%pfViewer\fP. Instead, you should set the user data on the \f3\%pfViewer\fP and create your own \f3\%pfDrawAction\fP. By default, a \f3\%pfSimpleDrawAction\fP is created for all \f3\%pfViewer\fPs. This can be changed via the \f3\%pfViewer::setDrawAction()\fP method.
+
+The default constructor (\f3\%pfViewer::pfViewer(pfPipe *p=NULL,int numChannels=1,int stereoMode=PFVIEWER_MONO)\fP) for the \f3\%pfViewer\fP class is protected and accepts three arguments, \f2p\fP which is a pointer to a pfPipe to be used for creating the pipe window encapsulated by this class, \f2numChannels\fP which specifies how many channels should be created on this pipe window and finally, \f2stereoMode\fP which can one of \f3\%PFVIEWER_MONO\fP, \f3\%PFVIEWER_QUAD_BUFFERED_STEREO\fP or \f3\%PFVIEWER_TOP_BOTTOM_STEREO\fP. By default, one channel is created on the first pipe and of type \f3\%PFVIEWER_MONO\fP. In addition to setting up the pfPipeWindow and channels, the process of creating a \f3\%pfViewer\fP also sets the near and far planes for the channels, the scene to be used, the earth sky model and takes over the draw callback functions.
+
+At the root of the scene graph by default is simply a \f3\%pfLightSource\fP located at (-1.0f, -1.0f, 2.0f), with a white diffuse component. The near and far planes are set to 0.1f and 10000.0f respectively and last but not least, the vertical FOV is set to 45.0f degrees with the horizontal FOV set to match the window aspect ratio. The initial viewpoint is (0.0f, -1.0f, 1.0f.)
+
+The method \f3\%pfViewer::getHeadLight()\fP returns a pointer to a pfLightSource that is used to illuminate the scene. It is basically the first child of the pfScene associaed with the channel(s.) The associated set method (\f3\%pfViewer::setHeadLight()\fP) simply replaces this child. In order to get rid of the light in the scene, simply call this method with a NULL argument.
+
+The method \f3\%pfViewer::getESky()\fP returns a pointer to the Earth/Sky model associated with the channels(s.) in the scene. It may be set with the \f3\%pfViewer::setESky()\fP method.
+
+The method \f3\%pfViewer::loadModel(char *filename,int optimize = 1)\fP accepts two arguments. The first is the name of the filename to load and use as replacement for the scene graph, and the second is a flag indicating whether or not to optimize the model using the pfd utilities. An alternate method for setting the scene graph is via \f3\%pfViewer::setSceneGraph(pfNode *newRoot,int optimize = 0)\fP which accepts two arguments, the first, \f2newRoot\fP indicates the pointer to the new \f3\%pfNode\fP to be used as the root of the scene graph, and the second argument, \f2optimize\fP, indicating whether or not the scene graph should be optimized before being set as root of the \f3\%pfScene\fP. Note that the light that exists as the first child will not get replaced during this operation. See \f3\%pfViewer::setHeadLight()\fP above for more information about how to manipulate the light source in the scene.
+
+The method \f3\%pfViewer::getSceneGraph()\fP returns the root of the scene graph as a pfNode pointer.
+
+The method \f3\%pfViewer::getNumChannels()\fP returns the number of channels managed by this \f3\%pfViewer\fP. Note that the number returned by this routine may be different that the number of channels that are managed by the underlying \f3\%pfPipeWindow\fP; this can happen if you add a gui interface via the pfui routines or if you call \f3\%pfPipeWindow::addChan()\fP directly. You may also use \f3\%pfViewer::getChannel(int i=0)\fP to retrieve the individual channels.
+
+The method \f3\%pfViewer::getPipeWindow()\fP returns a pointer to the \f3\%pfPipeWindow\fP that was created and/or used for the construction of the given \f3\%pfViewer\fP. Note that you should not specify a callback function for the pipe window for the opening of the pipe window (via \f3\%pfPipeWindow::setConfigFunc()\fP) as this is used internally.
+
+The method \f3\%pfViewer::resetToHomePosition()\fP resets the view to the viewpoint that was last set via the method \f3\%pfViewer::saveHomePosition\fP.
+
+The method \f3\%pfViewer::getScene(int n = 0)\fP returns the pointer to the \f3\%pfScene\fP associated with the \f2n\fP'th channel managed by the \f3\%pfPipeWindow\fP.
+
+The methods \f3\%pfViewer::getWidth()\fP and \f3\%pfViewer::getHeight()\fP return the width and height of the rendering areas used by the given \f3\%pfViewer\fP. The associated methods \f3\%pfViewer::setWidth(int)\fP and \f3\%pfViewer::setHeight(int)\fP set the width and height of the window. Alternatively, you may set the width and height simultaneously via \f3\%pfViewer::setWinSizes(int width,int height)\fP. Last but not least, you may also set the origin of the window and the dimensions simultaneously via \f3\%pfViewer::setOriginSize()\fP. The origin of the viewer may be retrieved via \f3\%pfViewer::getXOrigin()\fP and \f3\%pfViewer::getYOrigin()\fP.
+
+The method \f3\%pfViewer::getXWin()\fP returns the Window id of the window used by the pipe window as WS Window. The associated method \f3\%pfViewer::getGXWin()\fP returns the Window id of the window used by the pipe window as the WS Drawable. Note that in order to derive classes from \f3\%pfGUIViewer\fP one must specify these values via \f3\%pfViewer::setXWin()\fP and \f3\%pfViewer::setGXWin()\fP. More information about how to do this is given in the man page for \f3\%pfGUIViewer(3)\fP.
+
+The method \f3\%pfViewer::getView()\fP returns the viewpoint currently associated with the channel(s) managed by the pipe window. The associated method \f3\%pfViewer::setView(pfCoord& view)\fP can be used to set the view point.
+
+The method \f3\%pfViewer::getDrawAction(int i = 0)\fP returns a pointer to the pfDrawAction used to render the scene. There are as many draw actions as there are channels unless the viewer is in stereo mode in which case there are only half as many. By default, a \f3\%pfSimpleDrawAction\fP is assigned to all channels. The parameter \f2i\fP can be used to retrieve the i'th draw action. Conversely, the draw action may be set via \f3\%pfViewer::setDrawAction(int i,pfDrawAction *drawAction)\fP.
+
+The method \f3\%pfViewer::getStereoMode()\fP returns the value of the third parameter passed to the constructor of this class, listed above.
+
+The method \f3\%pfViewer::viewAll()\fP computes the bounding box for the geometry in the scene and adjusts the viewpoint for all channels so that all of the geometry in the scene is visible.
+
+The method \f3\%pfViewer::show()\fP gets invoked by the \f3\%pfViewerManager\fP and should not be invoked directly. More detail about this method can be found in the man page for \f3\%pfGUIViewer\fP.
+
+The method \f3\%pfViewer::setDisplay(Display*)\fP must be called by all classes which derive from pfViewer. This value is used by the pfPipeWindow in conjunction with the window ID and drawable ID in order to determine where the rendering shall take place.
+
+The method \f3\%pfViewer::getDisplay()\fP returns the value set via \f3\%pfViewer::setDisplay()\fP. By default, this is NULL.
+
+The methods \f3\%pfViewer::setInterOcularDistance()\fP and \f3\%pfViewer::setConvergenceRatio()\fP are used to set the channel offsets for stereo viewing. By default the convergence is set to 0.2 and the interocular distance is set to 2.0. Note that unless a stereo visual is requested, setting these values will have no effect.
+
+.SH NOTES
+
+Much of the sharing attributes that channels posses is not being used in the beta however this functionality will be used in future releases and the API for setting/getting some of the values will no doubt change as well.
+
+The libpfx source code, object code and documentation are provided as
+unsupported software.  Routines are subject to change in future releases.
+
+The most recent version of this software may be found at the following URL:
+http://oss.sgi.com/projects/performer/.
+
+.SH BUGS
+
+Visual attributes should be set on a per pipe viewer basis. For now, the last viewer which creates and specifies a visual will take priority.
+
+.SH SEE ALSO
+pfMotifViewer,
+pfViewkitViewer,
+pfGTKViewer,
+pfGUIViewer,
+pfDrawAction,
+pfSimpleDrawAction,
+pfViewerManager

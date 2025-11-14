@@ -1,0 +1,289 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfMeshVertex" "3pf"
+.SH NAME
+.upperok
+.B pfMeshVertexCoord,
+.B pfGetMeshVertexCoord,
+.B pfMeshVertexCoordPtr,
+.B pfGetMeshVertexCoordPtr,
+.B pfMeshVertexNextVertex,
+.B pfGetMeshVertexNextVertex,
+.B pfMeshVertexNumNeighbors,
+.B pfGetMeshVertexNumNeighbors,
+.B pfMeshVertexSetNeighbor,
+.B pfGetMeshVertexNeighbor,
+.B pfPreviousNeighborMeshVertex,
+.B pfPreviousNeighborIndexMeshVertex,
+.B pfNextNeighborMeshVertex,
+.B pfNextNeighborIndexMeshVertex,
+.B pfFlagsMeshVertex,
+.B pfGetMeshVertexFlags
+\- 
+Stores vertex as a part of a pfMesh
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfMeshVertexNeighbor*\ \ \ 'u
+#include <Performer/pf.h>
+.nf
+.fi
+.TP
+void
+\f3\%pfMeshVertexCoord\fP(pfMeshVertex*\ meshvertex,
+'in +2
+'ll -2
+pfVec3\ *v);
+.in
+.ll
+.nf
+.fi
+.TP
+pfVec3*
+\f3\%pfGetMeshVertexCoord\fP(pfMeshVertex*\ meshvertex);
+.nf
+.fi
+.TP
+void
+\f3\%pfMeshVertexCoordPtr\fP(pfMeshVertex*\ meshvertex,
+'in +2
+'ll -2
+pfVec3\ *v);
+.in
+.ll
+.nf
+.fi
+.TP
+pfVec3*
+\f3\%pfGetMeshVertexCoordPtr\fP(pfMeshVertex*\ meshvertex);
+.nf
+.fi
+.TP
+void
+\f3\%pfMeshVertexNextVertex\fP(pfMeshVertex*\ meshvertex,
+'in +2
+'ll -2
+int\ v);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetMeshVertexNextVertex\fP(pfMeshVertex*\ meshvertex);
+.nf
+.fi
+.TP
+void
+\f3\%pfMeshVertexNumNeighbors\fP(pfMeshVertex*\ meshvertex,
+'in +2
+'ll -2
+int\ n);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetMeshVertexNumNeighbors\fP(pfMeshVertex*\ meshvertex);
+.nf
+.fi
+.TP
+void
+\f3\%pfMeshVertexSetNeighbor\fP(pfMeshVertex*\ meshvertex,
+'in +2
+'ll -2
+int\ i,
+pfMeshVertexNeighbor\ *n);
+.in
+.ll
+.nf
+.fi
+.TP
+pfMeshVertexNeighbor*
+\f3\%pfGetMeshVertexNeighbor\fP(pfMeshVertex*\ meshvertex,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.nf
+.fi
+.TP
+pfMeshVertexNeighbor*
+\f3\%pfPreviousNeighborMeshVertex\fP(pfMeshVertex*\ meshvertex,
+'in +2
+'ll -2
+int\ v1);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfPreviousNeighborIndexMeshVertex\fP(pfMeshVertex*\ meshvertex,
+'in +2
+'ll -2
+int\ v1);
+.in
+.ll
+.nf
+.fi
+.TP
+pfMeshVertexNeighbor*
+\f3\%pfNextNeighborMeshVertex\fP(pfMeshVertex*\ meshvertex,
+'in +2
+'ll -2
+int\ v1);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfNextNeighborIndexMeshVertex\fP(pfMeshVertex*\ meshvertex,
+'in +2
+'ll -2
+int\ v1);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFlagsMeshVertex\fP(pfMeshVertex*\ meshvertex,
+'in +2
+'ll -2
+int\ which,
+int\ value);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetMeshVertexFlags\fP(pfMeshVertex*\ meshvertex,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.fi
+.SH DESCRIPTION
+
+A pfMeshVertex is a high level OpenGL Performer class.
+A pfMeshVertex is used in a pfMesh to store information about vertices.
+A pfMeshVertex stores vertex coordinates, the pointer to the original
+vertex coordinates (to be able to detect local changes in the mesh),
+an array of vertex neighbors, a set of binary flags and an index of
+another vertex at the same location (used for non-manifolds, see below).
+
+The vertex coordinates and the pointer to the original coordinates are
+set using \f3\%pfMeshVertexCoord\fP
+and \f3\%pfMeshVertexCoordPtr\fP.
+The value set by \f3\%pfMeshVertexCoord\fP
+should correspond to the value at location set by
+\f3\%pfMeshVertexCoordPtr\fP. If the
+supplied pointer is NULL (for example, in case that a pfGeoSet was
+under a pfSCS node) it is not possible to automatically detect
+changes in position of vertices and the user have to modify all
+the vertices manually by
+calling \f3\%pfMeshVertexCoord\fP.
+In case you do not plan to animate the mesh you can set the pointer to NULL.
+
+Each vertex stores an array of its neighbors.
+You can query the neighbors using functions
+\f3\%pfMeshVertexNumNeighbors\fP and
+\f3\%pfMeshVertexNeighbor\fP.
+The structure pfMeshVertexNeighbor is defined in pf.h as follows:
+.Ex
+.nf
+
+typedef struct
+{
+    int vertex;
+    int face;
+    short int edgeType;
+    short int next, prev;
+} pfMeshVertexNeighbor;
+.Ee
+.fi
+.na
+
+This structure consists of the vertex index (in the array of vertices in
+pfMesh), face index (in the array of faces in pfMesh), edge type and
+index of the next and previous neighbor in the array of neighbors.
+The edge can be of the following type:
+.RS
+.TP 19
+\f3\%PFM_EDGE_NORMAL\fP
+smooth edge with two adjacent faces
+.TP
+\f3\%PFM_EDGE_CREASE\fP
+sharp edge with two adjacent faces
+.TP
+\f3\%+PFM_EDGE_BOUNDARY\fP
+edge with one adjacent face to the left of the edge
+.TP1
+\f3\%-PFM_EDGE_BOUNDARY\fP
+edge with one adjacent face to the right of the edge
+.RE
+The face is the face to the left of the edge (unless the edge is
+marked as \f3\%-PFM_EDGE_BOUNDARY\fP). The next neighbor
+is part of this face and the previous neighbor is part of the face
+to the left. If the edge is of type \f3\%-PFM_EDGE_BOUNDARY\fP the next
+neighbor points to the corresponding edge of type \f3\%+PFM_EDGE_BOUNDARY\fP
+and the previous neighbors of the edge of type \f3\%+PFM_EDGE_BOUNDARY\fP
+points to the the corresponding edge of type \f3\%+PFM_EDGE_BOUNDARY\fP.
+Note that in case of manifolds each vertex has are exactly zero or
+two boundary edges.
+
+In case of arbitrary surfaces there may be more than one loop of
+neighbors (if you follow the next links). That is why the class pfMesh
+provides a function \f3\%pfMeshSplitVertices\fP
+that splits each vertex at which the surface behaves as non-manifold.
+The vertex is split into several vertices with the same position, each
+having a single loop of ordered neighbors.
+
+You can access the next and previous neighbor for a given neighbor
+with vertex indexed v1 by calling
+\f3\%pfPreviousNeighborMeshVertex\fP
+and \f3\%pfNextNeighborMeshVertex\fP.
+You can also determine the index of such neighbor in the array of
+neighbors by calling
+\f3\%pfPreviousNeighborIndexMeshVertex\fP and
+\f3\%pfNextNeighborIndexMeshVertex\fP.
+
+The following flags can be set for each pfMeshVertex:
+.RS
+.TP 19
+\f3\%PFMV_FLAG_VERTEX_CHANGED\fP set by function
+\f3\%pfMeshUpdateMesh\fP when the coordinate
+stored at the vertex does not match the value at the coordinate pointer
+
+.TP
+\f3\%PFMV_FLAG_VERTEX_NEIGHBOR_CHANGED\fP
+set by function
+\f3\%pfMeshUpdateMesh\fP when position of
+any neighbor changes
+
+.TP
+\f3\%PFMV_FLAG_VERTEX_FACE_CHANGED\fP
+set by function
+\f3\%pfMeshUpdateMesh\fP when position of
+any vertex on any of the faces associated with this vertex changes
+
+.TP
+\f3\%PFMV_FLAG_VERTEX_SPLIT\fP
+set by function \f3\%pfMeshSplitVertices\fP
+when surface around the vertex is not manifold and the vertex is split into
+several vertices (see above)
+.RE
+
+.br
+
+.SH SEE ALSO
+pfMesh,
+pfMeshFace,
+pfObject,
+pfNode

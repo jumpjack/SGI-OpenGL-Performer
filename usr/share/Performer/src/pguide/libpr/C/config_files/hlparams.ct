@@ -1,0 +1,26 @@
+ct_version1.0
+#
+# 8Kx8K clip texture file
+#
+# setenv DATAFILES <directory path>
+#
+ext_format PFTEX_PACK_8
+int_format PFTEX_RGB_8
+img_format PFTEX_RGB
+virt_size 8192	8192	1
+clip_size 512
+invalid_border 16
+smallest_icache 1024 1024 1
+
+icache_base $(PF_ICACHE_FILES)
+icache_format hunter%d.ic
+num_icache_params 1
+icache_params
+PFCLIPTEX_FNAMEARG_LEVEL
+
+tile_base $(PFCLIPDATA)hl
+tile_format %s.%d.r000.c000.raw888
+num_tile_params 2
+tile_params
+PFCLIPTEX_FNAMEARG_TILE_BASE
+PFCLIPTEX_FNAMEARG_LEVEL_SIZE

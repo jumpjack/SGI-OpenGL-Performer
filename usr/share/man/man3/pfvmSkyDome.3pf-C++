@@ -1,0 +1,653 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfvmSkyDome" "3pf"
+.SH NAME
+.upperok
+.B pfvmSkyDome
+\- 
+SkyDome module for pfvViewer
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfEarthSky*\ \ \ 'u
+#include <Performer/pfvm/pfvmSkyDome.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfvmSkyDome::pfvmSkyDome\fP();
+.nf
+.fi
+.TP
+pfEarthSky*
+\f3\%pfvmSkyDome::getESky\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfvmSkyDome::calcSunPos\fP(uint\ seconds,
+'in +2
+'ll -2
+pfVec4\ &pos);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfvmSkyDome::updateTimeOfDay\fP(time_t\ dateTime);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfvmSkyDome\fP is
+derived from the parent class \f3\%pfvModule\fP,
+so each of these member functions of
+class \f3\%pfvModule\fP
+are also directly usable with objects
+of class \f3\%pfvmSkyDome\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfvModule\fP.
+
+.PD 0
+.TP \w'virtual\ void\ \ \ 'u
+int
+\f3\%pfvModule::getScope\fP();
+.PD 0
+.TP
+int
+\f3\%pfvModule::getScopeIndex\fP();
+.PD 0
+.TP
+pfvObject*
+\f3\%pfvModule::getScopeTarget\fP();
+.PD 0
+.TP
+int
+\f3\%pfvModule::autoScope\fP(\ int*scopeIndex\ );
+.PD 0
+.TP
+void
+\f3\%pfvModule::bindCallback\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfvModule::unbindCallback\fP(int\ which);
+.PD 0
+.TP
+int
+\f3\%pfvModule::getCBMask\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preConfig\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postConfig\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::enterView\fP(pfvView*v);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::exitView\fP(pfvView*v);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::enterWorld\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::exitWorld\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::sync\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::frame\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preCull\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postCull\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preDraw\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postDraw\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::overlay\fP(pfvDispChan*chan);
+.PD 0
+.TP
+int
+\f3\%pfvModule::bindKeys\fP(char*keys);
+.PD 0
+.TP
+int
+\f3\%pfvModule::unbindKeys\fP(char*keys)
+.PD 0
+.TP
+char*
+\f3\%pfvModule::getEventMask\fP()
+.PD 0
+.TP
+void
+\f3\%pfvModule::setEventMask\fP(char*\ str);
+.PD 0
+.TP
+virtual int
+\f3\%pfvModule::handleEvent\fP(int\ evType,
+'in +2
+'ll -2
+char\ key);
+.in
+.ll
+.PD 0
+.TP
+uint64_t
+\f3\%pfvModule::getViewMask\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfvModule\fP is itself derived from
+the parent class \f3\%pfvobject\fP, objects
+of class \f3\%pfvmSkyDome\fP can also be used
+with these functions designed for
+objects of class \f3\%pfvobject\fP.
+
+.PD 0
+.TP \w'virtual\ int\ \ \ 'u
+virtual int
+\f3\%pfvObject::parseXml\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+virtual int
+\f3\%pfvObject::setXmlField\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+char*
+\f3\%pfvObject::getName\fP();
+.PD 0
+.TP
+void
+\f3\%pfvObject::setName\fP(char*_name);
+
+.PD
+.PP
+Since the class
+\f3\%pfvobject\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfvmSkyDome\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfvmSkyDome\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+
+pfvmSkyDome is a pfv module that renders color-correct sky domes in
+pfvViewer based applications.
+
+The sky dome has the shape of a tent with 16 corners. Additionally
+pfvmSkyDome modules may be configured to render a ground plane with an
+optional grid using user provided parameters.
+
+The behavior of this module is very similar to that of the pfvmEarthSky
+module, in that its purpose is to initialize the scene background.
+In fact, pfvmSkyDome modules will internally create a pfEarthSky object
+which is attached to the master channel and used to set the clear mode.
+
+All colors of the tent geometry may be set manually or computed
+automatically according to the current time of day, date, and position
+on earth (longitude/latitude) (and some extra colors used for that ToD
+computations).
+
+Time of day may be set to a static value or may be automatically
+advanced by the pfvmSkyDome module, in which case all dynamic colors of
+skydome will be recomputed at regular intervals of time.
+
+The rendering of stars during night time can also be enabled. The stars
+to be rendered are loaded from a geometry file called 3010.star, which
+is with OpenGL Performer and contains a number of points of different
+size, color and intensity.
+
+Stars will fade in/out during twilights and will also move during the night
+following a simple but configurable rotation path.
+
+Additionally, during twilights a horizontal band will be added to the tent
+geometry so that sunrise/sunsets effects can be rendered better.
+
+Note that no sun geometry is drawn, and no pfLightSources or pfLights
+are created or managed by the pfvmSkyDome module.
+
+
+\f3\%getESky()\fP returns a pointer to the pfEarthSky object created by this
+module. Note that if this method is called before module's postConfig
+callback has been called (by pfvViewer), it will return NULL.
+
+\f3\%calcSunPos()\fP computes the position of the sun at the specified time
+(Unix time in seconds).
+
+\f3\%updateTimeOfDay\fP forces the colors of the skydome vertices to be
+recomputed based on the specified time parameter.
+
+.Ex
+.nf
+
+========
+\f3\%XML tags\fP
+========
+.Ee
+.fi
+.na
+
+
+.Ex
+.nf
+
+    <module>
+        <class>pfvmSkyDome</class>
+        <data>
+            ...
+            parameters
+            ...
+        </data>
+    </module>
+.Ee
+.fi
+.na
+
+
+where \f3\%parameters\fP is one or more of the following:
+
+\f3\%<mode>\fPvalue\f3\%</mode>\fP
+where \f3\%value\fP is one of:
+.RS
+
+\f3\%skyClear\fP specifies that no ground should be rendered by pfvmSkyDome.
+In this case the depth buffer will be cleared before skydome geometry
+is rendered.
+
+\f3\%skyGrnd\fP specifies that ground geometry should also be rendered. In this
+case the framebuffer will not be cleared before rendering skydome geometry.
+
+The default value is skyGrnd.
+
+.RE
+
+
+\f3\%<DepthMode>\fPvalue\f3\%</DepthMode>\fP
+where \f3\%value\fP is one of:
+.RS
+
+\f3\%depthOff\fP specifies that no depth clearing should be carried out, and
+that depth test should be disabled while drawing the sky dome geometry.
+
+\f3\%depthInit\fP specifies that depth values should be initialized to the max
+depth value when rendering sky dome geometry.
+
+.RE
+
+
+\f3\%<GrndHt>\fPfloat\f3\%</GrndHt>\fP
+takes a float representing what the ground height should be.
+The default is: 0.0
+
+\f3\%<Far>\fPfloat\f3\%</GrndHt>\fP
+Specifies the Far plane distance.
+
+\f3\%<HorizAngle>\fPfloat\f3\%</HorizAngle>\fP
+
+
+
+\f3\%<ComputeTodColors>\fPbool\f3\%</ComputeTodColors>\fP
+Specifies whether sky dome colors should be computed automatically
+based on time-of-day.
+
+\f3\%<TimeWarp>\fPfloat\f3\%</TimeWarp>\fP
+Specifies the rate at which time-of-day will be automatically updated.
+Default is 1.0, meaning that simulation time will run at the same speed
+as real-life time.
+
+\f3\%<TimeOffset>\fPfloat\f3\%</TimeOffset>\fP
+Specifies an offset to be added to the time-of-day. The default value
+is 0.0.
+
+\f3\%<UnixTime>\fPcurrent date/time plus TimeOffset as integer\f3\%</UnixTime>\fP
+Specifies the simulation starting time-of-day.
+
+
+\f3\%<Latitude>\fPfloat\f3\%</Latitude>\fP
+and \f3\%<Longitude>\fPfloat\f3\%</Longitude>\fP specify latitude and longitude values
+used in the computation to determine the colors of the sky dome vertices.
+
+The default value is 0.0 for both.
+
+
+\f3\%<SkyColor>\fPfloat,float,float\f3\%</SkyColor>\fP
+takes three floats representing r,g,b respectively.
+The default is: 0.7,0.7,1.0.
+
+
+
+\f3\%<SkyTopColor>\fPfloat,float,float\f3\%</SkyTopColor>\fP
+takes three floats representing r,g,b respectively.
+The default is: 0.3,0.3,1.0.
+
+
+
+\f3\%<SkyMidColor>\fPint,float,float,float\f3\%</SkyMidColor>\fP
+Specifies SkyMidColor for a single vertex (or for all vertices) of sky dome.
+Takes an integer value representing vertex index, followed by three floats
+representing r,g,b respectively. An index value of -1 will set SkyMidColor
+for all 16 vertices of sky dome.
+The default is: -1, 0.55,0.55,1.0.
+
+
+\f3\%<SkyBotColor>\fPint,float,float,float\f3\%</SkyBotColor>\fP
+Specifies SkyBotColor for a single vertex (or for all vertices) of sky dome.
+Takes an integer value representing vertex index, followed by three floats
+representing r,g,b respectively. An index value of -1 will set SkyBotColor
+for all 16 vertices of sky dome.
+The default is: -1, 0.8,0.8,1.0.
+
+
+\f3\%<GroundColor>\fPfloat,float,float\f3\%</GroundColor>\fP
+takes three floats representing r,g,b respectively.
+The default is: 0.3,0.5,0.3.
+
+
+\f3\%<GrndFarColor>\fPint,float,float,float\f3\%</GrndFarColor>\fP
+Specifies GrndFarColor for a single vertex (or for all vertices) of sky dome.
+Takes an integer value representing vertex index, followed by three floats
+representing r,g,b respectively. An index value of -1 will set GrndFarColor
+for all 16 vertices of sky dome.
+The default is: -1, 0.5,0.8,0.5.
+
+
+\f3\%<GrndNearColor>\fPfloat,float,float\f3\%</GrndNearColor>\fP
+takes three floats representing r,g,b respectively.
+The default is: 0.3,0.5,0.3.
+
+
+\f3\%<HorizColor>\fPint,float,float,float\f3\%</HorizColor>\fP
+Specifies HorizColor for a single vertex (or for all vertices) of sky dome.
+Takes an integer value representing vertex index, followed by three floats
+representing r,g,b respectively. An index value of -1 will set HorizColor
+for all 16 vertices of sky dome.
+The default is: -1, 0.5,0.8,0.5.
+
+
+\f3\%<NightSkyCol>\fPfloat,float,float\f3\%</NightSkyCol>\fP
+takes three floats representing r,g,b respectively.
+The default is: 0.04,0.04,0.08.
+
+
+
+\f3\%<AstroTwilightColor>\fPfloat,float,float\f3\%</AstroTwilightColor>\fP
+takes three floats representing r,g,b respectively.
+The default is: 0.04,0.04,0.18.
+
+
+
+\f3\%<NauticalTwilightColor>\fPfloat,float,float\f3\%</NauticalTwilightColor>\fP
+takes three floats representing r,g,b respectively.
+The default is: 0.28,0.28,0.50.
+
+
+\f3\%<RedSunColor>\fPfloat,float,float\f3\%</RedSunColor>\fP
+takes three floats representing r,g,b respectively.
+The default is: 0.4,0.1,0.1.
+
+
+
+\f3\%<YellowSunColor>\fPfloat,float,float\f3\%</YellowSunColor>\fP
+takes three floats representing r,g,b respectively.
+The default is: 0.7,0.7,0.1.
+
+
+\f3\%<HorizonColor>\fPfloat,float,float\f3\%</HorizonColor>\fP
+takes three floats representing r,g,b respectively.
+The default is: 0.7,0.7,1.0.
+
+
+\f3\%<Stars>\fPbool\f3\%</Stars>\fP
+Specifies whether stars should be rendered (at night time).
+
+
+\f3\%<StarAngle>\fPfloat\f3\%</StarAngle>\fP
+Specifies orientation of the axis around which stars revolve.
+Default value is 0.0
+
+\f3\%<StarTransp>\fPfloat\f3\%</StarTransp>\fP
+Specifies alpha value used when rendering star points.
+Default value is 1.0 (fully opaque).
+
+
+\f3\%<Grid>\fPbool\f3\%</Grid>\fP
+Specifies whether a grid should be rendered at ground level.
+Default is 0.
+
+\f3\%<GridSize>\fPint\f3\%</GridSize>\fP
+Specifies the overall size of the grid on the x and y axis.
+The default is (int)(0.6f * farPlaneDistance).
+
+\f3\%<GridStep>\fPint\f3\%</GridStep>\fP
+Specifies the distance between consecutive lines in grid.
+Default value is (int)(gridSize/10).
+
+
+\f3\%<GridColor>\fPfloat,float,float,float\f3\%</GridColor>\fP
+Specifies color used to render grid lines.
+takes four floats representing r,g,b,a respectively.
+The default is: 0.28,0.28,0.50.
+
+
+.Ex
+.nf
+
+============
+\f3\%RunTime Keys\fP
+============
+.Ee
+.fi
+.na
+
+
+Some features can be controlled by (hardcoded) keys:
+
+.Ex
+.nf
+
+  #  toggle drawing of the ground grid
+  *  toggle drawing of the starts (only at night)
+  {  increase timeOffset by 5 minutes
+  }  decrease timeOffset by 5 minutes
+.Ee
+.fi
+.na
+
+
+
+
+.Ex
+.nf
+
+=======
+\f3\%Scoping\fP
+=======
+.Ee
+.fi
+.na
+
+
+A pfvmSkyDome module can be scoped globally, to a single view, or
+to a single world.
+
+
+.SH NOTES
+
+The source code for the pfvmSkyDome Module is not provided, but the
+header file pfvSkyDome.h can be found in /usr/include/Performer/pfvm/
+
+For examples of pfvViewer XML configuration files, look at the sample
+.pfv files in /usr/share/Performer/config.
+
+.SH SEE ALSO
+pfEarthSky,
+pfvModule,
+pfvViewer,
+pfvXml

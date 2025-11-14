@@ -1,0 +1,842 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfSweptSurface" "3pf"
+.SH NAME
+.upperok
+.B pfSweptSurface
+\- 
+A parametric swept surface
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType\ *\ \ \ 'u
+#include <Performer/pf/pfSweptSurface.h>
+.nf
+.fi
+.TP
+static pfType *
+\f3\%pfSweptSurface::getClassType\fP(void);
+.nf
+.fi
+.TP
+\ 
+\f3\%pfSweptSurface::pfSweptSurface\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfSweptSurface::setCrossSection\fP(pfCurve3d\ *crossSection);
+.nf
+.fi
+.TP
+void
+\f3\%pfSweptSurface::setPath\fP(pfCurve3d\ *path);
+.nf
+.fi
+.TP
+void
+\f3\%pfSweptSurface::setT\fP(pfCurve3d\ *tng);
+.nf
+.fi
+.TP
+void
+\f3\%pfSweptSurface::setB\fP(pfCurve3d\ *b);
+.nf
+.fi
+.TP
+void
+\f3\%pfSweptSurface::setProf\fP(pfScalar\ *profile);
+.nf
+.fi
+.TP
+pfCurve3d*
+\f3\%pfSweptSurface::getCrossSection\fP()\ const;
+.nf
+.fi
+.TP
+pfCurve3d*
+\f3\%pfSweptSurface::getPath\fP()\ const;
+.nf
+.fi
+.TP
+pfCurve3d*
+\f3\%pfSweptSurface::getT\fP()\ const;
+.nf
+.fi
+.TP
+pfCurve3d*
+\f3\%pfSweptSurface::getB\fP()\ const;
+.nf
+.fi
+.TP
+pfScalar*
+\f3\%pfSweptSurface::getProf\fP()\ const;
+.nf
+.fi
+.TP
+void
+\f3\%pfSweptSurface::evalPt\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ pnt);
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfSweptSurface\fP is
+derived from the parent class \f3\%pfParaSurface\fP,
+so each of these member functions of
+class \f3\%pfParaSurface\fP
+are also directly usable with objects
+of class \f3\%pfSweptSurface\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfParaSurface\fP.
+
+.PD 0
+.TP \w'pfGeoState*\ \ \ 'u
+void
+\f3\%pfParaSurface::setBeginU\fP(pfReal\ u);
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::setEndU\fP(pfReal\ u);
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::setBeginV\fP(pfReal\ v);
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::setEndV\fP(pfReal\ v);
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::setSolidId\fP(int\ solidId);
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::setTopoId\fP(int\ topoId);
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::setSurfaceId\fP(int\ surfaceId);
+.PD 0
+.TP
+pfReal
+\f3\%pfParaSurface::getBeginU\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+pfReal
+\f3\%pfParaSurface::getEndU\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+pfReal
+\f3\%pfParaSurface::getBeginV\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+pfReal
+\f3\%pfParaSurface::getEndV\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+int
+\f3\%pfParaSurface::getTrimLoopCount\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+pfLoop
+\f3\%pfParaSurface::getTrimLoopClosed\fP(int\ loopNum);
+.PD 0
+.TP
+int
+\f3\%pfParaSurface::getTrimCurveCount\fP(int\ loopNum);
+.PD 0
+.TP
+pfEdge*
+\f3\%pfParaSurface::getTrimCurve\fP(int\ loopNum,
+'in +2
+'ll -2
+int\ curveNum);
+.in
+.ll
+.PD 0
+.TP
+pfTopo*
+\f3\%pfParaSurface::getTopo\fP();
+.PD 0
+.TP
+int
+\f3\%pfParaSurface::getTopoId\fP();
+.PD 0
+.TP
+int
+\f3\%pfParaSurface::getSolidId\fP();
+.PD 0
+.TP
+int
+\f3\%pfParaSurface::getSurfaceId\fP();
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::getHandednessHint\fP(pfBool\ _clockWise);
+.PD 0
+.TP
+pfBool
+\f3\%pfParaSurface::getHandednessHint\fP();
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::insertTrimCurve\fP(int\ loopNum,
+'in +2
+'ll -2
+pfCurve2d\ *c,
+pfDisCurve2d\ *d);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::addTrimCurve\fP(int\ loopNum,
+'in +2
+'ll -2
+pfCurve2d\ *c,
+pfDisCurve2d\ *d);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::setTrimLoopClosed\fP(int\ loopNum,
+'in +2
+'ll -2
+pfLoop\ closed);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::evalPt\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ pnt);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::evalDu\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ Du);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::evalDv\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ Dv);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::evalDuu\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ Duu);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::evalDvv\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ Dvv);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::evalDuv\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ Duv);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::evalNorm\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ norm);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::evalD\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfReal\ theta,
+pfVec3&\ D);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::evalDD\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfReal\ theta,
+pfVec3&\ DD);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfParaSurface::setGState\fP(pfGeoState\ *gState);
+.PD 0
+.TP
+pfGeoState*
+\f3\%pfParaSurface::getGState\fP();
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::clearTessellation\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfParaSurface\fP is itself derived from
+the parent class \f3\%pfGeode\fP, objects
+of class \f3\%pfSweptSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfGeode\fP.
+
+.PD 0
+.TP \w'void\ \ \ 'u
+void
+\f3\%pfRep::setOrigin\fP(const\ pfVec3\ *origin);
+.PD 0
+.TP
+void
+\f3\%pfRep::setOrient\fP(const\ pfMatrix\ *mat);
+.PD 0
+.TP
+void
+\f3\%pfRep::getOrigin\fP(pfVec3&\ origin);
+.PD 0
+.TP
+void
+\f3\%pfRep::getOrient\fP(pfMatrix&\ matrix);
+
+.PD
+.PP
+Since the class
+\f3\%pfGeode\fP is itself derived from
+the parent class \f3\%pfGeode\fP, objects
+of class \f3\%pfSweptSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfGeode\fP.
+
+.PD 0
+.TP \w'pfGeoSet\ *\ \ \ 'u
+int
+\f3\%pfGeode::addGSet\fP(pfGeoSet*\ gset);
+.PD 0
+.TP
+int
+\f3\%pfGeode::removeGSet\fP(pfGeoSet*\ gset);
+.PD 0
+.TP
+int
+\f3\%pfGeode::insertGSet\fP(int\ index,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGeode::replaceGSet\fP(pfGeoSet*\ old,
+'in +2
+'ll -2
+pfGeoSet*\ new);
+.in
+.ll
+.PD 0
+.TP
+pfGeoSet *
+\f3\%pfGeode::getGSet\fP(int\ index);
+.PD 0
+.TP
+int
+\f3\%pfGeode::getNumGSets\fP(void);
+
+.PD
+.PP
+Since the class
+\f3\%pfGeode\fP is itself derived from
+the parent class \f3\%pfNode\fP, objects
+of class \f3\%pfSweptSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfNode\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfGroup *
+\f3\%pfNode::getParent\fP(int\ i);
+.PD 0
+.TP
+int
+\f3\%pfNode::getNumParents\fP(void);
+.PD 0
+.TP
+void
+\f3\%pfNode::setBound\fP(pfSphere\ *bsph,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::getBound\fP(pfSphere\ *bsph);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::clone\fP(int\ mode);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::bufferClone\fP(int\ mode,
+'in +2
+'ll -2
+pfBuffer\ *buf);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::flatten\fP(int\ mode);
+.PD 0
+.TP
+int
+\f3\%pfNode::setName\fP(const\ char\ *name);
+.PD 0
+.TP
+const char *
+\f3\%pfNode::getName\fP(void);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::find\fP(const\ char\ *pathName,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::lookup\fP(const\ char\ *name,
+'in +2
+'ll -2
+pfType*\ type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::isect\fP(pfSegSet\ *segSet,
+'in +2
+'ll -2
+pfHit\ **hits[]);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravMask\fP(int\ which,
+'in +2
+'ll -2
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.PD 0
+.TP
+uint
+\f3\%pfNode::getTravMask\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravFuncs\fP(int\ which,
+'in +2
+'ll -2
+pfNodeTravFuncType\ pre,
+pfNodeTravFuncType\ post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::getTravFuncs\fP(int\ which,
+'in +2
+'ll -2
+pfNodeTravFuncType\ *pre,
+pfNodeTravFuncType\ *post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravData\fP(int\ which,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfNode::getTravData\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravMode\fP(int\ which,
+'in +2
+'ll -2
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::getTravMode\fP(int\ which,
+'in +2
+'ll -2
+int\ mode)\ const;
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfNode\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfSweptSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfSweptSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+A swept surface is a parametric surface defined taking a
+cross-sectional 3-dimensional curve, \f2pfCurve3d\fP, and
+sweeping it along a path, another \f2pfCurve3d\fP. The
+cross section is scaled by a scalar function, called the profile.
+
+.br
+The surface is defined as:
+.br
+s(u,v) = path(u) + frame(t(u),b(u)) * profile(u) * crossSection(v)
+.br
+where
+.br
+path(u)           is a point-valued function in (x,y,z)
+.br
+frame(v1,v2)      is a 3x3 matrix valued function.
+.br
+
+The "u" parameter maps to the longitudinal or the sweeping
+direction. The "v" parameter maps to the cross sectional
+direction.  Both are given in units relative to the parametric
+space of the defining curves. To obtain an arbitrarily-oriented
+swept surface, either set the orientation matrix by using the
+appropriate superclass, \f2pfRep\fP, member function, or
+reorient the defining curves either explicitly or through their
+respective \f2pfRep\fP orientation matrix.
+
+It takes two vectors v1 != v2 and generates a changes of basis
+transformation. This transformation takes the z-axis and aligns it
+with v1 and takes the x-axis and aligns it with a projection of the
+v2 vector on the plane normal to v1.  V1 will most often be the
+tangent vector to path(u) and v2 a binormal vector to path(u).
+
+.br
+t(u)              is a vector-valued function, like the tangent vector
+.br
+b(u)              is a vector-valued function, like the binormal
+.br
+
+(The binormal, the tangent vector and their cross product are known
+as the Frenet-Serret frame.)
+
+.br
+profile(u)        is a scalar-valued function
+.br
+crossSection(v)   is a point-valued function in (x,y,0)
+.br
+
+Here u runs along the spine or path, and v runs "around" the path.
+The crossSection is a function in the x,y plane which outlines the
+shape. Profile is a scalar function along the path which scales
+the cross section as it is swept along the path. So a cone would
+be a circle swept along a linear path with a profile that also
+varied linearly along the path.
+
+For a more explicit example here a definition of a torus lying
+in the x,y plane would be:
+
+.br
+path(u) = ( cos(u)*radius_1,
+sin(u)*radius_1, 0 ) t(u) = (-sin(u)*radius_1, cos(u)*radius_1,
+0 ) b(u) = (-cos(u)*radius_1,-sin(u)*radius_1, 0 ) profile(u) =
+radius_2 crossSection(v) = (cos(v), sin(v), 0)
+.br
+
+Note that
+the twist and alignment of the profile curve is a function of of
+two vector-valued functions along the path.  Usually these will
+be the normal and binormal of the Frenet-Serret frame, see
+\f2pfFrenetSweptSurface\fP, but need not be.  This
+generalization is necessary because for certain paths the
+Frenet-Serret frame can do unpredictable things, due to
+singularities in the first and second derivatives. Thus the API
+allows for the specification of arbitrary vector-valued
+functions. These vector-valued functions can, for instance, define
+a parallel transport function which keeps things from twisting
+and can be defined incrementally by starting with two vectors
+and updating them as you move in u. This incremental update is
+made by minimizing the relative twist from one frame to the
+next.
+
+The family of surfaces definable as swept surfaces is fairly
+large and include: all ruled surfaces, cones, spheres, planes,
+cylinders, genus-1 (single hole) torii, ribbons and mobius
+strips, fillets, chamfers, water shaped drops.
+
+\f3\%pfSweptSurface::getClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfSweptSurface\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfSweptSurface::getClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking the
+virtual function \f3\%getType\fP on any instance of class
+\f3\%pfSweptSurface\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use  the member
+function \f3\%isOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+\f3\%pfSweptSurface::pfSweptSurface\fP creates an instance
+of \f3\%pfSweptSurface\fP. Most of it's members, such as \f3\%crossSection\fP, are set to NULL.
+
+\f3\%pfSweptSurface::pfSweptSurface(pfCurve3d *crossSection,pfCurve3d *path,pfCurve3d *t,pfCurve3d *b,pfScalar *profile)\fP creates an instance of a \f3\%pfSweptSurface\fP
+creates a swept surface with the given path, cross section, and profile.
+The arguments \f3\%t\fP and \f3\%b\fP are vector-valued functions of the
+path's parameter. They define the orientation of the profile at
+each point on the path.
+
+The orientation at a particular point on the curve is determined by
+rendering the graph of crossSection in the coordinate plane
+perpendicular to \f3\%t\fP, which locally defines the \f3\%z\fP axis of an
+\f3\%x-y-z\fP coordinate system. The \f3\%x\fP axis is defined by the
+projection \f3\%b\fP onto the plane, and the \f3\%y\fP axis  forms a
+right-hand coordinate system with the other two axes.
+The cross section is plotted in the \f3\%x-y\fP plane.
+
+If you specify a NULL value for \f3\%profile\fP, \f3\%crossSection\fP does
+not vary along \f3\%path\fP.
+
+\f3\%pfSweptSurface::setCrossSection\fP sets the \f3\%crossSection\fP field.
+
+\f3\%pfSweptSurface::getCrossSection\fP returns the \f3\%crossSection\fP field.
+
+\f3\%pfSweptSurface::setPath\fP sets the \f3\%path\fP field.
+
+\f3\%pfSweptSurface::getPath\fP returns the \f3\%path\fP field.
+
+\f3\%pfSweptSurface::setT\fP sets the \f3\%t\fP field.
+
+\f3\%pfSweptSurface::getT\fP returns the \f3\%t\fP field.
+
+\f3\%pfSweptSurface::setB\fP sets the \f3\%b\fP field.
+
+\f3\%pfSweptSurface::getB\fP returns the \f3\%b\fP field.
+
+\f3\%pfSweptSurface::setProf\fP sets the \f3\%profile\fP field.
+
+\f3\%pfSweptSurface::getProf\fP returns the \f3\%profile\fP field.
+
+\f3\%pfSweptSurface::evalPt\fP
+calculates the point on the surface, \f3\%pnt\fP, as the vector
+sum of (a) the point on the path corresponding to the value \f3\%u\fP and
+(b) the point on the cross section corresponding to the value \f3\%v\fP. The
+vector location the point on the cross section is scaled by the
+value at \f3\%u\fP of the \f2profile\fP function, if \f2profile\fP is not NULL.
+
+.SH SEE ALSO
+pfRep,
+pfGeode,
+pfParaSurface,
+pfCurve3d,
+pfScalar

@@ -1,0 +1,558 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfQueue" "3pf"
+.SH NAME
+.upperok
+.B pfQueue,
+.B pfGetNumGlobalQueueServiceProcs,
+.B pfGetGlobalQueueServiceProcPID,
+.B pfGetGlobalQueueServiceProcQueue
+\- 
+Multiprocess-safe dynamically-sized queue utility
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfQueueSortFuncType\ \ \ 'u
+#include <Performer/pr/pfQueue.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfQueue::pfQueue\fP();
+.nf
+.fi
+.TP
+\ 
+\f3\%pfQueue::pfQueue\fP(int\ eltSize,
+'in +2
+'ll -2
+int\ nElts);
+.in
+.ll
+.nf
+.fi
+.TP
+static pfType *
+\f3\%pfQueue::getClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfQueue::insert\fP(void\ *elt);
+.nf
+.fi
+.TP
+void
+\f3\%pfQueue::insertFront\fP(void\ *elt);
+.nf
+.fi
+.TP
+void *
+\f3\%pfQueue::remove\fP(void);
+.nf
+.fi
+.TP
+void *
+\f3\%pfQueue::attemptRemove\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfQueue::setArrayLen\fP(int\ length);
+.nf
+.fi
+.TP
+int
+\f3\%pfQueue::getArrayLen\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfQueue::getNum\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfQueue::addServiceProc\fP(pfQueueServiceFuncType\ fnc);
+.nf
+.fi
+.TP
+int
+\f3\%pfQueue::getNumServiceProcs\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfQueue::getServiceProcPID\fP(int\ which);
+.nf
+.fi
+.TP
+void
+\f3\%pfQueue::setSortMode\fP(int\ boolean);
+.nf
+.fi
+.TP
+int
+\f3\%pfQueue::getSortMode\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfQueue::getElementSize\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfQueue::setInputRange\fP(int\ low,
+'in +2
+'ll -2
+int\ high);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfQueue::getInputRange\fP(int\ *low,
+'in +2
+'ll -2
+int\ *high);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfQueue::setOutputRange\fP(int\ low,
+'in +2
+'ll -2
+int\ high);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfQueue::getOutputRange\fP(int\ *low,
+'in +2
+'ll -2
+int\ *high);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfQueue::setSortFunc\fP(pfQueueSortFuncType\ func);
+.nf
+.fi
+.TP
+pfQueueSortFuncType
+\f3\%pfQueue::getSortFunc\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfQueue::getSortProcPID\fP(pfQueue\ *queue);
+.nf
+.fi
+.TP
+void
+\f3\%pfQueue::notifySortProc\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfQueue::signalAllServiceProcs\fP(int\ count,
+'in +2
+'ll -2
+int\ token);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetNumGlobalQueueServiceProcs\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfGetGlobalQueueServiceProcPID\fP(int\ n);
+.nf
+.fi
+.TP
+pfQueue*
+\f3\%pfGetGlobalQueueServiceProcQueue\fP(int\ n);
+.nf
+.fi
+.TP
+typedef int
+\f3\%(*pfQueueServiceFuncType)\fP(void\ *data);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfQueue\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfQueue\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+void\ *arena);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfQueue\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+The pfQueue data type is implemented as a dynamically sized array
+of arbitrary, but homogeneously-sized, elements.
+
+The default constructor \f3\%pfQueue\fP creates a queue with an element size
+of 4 bytes. The element size is fixed at creation time and cannot be changed
+later.  Another constructor is provided that allows the elements size
+\f2eltSize\fP and initial allocated queue length, \f2nElts\fP, to be specified
+for the pfQueue. \f3\%new\fP(arena) allocates a pfQueue from the specified
+memory arena, or from the process heap if \f2arena\fP is \f3\%NULL\fP. \f3\%new\fP
+allocates a pfQueue from the default memory arena (see \f3\%pfGetSharedArena\fP).
+Like other pfObjects, pfQueues cannot be created statically, automatically
+on the stack or in arrays.  pfQueues should be deleted with \f3\%pfDelete\fP
+rather than with the delete operator.
+
+\f3\%pfQueue::getClassType\fP returns the \f3\%pfType\fP*
+for the class \f3\%pfQueue\fP. The \f3\%pfType\fP* returned by
+\f3\%pfQueue::getClassType\fP is the same as the
+\f3\%pfType\fP* returned by invoking the virtual function
+\f3\%getType\fP on any instance of class \f3\%pfQueue\fP.  Because OpenGL Performer
+allows subclassing of built-in types, when decisions are made based on the
+type of an object, it is usually better to use  the member
+function \f3\%isOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the \f3\%pfType\fP*'s.
+
+A pfQueue dynamically increases its array size by a factor of 2 and zeros
+the additional memory whenever it runs out of array memory.  This way
+the array size quickly reaches its final size without many reallocations
+of memory.  However, some memory (up to one half if the total allocation)
+at the end of the array may be wasted.  If you know the exact number of
+elements in the array, you can specify the pfQueue array length either
+when creating it (the \f2nElts\fP argument to \f3\%new pfQueue\fP)
+or with \f3\%pfQueue::setArrayLen\fP.
+\f3\%pfQueue::getArrayLen\fP returns the current
+array length of the pfQueue.
+
+\f3\%pfQueue::insert\fP adds an element, \f2elt\fP to the
+the pfQueue.  The queue array is grown automatically if
+adding an element forces the number of elements to be greater then the length
+of the queue array.
+
+Normally, a queue element is inserted at the back of the queue, and all
+the elements that where inserted first must be removed before the element
+itself is removed. The
+\f3\%pfQueue::insertFront\fP
+call adds an element to the .in 0.125i
+front.in 0.125i
+ of the queue, so it will be the
+next element removed. This function is used internally by performer to
+help kill queue service processes cleanly.
+
+\f3\%pfQueue::remove\fP removes and returns an element
+from the queue.
+
+Note that both inserting and removing from a pfQueue can be done from multiple
+processes without collision, but that the pfQueue enforces with locks
+that only one process can actually be inserting into the queue and one process
+removing from the queue at one time.
+
+Also note that calls to remove will block waiting for an element to be inserted
+onto the queue when the queue is empty.
+
+\f3\%pfQueue::attemptRemove\fP removes and
+returns an element from the queue. Unlike
+\f3\%pfQueue::remove\fP, this command doesn't block
+if the queue is empty. Instead, it returns a NULL pointer.
+
+\f3\%pfQueue::getNum\fP returns the number of elements
+currently stored in the pfQueue.
+
+\f3\%pfQueue::addServiceProc\fP will use \f3\%sproc\fP
+to create a thread to service elements of a queue.  The process ID of the
+spawned process is provided to the caller as the return value. This new thread
+will share all of the caller's address space and will simply invoke the supplied
+function, \f2func\fP, to service a queue element whenever the queue is non-empty.
+Thus, this process simply loops calling
+\f3\%pfQueue::remove\fP and then calling \f2func\fP
+with the element just removed from the queue.
+
+The number of currently active service processes is returned by
+\f3\%pfQueue::getNumServiceProcs\fP.
+
+The process ID of a particular service process can be obtained
+through \f3\%pfQueue::getServiceProcPID\fP.
+
+Further information regarding all processes allocated to service all queues
+can be queried through three global routines.
+\f3\%pfGetNumGlobalQueueServiceProcs\fP returns the number of processes that
+have been sproc'd by all pfQueue's to service queues.
+\f3\%pfGetGlobalQueueServiceProcPID\fP returns the process id of the \f2n\fPth
+service process created.
+\f3\%pfGetGlobalQueueServiceProcQueue\fP returns the pfQueue associated with
+a particular service process.
+
+\f3\%pfQueue::setSortMode\fP
+changes the fundamental mode of a queue. A queue is either sorting (sort
+mode is non-zero) or false (sort mode is zero). When a queue is in sorting
+mode, a special process, called the sort proc, is created. The sort proc
+calls a user defined function call the sort function to sort the elements
+of the queue. A sorting queue is divided into three parts, the input queue,
+the sort list, and the output queue. Elements can be added and removed from
+a queue in the same way whether a queue is in sorting or non-sorting mode.
+Both the input queue and the output queue have high and low watermarks.
+
+When the number of elements on the input queue exceeds the high water mark,
+the number of elements on the output queue drops below the low water mark,
+or \f3\%pfQueue::notifySortProc\fP is called,
+the sort process wakes up an performs three steps. If the input queue
+is above the high water mark, it copies elements into the sort list (which
+is a pfList structure) down to the low water mark. The sort proc then
+calls the sort function, which sorts the list. Finally, if the output
+queue has dropped below the low water mark, the sort proc removes elements
+from the end of the sort list and puts them on the output queue up to the
+high water mark. The sort proc knows nothing about the elements of the
+queue. Only the sort function, supplied by the application, actually
+sorts the elements based on understanding the priorities of their contents.
+If a sort function hasn't been provided before attempting to change the
+queue to sorting mode, then an error message is generated and the call
+is ignored.
+
+\f3\%pfQueue::getSortMode\fP
+returns the current sort mode value. A non-zero value indicates sorting
+mode. A zero value indicates non-sorting, or normal mode.
+
+\f3\%pfQueue::getElementSize\fP
+returns the size of the queue elements in bytes. In most cases, the
+queue is working with pointer elements. In that case, the size will
+be sizeof(void *).
+
+\f3\%pfQueue::setInputRange\fP
+sets the high and low water marks for the input queue. This queue is
+active when the queue is in sorting mode. Changes to the low and high values
+won't take effect until the next time the queue transitions from non-sorting
+to sorting mode. The default values for input range are 0 for the low
+water mark, and 3 for the high water mark.
+\f3\%pfQueue::getInputRange\fP
+returns currently set water mark values. Values read by this function
+may not have taken effect yet.
+
+\f3\%pfQueue::setOutputRange\fP
+sets the high and low water marks for the output queue. This queue is
+active when the queue is in sorting mode. Changes to the low and high values
+won't take effect until the next time the queue transitions from non-sorting
+to sorting mode. The default values for output range are 2 for the low
+water mark, and 5 for the high water mark.
+\f3\%pfQueue::getOutputRange\fP
+returns currently set water mark values. Values read by this function
+may not have taken effect yet.
+
+\f3\%pfQueue::setSortFunc\fP
+provides a pointer to a function used to sort the elements of queue
+when the queue is in sorting mode. The function should take a single
+argument, a pointer to a pfQueueSortFuncData structure, and return
+void. The pointer will contain a pointer to a pfList containing
+pointers to the elements to be sorted, the current values for the
+high and low water marks for the input and output queues, and
+volatile integers indicating the current size of the input and
+output queues. The sort function should do a single sort of the
+elements in the pfList and return. The default value of the
+sort function pointer is NULL. A queue can not enter sorting
+mode without a valid sort function pointer. Changes to the
+sorting function don't take effect until the next transition from
+non sorting to sorting mode.
+
+The volatile integer values
+are used for very latency sensitive operations, or sort algorithms
+that may be lengthy. The sort function can periodically check
+the size of the input and output queues, and return early,
+leaving the list in an incompletely sorted state if necessary.
+
+\f3\%pfQueue::getSortFunc\fP
+returns a pointer to the current sorting function. This may
+not be the sort function currently in use.
+
+\f3\%pfQueue::getSortProcPID\fP
+returns the process id of the sorting process. This value can be used to
+change the run priority of the process, or move it to another CPU. If
+the queue is not in sorting mode, the process id with be zero.
+
+\f3\%pfQueue::notifySortProc\fP
+signals the sort proc to run the sort function now, rather than
+waiting for the high or low water marks for the input or output queues
+to signal a sorting run. This function can be called when the application
+knows that the sorted queue is out of order or needs culling.
+
+\f3\%pfQueue::signalAllServiceProcs\fP
+places a \f2count\fP copies of \f2token\fP at the beginning of the queue, then
+P's the exit semaphore \f2count\fP times. This function is used to cleanly
+terminate all the readers of a sort queue. The token is generally a
+token signalling the reader to exit. P'ing on the semaphore causes the
+\f3\%pfQueue::signalAllServiceProcs\fP
+function to sleep until all the readers have exited. An exit token is
+used to ensure that the reader isn't sleeping waiting for the next
+token and never exits.
+
+.SH BUGS
+
+pfQueues currently only support an element size of \f3\%sizeof(void*)\fP.
+
+.SH SEE ALSO
+pfDelete,
+pfImageCache,
+pfClipTexture

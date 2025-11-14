@@ -1,0 +1,194 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfMeshFace" "3pf"
+.SH NAME
+.upperok
+.B pfMeshFacePart,
+.B pfGetMeshFacePart,
+.B pfMeshFaceGState,
+.B pfGetMeshFaceGState,
+.B pfMeshFaceNumVerts,
+.B pfGetMeshFaceNumVerts,
+.B pfMeshFaceVertex,
+.B pfGetMeshFaceVertex,
+.B pfMeshFaceTexCoord,
+.B pfGetMeshFaceTexCoord,
+.B pfMeshFaceVerts,
+.B pfGetMeshFaceVerts,
+.B pfMeshFaceFlags,
+.B pfGetMeshFaceFlags
+\- 
+Stores faces as a part of a pfMesh
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfGeoState*\ \ \ 'u
+#include <Performer/pf.h>
+.nf
+.fi
+.TP
+void
+\f3\%pfMeshFacePart\fP(pfMeshFace*\ meshface,
+'in +2
+'ll -2
+int\ p);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetMeshFacePart\fP(pfMeshFace*\ meshface);
+.nf
+.fi
+.TP
+void
+\f3\%pfMeshFaceGState\fP(pfMeshFace*\ meshface,
+'in +2
+'ll -2
+pfGeoState\ *g);
+.in
+.ll
+.nf
+.fi
+.TP
+pfGeoState*
+\f3\%pfGetMeshFaceGState\fP(pfMeshFace*\ meshface);
+.nf
+.fi
+.TP
+void
+\f3\%pfMeshFaceNumVerts\fP(pfMeshFace*\ meshface,
+'in +2
+'ll -2
+int\ n);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetMeshFaceNumVerts\fP(pfMeshFace*\ meshface);
+.nf
+.fi
+.TP
+void
+\f3\%pfMeshFaceVertex\fP(pfMeshFace*\ meshface,
+'in +2
+'ll -2
+int\ i,
+int\ v);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetMeshFaceVertex\fP(pfMeshFace*\ meshface,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfMeshFaceTexCoord\fP(pfMeshFace*\ meshface,
+'in +2
+'ll -2
+int\ i,
+pfVec2\ *v);
+.in
+.ll
+.nf
+.fi
+.TP
+pfVec2*
+\f3\%pfGetMeshFaceTexCoord\fP(pfMeshFace*\ meshface,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfMeshFaceVerts\fP(pfMeshFace*\ meshface,
+'in +2
+'ll -2
+int\ *v,
+int\ n);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetMeshFaceVerts\fP(pfMeshFace*\ meshface,
+'in +2
+'ll -2
+int\ *v,
+int\ size);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfMeshFaceFlags\fP(pfMeshFace*\ meshface,
+'in +2
+'ll -2
+int\ which,
+int\ value);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetMeshFaceFlags\fP(pfMeshFace*\ meshface,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.fi
+.SH DESCRIPTION
+
+A pfMeshFace is a high level OpenGL Performer class.
+A pfMeshFace is used in a pfMesh to store information about faces.
+Each face contains an array of face vertices, a set of texture coordinates,
+a pfGeoSet, a part index, and flags.
+
+Vertices can be set using functions
+\f3\%pfMeshFaceNumVerts\fP
+and \f3\%pfMeshFaceVertex\fP.
+Parameters of the function
+\f3\%pfMeshFaceVertex\fP are
+the index of the vertex in the array stored with the face (which vertex we
+want to set) and the vertex index in the array of vertices associated
+with a pfMesh (this index identifies the vertex).
+Face vertices can be queried
+using functions \f3\%pfGetMeshFaceNumVerts\fP
+and \f3\%pfGetMeshFaceVertex\fP.
+
+Texture coordinates are specified similarly as vertices using function
+\f3\%pfMeshFaceTexCoord\fP.
+
+The part index is used by the pfMesh to determine which edges are marked as
+smooth and which as creases (see man page for pfMesh).
+
+Currently, there is only one flag used by a pfMeshFace.
+This flag, \f3\%PFMF_FLAG_FACE_CHANGED\fP, is set by function
+\f3\%pfMeshUpdateMesh\fP if any vertex of the face
+changes position.
+
+.br
+
+.SH SEE ALSO
+pfMesh,
+pfMeshVertex,
+pfObject,
+pfNode

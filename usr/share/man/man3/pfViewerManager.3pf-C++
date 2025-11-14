@@ -1,0 +1,400 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfViewerManager" "3pf"
+.SH NAME
+.upperok
+.B pfViewerManager
+\- 
+Manage pfViewers and application
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfViewer*\ \ \ 'u
+#include <Performer/pfx/pfViewerManager.h>
+.nf
+.fi
+.TP
+static void
+\f3\%pfViewerManager::init\fP(int\ argc,
+'in +2
+'ll -2
+char\ **argv);
+.in
+.ll
+.nf
+.fi
+.TP
+static pfType*
+\f3\%pfViewerManager::getClassType\fP(void);
+.nf
+.fi
+.TP
+static void
+\f3\%pfViewerManager::config\fP();
+.nf
+.fi
+.TP
+static void
+\f3\%pfViewerManager::config\fP(int\ arg,
+'in +2
+'ll -2
+\ ...);
+.in
+.ll
+.nf
+.fi
+.TP
+static void
+\f3\%pfViewerManager::setExitFlag\fP();
+.nf
+.fi
+.TP
+static void
+\f3\%pfViewerManager::mainLoop\fP();
+.nf
+.fi
+.TP
+static int
+\f3\%pfViewerManager::getNumViewers\fP();
+.nf
+.fi
+.TP
+static int
+\f3\%pfViewerManager::removeViewer\fP(pfViewer*\ viewer);
+.nf
+.fi
+.TP
+static pfViewer*
+\f3\%pfViewerManager::getViewer\fP(int\ i\ =\ 0);
+.nf
+.fi
+.TP
+static int
+\f3\%pfViewerManager::forkedGUI\fP();
+.nf
+.fi
+.TP
+static int
+\f3\%pfViewerManager::getArgc\fP();
+.nf
+.fi
+.TP
+static char**
+\f3\%pfViewerManager::getArgv\fP();
+.nf
+.fi
+.TP
+static void
+\f3\%pfViewerManager::setPostFrameFuncPtr\fP(funcPtr*\ f,
+'in +2
+'ll -2
+void*\ data);
+.in
+.ll
+.nf
+.fi
+.TP
+static funcPtr*
+\f3\%pfViewerManager::getPostFrameFuncPtr\fP(void**\ data);
+.nf
+.fi
+.TP
+static void
+\f3\%pfViewerManager::setPostSyncFuncPtr\fP(funcPtr*\ f,
+'in +2
+'ll -2
+void*\ data);
+.in
+.ll
+.nf
+.fi
+.TP
+static funcPtr*
+\f3\%pfViewerManager::getPostSyncFuncPtr\fP(void**\ data);
+.nf
+.fi
+.TP
+static void
+\f3\%pfViewerManager::setReturnValueForCallbacks\fP(int\ value);
+.nf
+.fi
+.TP
+static int
+\f3\%pfViewerManager::getWinMode\fP();
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfViewerManager\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfViewerManager\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfViewerManager\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+
+The \f3\%pfViewerManager\fP class provides the infrastructure for designing applications which use the new \f3\%pfViewer\fP classes. By doing so, it replaces the traditional OpenGL Performer main loop with a more object oriented approach (see \f3\%pfViewerManager::mainLoop()\fP below.) It also changes some of the more traditional methods of developing applications such as using channel draw callbacks by demonstrating how to derive specialized classes to perform such operations instead.
+
+Some of the main OpenGL Performer functions which should not get invoked directly due to this new interface include:
+
+.RS
+\f3\%pfFrame()\fP,
+.br
+\f3\%pfSync()\fP,
+.br
+\f3\%pfConfig()\fP
+.RE
+
+Both \f3\%pfFrame()\fP and \f3\%pfSync()\fP are encapsulated within \f3\%pfViewerManager::mainLoop()\fP.
+
+The simplest OpenGL Performer program based on this new architecture would thus look like:
+
+.Ex
+.nf
+
+int main(int argc,char **argv)
+{
+  pfViewerManager::init(argc,argv);
+  pfViewerManager::config();
+
+  pfMotifViewer *viewer = new pfMotifViewer();
+  if(argv[1])
+    viewer->loadModel(argv[1]);
+
+  pfViewerManager::mainLoop();
+}
+.Ee
+.fi
+.na
+
+
+Any functions which typically get called between \f3\%pfInit()\fP and \f3\%pfConfig()\fP (including \f3\%pfMultiprocess()\fP.) are still valid. The difference here is that those calls must go between \f3\%pfViewerManager::init()\fP and \f3\%pfViewerManager::config()\fP.
+
+The method \f3\%pfViewerManager::config()\fP has two incarnations. The first, which accepts no arguments basically just calls \f3\%pfConfig()\fP without performing any other additional operations.
+
+The second incarnation of this method is a variable argument version of this method which accepts several different value/tokens and must be NULL terminated. The following is a list of the tokens that are supported by this method:
+
+.RS
+.TP 25
+\f3\%PFVMAN_FRAME_RATE\fP
+this followed by a double value will set the frame rate to use when calling \f3\%pfFrameRate()\fP.
+.TP
+\f3\%PFVMAN_PHASE\fP
+set phase to use via \f3\%pfPhase()\fP.
+.TP
+\f3\%PFVMAN_FORK_GUI\fP
+specify bool to determine wether or not to fork draw process when using a viewer that derives from \f3\%pfGUIViewer\fP.
+.TP
+\f3\%PFVMAN_EVENT_SAMPLING\fP
+specify filename to use for use with OpenGL Performer real-time event generator/viewer (see evpp(1).)
+.TP
+\f3\%PFVMAN_RUN_TIME\fP
+specify run time for program if not until other trigger for exit occurs beforehand.
+.TP
+\f3\%PFVMAN_WIN_MODE\fP
+specify attributes to be used when create pipe windows associated with all pfViewers in application.
+.RE
+
+The \f3\%pfViewerManager::setExitFlag()\fP method, when envoked will cause the program to exit, ensuring that \f3\%pfExit()\fP is called but only after doing things such as writing the event samples from \f3\%evpp(1)\fP to disk, if appropriate. This is the preffered method for exiting applications and \f3\%pfExit()\fP should not be used in conjunction with applications based on this framework.
+
+The \f3\%pfViewerManager::mainLoop()\fP method causes the main application loop to start executing. This loop looks something like this:
+
+.Ex
+.nf
+
+while(1) {
+  pfSync();
+  // invoke post sync function callbacks, if any
+  pfFrame();
+  // invoke post frame function callbacks, if any
+}
+.Ee
+.fi
+.na
+
+
+In addition, new view information (if any) is processed and several other tasks are performed that involve ensuring that the channels associated with the pfViewers involved in the simulation reflect the current state of the sytem.
+
+The \f3\%pfViewerManager::getNumViewers()\fP method returns the number pfViewers currently being managed by the system. In order to delete a pfViewer, one should invoke the method \f3\%pfViewer::removeViewer()\fP which takes care of this task in addition to ensuring that it is removed from the list of viewers which are being managed by the \f3\%pfViewerManager\fP.
+
+The \f3\%pfViewerManager::getViewer(int i=0)\fP method returns a pointer two the \f2i'th\fP pfViewer that is managed by the pfViewerManager.
+
+The \f3\%pfViewerManager::forkedGUI()\fP method returns 0 or 1 depending on wether or not the draw process was forked via PFVMAN_FORK_GUI. By default this is false.
+
+The \f3\%pfViewerManager::init()\fP method is atypical and requires to arguments that correspond to argc and argv from main(). It initializes the class and calls \f3\%pfInit()\fP. One may retrieve the values used to call this method via \f3\%pfViewerManager::getArgc()\fP and \f3\%pfViewerManager::getArgv()\fP.
+
+The \f3\%pfViewerManager::setPostFrameFuncPtr()\fP function allows one to specify a function pointer along with some user data that will get called directly after the main loop calls \f3\%pfFrame()\fP. The same reasonning applies to \f3\%pfViewerManager::setPostSyncFuncPtr()\fP which gets called directly after \f3\%pfSync()\fP. Note that in both cases, these functions will be called once for each viewer that is managed by the \f3\%pfViewerManager\fP.
+
+The declaration for the function pointer that may be passed to these methods is:
+
+.Ex
+.nf
+
+typedef void (funcPtr)(pfViewer *viewer,void *data);
+.Ee
+.fi
+.na
+
+
+One can retrieve the values of both the user data and the function pointers currently set via \f3\%pfViewerManager::getPost(Frame|Sync)Ptr()\fP.
+
+The \f3\%pfViewerManager::getWinMode()\fP returns the value associated with the call to \f3\%pfViewerManager::config()\fP and the parameter PFVMAN_WIN_MODE.
+
+
+.SH NOTES
+
+The libpfx source code, object code and documentation are provided as
+unsupported software.  Routines are subject to change in future releases.
+
+The most recent version of this software may be found at the following URL:
+http://oss.sgi.com/projects/performer/.
+
+.SH SEE ALSO
+pfViewer,
+pfGUIViewer,
+pfMotifViewer

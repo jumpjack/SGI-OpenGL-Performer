@@ -1,0 +1,457 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfvmLoader" "3pf"
+.SH NAME
+.upperok
+.B pfvmLoader
+\- 
+Loader module for pfvViewer
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfvmLoaderModel*\ \ \ 'u
+#include <Performer/pfvm/pfvmLoader.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfvmLoader::pfvmLoader\fP();
+.nf
+.fi
+.TP
+char*
+\f3\%pfvmLoader::getFilePath\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfvmLoader::setFilePath\fP(char*path);
+.nf
+.fi
+.TP
+int
+\f3\%pfvmLoader::getNumModels\fP();
+.nf
+.fi
+.TP
+pfvmLoaderModel*
+\f3\%pfvmLoader::getModel\fP(int\ i);
+.nf
+.fi
+.TP
+pfvmLoaderModel*
+\f3\%pfvmLoader::findModel\fP(char*_name);
+.nf
+.fi
+.TP
+int
+\f3\%pfvmLoader::addModel\fP(pfvmLoaderModel*\ model);
+.nf
+.fi
+.TP
+pfvmLoaderModel*
+\f3\%pfvmLoader::addModel\fP(char*\ filename);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfvmLoader\fP is
+derived from the parent class \f3\%pfvModule\fP,
+so each of these member functions of
+class \f3\%pfvModule\fP
+are also directly usable with objects
+of class \f3\%pfvmLoader\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfvModule\fP.
+
+.PD 0
+.TP \w'virtual\ void\ \ \ 'u
+int
+\f3\%pfvModule::getScope\fP();
+.PD 0
+.TP
+int
+\f3\%pfvModule::getScopeIndex\fP();
+.PD 0
+.TP
+pfvObject*
+\f3\%pfvModule::getScopeTarget\fP();
+.PD 0
+.TP
+int
+\f3\%pfvModule::autoScope\fP(\ int*scopeIndex\ );
+.PD 0
+.TP
+void
+\f3\%pfvModule::bindCallback\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfvModule::unbindCallback\fP(int\ which);
+.PD 0
+.TP
+int
+\f3\%pfvModule::getCBMask\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preConfig\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postConfig\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::enterView\fP(pfvView*v);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::exitView\fP(pfvView*v);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::enterWorld\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::exitWorld\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::sync\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::frame\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preCull\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postCull\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preDraw\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postDraw\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::overlay\fP(pfvDispChan*chan);
+.PD 0
+.TP
+int
+\f3\%pfvModule::bindKeys\fP(char*keys);
+.PD 0
+.TP
+int
+\f3\%pfvModule::unbindKeys\fP(char*keys)
+.PD 0
+.TP
+char*
+\f3\%pfvModule::getEventMask\fP()
+.PD 0
+.TP
+void
+\f3\%pfvModule::setEventMask\fP(char*\ str);
+.PD 0
+.TP
+virtual int
+\f3\%pfvModule::handleEvent\fP(int\ evType,
+'in +2
+'ll -2
+char\ key);
+.in
+.ll
+.PD 0
+.TP
+uint64_t
+\f3\%pfvModule::getViewMask\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfvModule\fP is itself derived from
+the parent class \f3\%pfvobject\fP, objects
+of class \f3\%pfvmLoader\fP can also be used
+with these functions designed for
+objects of class \f3\%pfvobject\fP.
+
+.PD 0
+.TP \w'virtual\ int\ \ \ 'u
+virtual int
+\f3\%pfvObject::parseXml\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+virtual int
+\f3\%pfvObject::setXmlField\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+char*
+\f3\%pfvObject::getName\fP();
+.PD 0
+.TP
+void
+\f3\%pfvObject::setName\fP(char*_name);
+
+.PD
+.PP
+Since the class
+\f3\%pfvobject\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfvmLoader\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfvmLoader\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+
+pfvmLoader is a basic module that allows models to be loaded into
+pfvViewer applications.
+
+\f3\%setFilePath()\fP sets the filepath in which to look when loading models.
+
+\f3\%getFilePath()\fP returns the filepath.
+
+\f3\%getNumModels()\fP returns the number of pfvmLoaderModels in the loader's model list.
+
+\f3\%getModel()\fP returns the i'th pfvmLoaderModel from the list of models.
+
+\f3\%findModel()\fP returns a pointer to the first pfvmLoaderModel in the model
+list whose name matches _name.  If there is no match, NULL is returned.
+
+\f3\%addModel(pfvmLoaderModel* model)\fP adds model to pfvmLoader's list of
+models, returning the index of added model in list.
+
+\f3\%addModel(char* filename)\fP creates a new pfvmLoaderModel instance,
+assignes it the specified filename, and adds it to pfvmLoader's list of
+models. Method returns a pointer to the newly created pfvmLoaderModel.
+
+
+.Ex
+.nf
+
+========
+\f3\%XML tags\fP
+========
+.Ee
+.fi
+.na
+
+
+.Ex
+.nf
+
+    <module>
+        <class>pfvmLoader</class>
+        <data>
+            ...
+            parameters
+            ...
+        </data>
+    </module>
+.Ee
+.fi
+.na
+
+
+where \f3\%parameters\fP is one of the following:
+
+\f3\%<Name>string</Name>\fP where \f3\%string\fP is the name assigned to the module.
+
+\f3\%<FilePath>string</FilePath>\fP sets the filepath for loading models to
+\f3\%string\fP.
+
+\f3\%<Model>pfvmLoaderModel</Model>\fP is for for adding a new model to the
+loader's model list.  The XML tags for the pfvmLoaderModel class go
+inside the \f3\%<Model>\fP tags here.  See man \f3\%pfvmLoaderModel\fP for the
+tags specific to this class.
+
+.Ex
+.nf
+
+=======
+\f3\%Scoping\fP
+=======
+.Ee
+.fi
+.na
+
+A pfvmLoader module can be scoped globally, to a single view, or
+to a single world.
+
+If scoped to a world, pfvmLoader will add loaded geometry to the pfScene
+associated with its target world.
+
+If scoped to a view, pfvmLoader will add loaded geometry to the pfvView
+itself, through method pfvView::addNode. Such geometry will be dynamically
+added and removed from pfvWorld's scenes when view switches from one
+world to another. Also, such geometry will only be visible inside module's
+target view, even though other views may be viewing the same world.
+See man page for pfvSetNodeChanMask.
+
+If scoped globally, pfvmLoader will add loaded geometry to the pfScene
+associated with world0 (the first world in pfvViewer's world list).
+
+.SH NOTES
+
+The source code for the pfvmLoader Module is provided and can be
+found in /usr/share/Performer/src/pguide/libpfv/viewer/modules/pfvmLoader
+
+For examples of pfvViewer XML configuration files, look at the sample .pfv
+files in /usr/share/Performer/config.
+
+.SH SEE ALSO
+pfvmLoaderModel,
+pfvModule,
+pfvViewer,
+pfvXml,
+pfdLoadFile,
+pfFilePath

@@ -1,0 +1,10 @@
+ic_version1.0
+ext_format PFTEX_PACK_8
+int_format GL_RGB8_EXT
+img_format PFTEX_RGB
+virt_size 512	512	1
+cache_size 1	1	1
+valid_region 512	512	1
+tile_size 512	512	1
+tile_base $(PFCLIPDATA)hl
+num_streams 0	0	0

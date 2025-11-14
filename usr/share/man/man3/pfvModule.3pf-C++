@@ -1,0 +1,622 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfvModule" "3pf"
+.SH NAME
+.upperok
+.B pfvModule
+\- 
+Base Class for Modular Extension in pfvViewer Applications.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfvModule*\ \ \ 'u
+#include <Performer/pfv/pfvViewer.h>
+.nf
+.fi
+.TP
+static pfvModule*
+\f3\%pfvModule::load\fP(char*className,
+'in +2
+'ll -2
+char*\ dsoName=NULL,
+pfvXmlNode*xml=NULL);
+.in
+.ll
+.nf
+.fi
+.TP
+static pfvModule*
+\f3\%pfvModule::load\fP(char*className,
+'in +2
+'ll -2
+pfvXmlNode*xml,
+char*\ dsoName=NULL);
+.in
+.ll
+.nf
+.fi
+.TP
+static char*
+\f3\%pfvModule::getLoadPath\fP();
+.nf
+.fi
+.TP
+static void
+\f3\%pfvModule::setLoadPath\fP(char*path);
+.nf
+.fi
+.TP
+int
+\f3\%pfvModule::getScope\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfvModule::getScopeIndex\fP();
+.nf
+.fi
+.TP
+pfvObject*
+\f3\%pfvModule::getScopeTarget\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfvModule::autoScope\fP(\ int*scopeIndex\ );
+.nf
+.fi
+.TP
+void
+\f3\%pfvModule::bindCallback\fP(int\ which);
+.nf
+.fi
+.TP
+void
+\f3\%pfvModule::unbindCallback\fP(int\ which);
+.nf
+.fi
+.TP
+int
+\f3\%pfvModule::getCBMask\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvModule::preConfig\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvModule::postConfig\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvModule::enterView\fP(pfvView*v);
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvModule::exitView\fP(pfvView*v);
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvModule::enterWorld\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvModule::exitWorld\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvModule::sync\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvModule::frame\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvModule::preCull\fP(pfvDispChan*chan);
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvModule::postCull\fP(pfvDispChan*chan);
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvModule::preDraw\fP(pfvDispChan*chan);
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvModule::postDraw\fP(pfvDispChan*chan);
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvModule::overlay\fP(pfvDispChan*chan);
+.nf
+.fi
+.TP
+int
+\f3\%pfvModule::bindKeys\fP(char*keys);
+.nf
+.fi
+.TP
+int
+\f3\%pfvModule::unbindKeys\fP(char*keys)
+.nf
+.fi
+.TP
+char*
+\f3\%pfvModule::getEventMask\fP()
+.nf
+.fi
+.TP
+void
+\f3\%pfvModule::setEventMask\fP(char*\ str);
+.nf
+.fi
+.TP
+virtual int
+\f3\%pfvModule::handleEvent\fP(int\ evType,
+'in +2
+'ll -2
+char\ key);
+.in
+.ll
+.nf
+.fi
+.TP
+uint64_t
+\f3\%pfvModule::getViewMask\fP();
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfvModule\fP is
+derived from the parent class \f3\%pfvobject\fP,
+so each of these member functions of
+class \f3\%pfvobject\fP
+are also directly usable with objects
+of class \f3\%pfvModule\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfvobject\fP.
+
+.PD 0
+.TP \w'virtual\ int\ \ \ 'u
+virtual int
+\f3\%pfvObject::parseXml\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+virtual int
+\f3\%pfvObject::setXmlField\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+char*
+\f3\%pfvObject::getName\fP();
+.PD 0
+.TP
+void
+\f3\%pfvObject::setName\fP(char*_name);
+
+.PD
+.PP
+Since the class
+\f3\%pfvobject\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfvModule\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfvModule\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+The pfvModule class is a virtual base-class from which all pfvViewer
+modular extenders (Modules) must be derived.
+pfvModule allows derived classes to register callbacks with the pfvViewer,
+and through these a range of different features/functionalities can
+be implemented.
+Furthermore, when creating applications with multiple worlds or multiple
+views, the action of individual modules can be restricted to only affect a
+single world or a single view. This is referred to as Module Scoping.
+
+\f3\%pfvModule::load(char*className, char* dsoName, pfvXmlNode*xml)\fP and
+\f3\%pfvModule::load(char*className, pfvXmlNode*xml, char* dsoName)\fP will
+attempt to load a new module.
+A ClassName must be provided. A dsoName (eg: libfoo.so) may also be
+provided, otherwise dsoName will be derived from className like this:
+sprintf(dsoName,"lib%s.%s", className, ext ), ext being equal to "so" on
+IRIX and LINUX, and to "dll" on WIN32. The viewer will look for a library
+with the required name, trying the provided name first, then prepending
+all paths listed in the environment variable PFV_MODULE_PATH, then
+prepending all paths provided through pfvModule::setLoadPath (or through XML
+configuration file). Finally, libraries will be looked for in libpfv standard
+location: ($PFROOT)/usr/lib/libpfv/3.1. The module will be loaded through a C
+function that must be defined in the module library. The name of this C
+function is derived by prepending 'pfvLoadModule_' to the module's className,
+For examples of pfvModule implementations, look at the code and Makefiles for the
+sample pfvm modules in /usr/share/Performer/src/pguide/libpfv/viewer/modules/.
+
+\f3\%pfvModule::setLoadPath()\fP specifies one or more search path locations.
+These locations are directories to be searched for module libraries by
+method \f3\%pfvModule::load\fP. Note that search path specified through the
+environment variable PFV_MODULE_PATH take precedence over the path specified
+by \f3\%pfvModule::setLoadPath()\fP.
+
+\f3\%pfvModule::getLoadPath()\fP returns the current search path for module libraries,
+as set by the last call to \f3\%pfvModule::setLoadPath()\fP.
+
+\f3\%pfvModule::getScope()\fP will return an integer indicating how module is scoped.
+Possible values are: PFV_SCOPE_GLOBAL (module is scoped globally, the default),
+PFV_SCOPE_VIEW (module is scoped to a single view), or PFV_SCOPE_WORLD (module is
+scoped to a single world). If module has not yet been attached to the viewer
+through method \f3\%pfvViewer::addModule\fP, this method will return 0.
+
+If module is scoped to a world, \f3\%pfvModule::getScopeIndex\fP will return the
+index of target world. If a module is scoped to a view, \f3\%pfvModule::getScopeIndex\fP
+will return the index of target view. If module has not yet been attached to the viewer
+through method \f3\%pfvViewer::addModule\fP, or if module is globally scoped,
+this method will return -1.
+
+If module is scoped to a world, \f3\%pfvModule::getScopeTarget()\fP will return a
+pointer to the target world. If module is scoped to a view,
+\f3\%pfvModule::getScopeTarget()\fP will return a pointer to the target view.
+If module has not yet been attached to the viewer through method \f3\%pfvViewer::addModule\fP,
+or if module is globally scoped, this method will return NULL.
+
+If a pfvModule is added to the pfvViewer through method pfvViewer::addModule
+with PFV_SCOPE_AUTO as scope, the pfvViewer will call the module's
+\f3\%autoScope\fP method to determine module's scope.
+\f3\%pfvModule::autoScope\fP must return one of: PFV_SCOPE_GLOBAL, PFV_SCOPE_WORLD
+or PFV_SCOPE_VIEW. Additionally, if module is not to be scoped globally, the
+index of the target world or view should be returned in parameter
+\f2scopeIndex\fP. See man page for pfvViewer for additional info on module auto
+scoping.
+
+
+pfvModules implement their functionalities through callback functions that will be
+dispatched by the pfvViewer from a number of entry points in various processes
+throughout the life of the application.
+
+\f3\%pfvModule::bindCallback()\fP adds the callback associated with index 'which' to the
+list of active callbacks for this module.
+
+\f3\%pfvModule::unbindCallback()\fP removes the callback associated with index 'which'
+from the list of active callbacks for this module.
+
+The following callbacks may be bound by a module:
+
+.Ex
+.nf
+
+ PFV_CB_PRECONFIG
+ PFV_CB_POSTCONFIG
+ PFV_CB_SYNC
+ PFV_CB_FRAME
+ PFV_CB_PRECULL
+ FV_CB_POSTCULL
+ PFV_CB_PREDRAW
+ PFV_CB_POSTDRAW
+ PFV_CB_OVERLAY
+ PFV_CB_ENTER_VIEW
+ PFV_CB_EXIT_VIEW
+ PFV_CB_ENTER_WORLD
+ PFV_CB_EXIT_WORLD
+.Ee
+.fi
+.na
+
+
+
+\f3\%pfvModule::getCBMask()\fP returns a bit mask indicating which callbacks
+are currently bound to module. Each callback is associated with a bit in mask.
+For example, callback PFV_CB_PRECULL corresponds to bit (1<<PFV_CB_PRECULL)
+
+If a module has bound its PFV_CB_PRECONFIG callback, the \f3\%pfvModule::preConfig()\fP
+method will be called by the pfvViewer in the APP process, from within
+pfvViewer::config method, just before calling pfDisplayMngr::preConfig() and pfConfig().
+
+If a module has bound its PFV_CB_POSTCONFIG callback, the \f3\%pfvModule::postConfig()\fP
+method will be called by the pfvViewer in the APP process, from within pfvViewer::config
+method, after calling pfConfig().
+
+If a module is scoped to a pfvWorld and has bound its PFV_CB_ENTER_VIEW callback,
+the \f3\%pfvModule::enterView()\fP method will be called by the pfvViewer in the APP
+process from within pfvViewer::frame, to indicate that module's target world will
+be viewed by a new view on next frame.
+A world-scoped module may receive more than one call to this method on a particular
+frame if more than one view are directed to target world on same frame.
+Note that a handle to the pfvView being entered is passed as an argument to
+\f3\%pfvModule::enterView()\fP.
+
+If a module is scoped to a pfvWorld and has bound its PFV_CB_EXIT_VIEW callback,
+the \f3\%pfvModule::exitView()\fP method will be called by the pfvViewer in the APP
+process from within pfvViewer::frame, to indicate that module's target world will
+no longer be viewed by a specific view on next frame.
+A world-scoped module may receive more than one call to this method on a particular
+frame if more than one view are directed away from target world on same frame.
+Note that a handle to the pfvView being exited is passed as an argument to
+\f3\%pfvModule::exitView()\fP.
+
+If a module is scoped to a pfvView and has bound its PFV_CB_ENTER_WORLD callback,
+the \f3\%pfvModule::enterWorld()\fP method will be called by the pfvViewer in the APP
+process from within pfvViewer::frame, to indicate that module's target view will
+be viewing a new pfvWorld on next frame. No more than one call to this method may
+be received by any view-scoped module on any one frame.
+
+If a module is scoped to a pfvView and has bound its PFV_CB_EXIT_WORLD callback,
+the \f3\%pfvModule::exitWorld()\fP method will be called by the pfvViewer in the APP
+process from within pfvViewer::frame, to indicate that module's target view will
+no longer be viewing a certain pfvWorld on next frame. No more than one call to
+this method may be received by any view-scoped module on any one frame.
+
+If a module has bound its PFV_CB_SYNC callback, the \f3\%pfvModule::sync()\fP method
+will be called by the pfvViewer in the APP process from within pfvViewer::sync.
+Note that if pfvViewer::sync is not called directly by the application, it will
+automatically be called by pfvViewer::frame on each frame.
+SYNC callbacks should only be used for latency critical tasks (such as for example
+updating tracking device input). See man page for pfSync for more info.
+Note that SYNC callbacks (as with other run-time module callbacks) will not be
+dispatched for modules which are scoped to a pfvWorld that is not being viewed
+by any visible view.
+
+If a module has bound its PFV_CB_FRAME callback, the \f3\%pfvModule::frame()\fP
+method will be called by the pfvViewer in the APP process from within
+pfvViewer::frame, after all EXIT* and ENTER* callbacks have been dispatched.
+FRAME callbacks is where most run-time processing is expected to be carried out.
+Note that FRAME callbacks (as with other run-time module callbacks) will not be
+dispatched for modules which are scoped to a pfvWorld that is not being viewed
+by any visible view.
+
+If a module has bound its PFV_CB_PRECULL callback, the \f3\%pfvModule::preCull()\fP
+method will be called by the pfvViewer in a CULL process just before calling
+pfCull() for a channel.
+
+If a module has bound its PFV_CB_POSTCULL callback, the \f3\%pfvModule::postCull()\fP
+method will be called by the pfvViewer in a CULL process just after calling
+pfCull() for a channel.
+
+Globally scoped modules will receive PRECULL and POSTCULL callbacks from all
+channels in pfvViewer's channel-list.
+View-scoped modules will receive PRECULL and POSTCULL callbacks from all channels
+in target-view channel list, but not from channels belonging to other views.
+World-scoped modules will receive PRECULL and POSTCULL callbacks from all channels
+belonging to any view which is currently viewing target-world.
+
+If a module has bound its PFV_CB_PREDRAW callback, the \f3\%pfvModule::preDraw()\fP
+method will be called by the pfvViewer in a DRAW process just after clearing a
+channel but just before calling pfDraw().
+
+If a module has bound its PFV_CB_POSTDRAW callback, the \f3\%pfvModule::postDraw()\fP
+method will be called by the pfvViewer in a DRAW process just after calling
+pfDraw() for a channel.
+
+Globally scoped modules will receive PREDRAW and POSTDRAW callbacks from all
+channels in pfvViewer's channel-list.
+View-scoped modules will receive PREDRAW and POSTDRAW callbacks from all channels
+in target-view channel list, but not from channels belonging to other views.
+World-scoped modules will receive PREDRAW and POSTDRAW callbacks from all channels
+belonging to any view which is currently viewing target-world.
+
+
+After rendering 3D scene and dispatching POSTDRAW callbacks, the pfvViewer will
+set up an orthogonal frustum suitable for 2D overlay rendering, and will dispatch
+OVERLAY callbacks for modules which have bound their PFV_CB_OVERLAY callback.
+As with other CULL and DRAW callbacks, the \f3\%pfvModule::overlay()\fP method will
+be called depending on module scope.
+Globally scoped modules will receive OVERLAY callbacks from all channels in
+pfvViewer's channel-list.
+View-scoped modules will receive OVERLAY callbacks from all channels
+in target-view channel list, but not from channels belonging to other views.
+World-scoped modules will receive OVERLAY callbacks from all channels
+belonging to any view which is currently viewing target-world.
+
+Note that in order to coordinate 2D rendering over multichannel views,
+each channel may be assigned a 2d interval (referred to as the channel's
+view-range, see man page for pfvDispChan::setViewRange). Before dispatching
+OVERLAY callbacks for a channel, pfvViewer will setup ortho projection such
+that channel's view-range will map exactly to channel's viewport.
+
+Modules can also register a keyboard-input callback to respond to key down
+events. Any combination of keys can be declared active for each module through
+the following methods:
+
+\f3\%pfvModule::bindKeys()\fP will add all characters contained in the keys string
+to the list of active keys held for module. (see man page for
+pfvInputMngrCallback)
+
+\f3\%pfvModule::unbindKeys()\fP will remove all characters contained in the keys
+string from the list of active keys held for module.
+
+\f3\%pfvModule::getEventMask()\fP will return a pointer to a string containing all
+currently keys for module. Note that returned string is guaranteed to be sorted,
+and to have no duplications.
+
+\f3\%pfvModule::setEventMask()\fP will set the list of active keys for a module.
+Note that provided string will be sorted and multiple references will be
+eliminated automatically. Note also that any previously bound key will be
+unbound by this call.
+
+If module has one or more active keys, the \f3\%pfvModule::handleEvent()\fP will
+be called by pfvViewer whenever one of the active keys is pressed by user over
+a channel belonging to a view asoosciated with module.
+
+A module is said to be associated with a view, if bit corresponding to view
+is set in the mask value returned by \f3\%pfvModule::getViewMask()\fP.
+The bit corresponding to any pfvView v is given by 1<<(v->getIndex()).
+
+Globally scoped modules are associated with all views throughout the lifetime
+of the application. View-scoped modules are only associated with their target-view,
+while World-scoped modules will be associated with all views that are currently
+viewing target-world.
+
+.SH NOTES
+
+
+
+.SH SEE ALSO
+pfvInputMngr,
+pfvInputMngrCallback,
+pfvViewer,
+pfvView,
+pfvmDrawStyle,
+pfvmEarthSky,
+pfvmLoader,
+pfvmLogo,
+pfvmNavigator,
+pfvmPicker,
+pfvmSnapshot,
+pfvmSceneTree,
+pfvmSkyDome,
+pfvmStats,
+pfvmTrackball,
+pfvmWorldSwitcher

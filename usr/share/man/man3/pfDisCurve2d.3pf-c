@@ -1,0 +1,625 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfDisCurve2d" "3pf"
+.SH NAME
+.upperok
+.B pfGetDisCurve2dClassType,
+.B pfNewDisCurve2d,
+.B pfDisCurve2dSetClosed,
+.B pfGetDisCurve2dClosed,
+.B pfDisCurve2dSet,
+.B pfDisCurve2dPoint,
+.B pfGetDisCurve2dPointCount,
+.B pfGetDisCurve2dCurvature
+\- 
+Base class for all discrete 2D parametric curves.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfDisCurve2d\ *\ \ \ 'u
+#include <Performer/pf.h>
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfGetDisCurve2dClassType\fP(void);
+.nf
+.fi
+.TP
+pfDisCurve2d *
+\f3\%pfNewDisCurve2d\fP(void\ *arena);
+.nf
+.fi
+.TP
+void
+\f3\%pfDisCurve2dSetClosed\fP(pfDisCurve2d\ *curve,
+'in +2
+'ll -2
+int\ loopVal);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetDisCurve2dClosed\fP(pfDisCurve2d\ *curve);
+.nf
+.fi
+.TP
+void
+\f3\%pfDisCurve2dSet\fP(pfDisCurve2d*\ curve,
+'in +2
+'ll -2
+int\ nPoints,
+pfReal\ *points);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfDisCurve2dPoint\fP(pfDisCurve2d*\ curve,
+'in +2
+'ll -2
+int\ i,
+const\ pfVec2\ &pnt);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetDisCurve2dPointCount\fP(pfDisCurve2d*\ curve);
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfGetDisCurve2dCurvature\fP(const\ pfDisCurve2d*\ curve,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfDisCurve2d\fP is
+derived from the parent class \f3\%pfRep\fP,
+so each of these member functions of
+class \f3\%pfRep\fP
+are also directly usable with objects
+of class \f3\%pfDisCurve2d\fP.
+Casting an object of class \f3\%pfDisCurve2d\fP
+to an object of class \f3\%pfRep\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfRep\fP.
+
+.PD 0
+.TP \w'void\ \ \ 'u
+void
+\f3\%pfRepOrigin\fP(pfRep\ *rep,
+'in +2
+'ll -2
+const\ pfVec3\ origin);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfRepOrient\fP(pfRep\ *rep,
+'in +2
+'ll -2
+const\ pfMatrix\ mat);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetRepOrigin\fP(pfRep\ *rep,
+'in +2
+'ll -2
+pfVec3*\ origin);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetRepOrient\fP(pfRep\ *rep,
+'in +2
+'ll -2
+pfMatrix\ *mat);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfRep\fP is itself derived from
+the parent class \f3\%pfGeode\fP, objects
+of class \f3\%pfDisCurve2d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfGeode\fP.
+
+.PD 0
+.TP \w'pfGeoSet\ *\ \ \ 'u
+int
+\f3\%pfAddGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfRemoveGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfInsertGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+int\ index,
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfReplaceGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ old,
+pfGeoSet*\ new);
+.in
+.ll
+.PD 0
+.TP
+pfGeoSet *
+\f3\%pfGetGSet\fP(const\ pfGeode*\ geode,
+'in +2
+'ll -2
+int\ index);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNumGSets\fP(const\ pfGeode*\ geode);
+
+.PD
+.PP
+Since the class
+\f3\%pfGeode\fP is itself derived from
+the parent class \f3\%pfNode\fP, objects
+of class \f3\%pfDisCurve2d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfNode\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfGroup *
+\f3\%pfGetParent\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNumParents\fP(const\ pfNode\ *node);
+.PD 0
+.TP
+void
+\f3\%pfNodeBSphere\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSphere\ *bsph,
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNodeBSphere\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSphere\ *bsph);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfClone\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfBufferClone\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode,
+pfBuffer\ *buf);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfFlatten\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNodeName\fP(pfNode\ *node,
+'in +2
+'ll -2
+const\ char\ *name);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetNodeName\fP(const\ pfNode\ *node);
+.PD 0
+.TP
+pfNode*
+\f3\%pfFindNode\fP(pfNode\ *node,
+'in +2
+'ll -2
+const\ char\ *pathName,
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfLookupNode\fP(const\ char\ *name,
+'in +2
+'ll -2
+pfType*\ type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNodeIsectSegs\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSegSet\ *segSet,
+pfHit\ **hits[]);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravMask\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ which,
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.PD 0
+.TP
+uint
+\f3\%pfGetNodeTravMask\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravFuncs\fP(pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+pfNodeTravFuncType\ pre,
+pfNodeTravFuncType\ post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetNodeTravFuncs\fP(const\ pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+pfNodeTravFuncType\ *pre,
+pfNodeTravFuncType\ *post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravData\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ which,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetNodeTravData\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravMode\fP(pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNodeTravMode\fP(const\ pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+int\ mode);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfNode\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfDisCurve2d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfDisCurve2d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH DESCRIPTION
+
+A discrete 2D curve is an array of 2D points.
+The tangent at each point is defined as the first order derivative of
+the curve with respect to arc length, and is approximated by a finite
+central difference (forward or backward difference is used for the first and the last point):
+
+.br
+0.5 * ((p[i+1]-p[i])/||p[i+1]-p[i]|| + (p[i]-p[i-1])/||p[i]-p[i-1]|| )
+.br
+
+where ||p[i]-p[i-1]|| is the Euclidean distance.
+Notice that the tangent is not normalized.
+.br
+The principal normal at each point is defined as the second order
+derivative of the curve with respect to the arc length, and is also approximated
+by finite central difference over tangents. Notice that the normals are not
+normalized.
+.br
+
+The curvature at each point is defined as the length of the principal normal.
+.br
+
+Each discrete 2D curve keeps a flag that indicates whether the curve is closed or not.
+If the curve is closed, then it is thought of as having a line that connects the last point
+to the first point. This affects the derivative (tangent, normal, etc) computations
+at the first and last point.
+
+
+\f3\%pfGetDisCurve2dClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfDisCurve2d\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfGetDisCurve2dClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking \f3\%pfGetType\fP on any instance of class
+\f3\%pfDisCurve2d\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use \f3\%pfIsOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+\f3\%pfNewDisCurve2d\fP creates an instance
+of an \f3\%pfDisCurve2d\fP. By default the parametric domain is defined as [0..1].
+
+
+.
+.
+
+\f3\%pfDisCurve2dSetClosed\fP sets the flag
+that indicates whether this curve is closed or not.
+
+\f3\%pfGetDisCurve2dClosed\fP returns a flag indicating whether this curve is closed or not.
+
+\f3\%pfDisCurve2dSet\fP the coordinates of the points \f2points\fP. The coordinates of the point i should be stored in points[2*i] and points[2*i+1].
+
+\f3\%pfGetDisCurve2dPointCount\fP returns the number of points.
+
+\f3\%pfDisCurve2dPoint\fP sets the \f2i\fP'th point.
+
+\f3\%pfGetDisCurve2dPoint\fP returns the \f2i\fP'th point
+
+\f3\%pfGetDisCurve2dCurvature\fP returns the \f2i\fPth curvature.
+
+
+
+
+
+
+
+.SH SEE ALSO
+pfRep,
+pfGeode

@@ -1,0 +1,220 @@
+#-------------------------------------------------------------------#
+#-- pfmakedefs - Common make definitiond for performer source     --#
+#--		 example source.				  --#
+#-------------------------------------------------------------------#
+#-- RCS version information					  --#
+#--   $Revision: 1.31 $						  --#
+#--   $Date: 2006/06/22 07:56:14 $				  --#
+#-------------------------------------------------------------------#
+
+#--
+#--	definitions
+#--
+
+LIBBITSUF=
+PFRELEASE:=$(shell uname -s)
+
+HOST_CPU ?= $(shell uname -m)
+HOST_OS ?= $(shell uname)
+HOST_TYPE ?= "$(HOST_CPU)-$(HOST_OS)"
+
+
+ifeq ("$(HOST_CPU)", "i686")
+PFABI = I386
+else
+ifeq ("$(HOST_CPU)", "i386")
+PFABI = I386
+else
+ifeq ("$(HOST_CPU)", "ia64")
+PFABI = IA64
+endif
+endif
+endif
+
+
+BISON       = $(TOOLROOT)/usr/bin/bison
+ifndef CC
+CC      = $(TOOLROOT)/usr/bin/gcc
+endif
+CPP     = $(CC) -E
+ifndef CXX
+CXX     = $(TOOLROOT)/usr/bin/g++
+endif
+FLEX        = $(TOOLROOT)/usr/bin/flex
+LD      = $(TOOLROOT)/usr/bin/ld
+LEX     = $(FLEX)
+RM      = rm -f
+YACC        = $(TOOLROOT)/usr/bin/yacc
+RPM     = $(TOOLROOT)/bin/rpm
+TAR     = $(TOOLROOT)/bin/tar
+
+BISONF      = $(BISON) $(YFLAGS)
+CCF     = $(CC) $(CFLAGS)
+CXXF        = $(CXX) $(CXXFLAGS)
+FLEXF       = $(FLEX) $(LFLAGS)
+LDF     = $(LD) $(LDFLAGS)
+LEXF        = $(LEX) $(LFLAGS)
+YACCF       = $(YACC) $(YFLAGS)
+RPMF        = $(RPM) $(RPMFLAGS)
+
+CC_WARN_LEVEL   =
+
+
+ifeq ("$(HOST_CPU)", "ia64")
+CC_OPTIMIZER    = -O3 -ffast-math
+else
+CC_OPTIMIZER    = -O3 -ffast-math -mcpu=pentiumpro
+endif
+
+
+CC_DEPOPTS  = -MD -fPIC
+CC_INCDIR   = $(ROOT)/usr/include
+
+GCOPTS  = $(CC_OPTIMIZER) $(CC_WARN_LEVEL) $(CC_DEPOPTS)
+GCDEFS  =
+ifdef ROOT
+GCINCS  = -nostdinc -I$(CC_INCDIR) -I..
+else
+GCINCS  = -I..
+endif
+
+CFLAGS  = $(COPTS) $(CDEFS) $(CINCS)
+CDEFS   = $(GCDEFS) $(ICDEFS) $(LCDEFS) $(VCDEFS)
+COPTS   = $(GCOPTS) $(ICOPTS) $(LCOPTS) $(VCOPTS)
+CINCS   = $(GCINCS) $(ICINCS) $(LCINCS) $(VCINCS)
+
+GCXXOPTS    = $(CC_OPTIMIZER) $(CC_WARN_LEVEL) $(CC_DEPOPTS)
+GCXXDEFS    =
+ifdef ROOT
+GCXXINCS    = -nostdinc -I$(CC_INCDIR) -I$(CC_INCDIR)/g++
+else
+GCXXINCS    = -I$(CC_INCDIR)/g++
+endif
+
+CXXFLAGS    = $(CXXOPTS) $(CXXDEFS) $(CXXINCS)
+CXXDEFS = $(GCXXDEFS) $(ICXXDEFS) $(LCXXDEFS) $(VCXXDEFS)
+CXXOPTS = $(GCXXOPTS) $(ICXXOPTS) $(LCXXOPTS) $(VCXXOPTS)
+CXXINCS = $(VCXXINCS) $(LCXXINCS) $(ICXXINCS) $(GCXXINCS)
+
+# Linker flags
+
+ifdef ROOT
+GLDOPTS = -nostdlib -L$(ROOT)/lib -L$(ROOT)/usr/lib
+else
+GLDOPTS = 
+endif
+GLDLIBS =
+
+LDFLAGS = $(LDOPTS) $(LDLIBS)
+LDOPTS  = $(GLDOPTS) $(ILDOPTS) $(LLDOPTS) $(VLDOPTS)
+LDLIBS  = $(VLDLIBS) $(LLDLIBS) $(ILDLIBS) $(GLDLIBS)
+
+SOURCES = $(HFILES) $(ASFILES) $(CXXFILES) $(CFILES) $(FFILES) \
+          $(LFILES) $(SHFILES) $(YFILES) $(PLFILES) $(PMFILES) \
+          $(POFILES) $(LSOURCES) $(MKFILE)
+
+OBJECTS = $(ASFILES:.s=.o) \
+          $(_CPFFILES:.C=.o) \
+          $(_CXXFILES:.cxx=.o) \
+          $(_CCFILES:.cc=.o) \
+          $(_CPPFILES:.cpp=.o) \
+          $(_C++FILES:.c++=.o) \
+          $(CFILES:.c=.o) \
+          $(FFILES:.f=.o) \
+          $(LFILES:.l=.o) \
+          $(YFILES:.y=.o)
+
+MKFILE = GNUmakefile
+
+_CPPFILES = $(filter %.cpp, $(CXXFILES))
+_CPFFILES = $(filter %.C, $(CXXFILES))
+_CXXFILES = $(filter %.cxx, $(CXXFILES))
+_CCFILES  = $(filter %.cc, $(CXXFILES))
+_C++FILES = $(filter %.c++, $(CXXFILES))
+
+
+###end commondefs
+
+ifdef OPTIMIZER
+CC_OPTIMIZER = $(OPTIMIZER)
+endif
+
+LCINCS = -I$(PFROOT)/usr/include -I/usr/X11R6/include
+LCXXINCS = -I$(PFROOT)/usr/include -I/usr/X11R6/include
+LCDEFS = -D$(PFABI) -D$(PFRELEASE) $(GLDEFS) 
+LCXXDEFS = -D$(PFABI) -D$(PFRELEASE) $(GLDEFS) 
+LCOPTS =  
+LCXXOPTS =  
+
+
+# Use cc to link by default.
+# Directories of C++ programs should redefine LINKERF = $(CXXF)
+LINKERF = $(CCF)
+
+PF_MAJOR_VERSION=3
+PF_MINOR_VERSION=2
+PF_MAINT_VERSION=4
+PFVERSION=3.2.4
+PFVVERSION=3.2
+DSOVERSION=5
+DSOVERSIONEXT=5
+
+DSOVERSIONOPT = -soname $@
+
+DSOLINKS = \
+        -L$(PFROOT)/usr/lib$(LIBBITSUF) \
+        -L$(PFROOT)/usr/lib$(LIBBITSUF)/libpfdb \
+        -L$(PFROOT)/lib$(LIBBITSUF)
+
+DDSOLINKS = \
+	-L$(PFROOT)/usr/lib$(LIBBITSUF)/Performer/Debug \
+	-L$(PFROOT)/usr/lib$(LIBBITSUF)/Performer/Debug/libpfdb \
+	-L$(PFROOT)/lib$(LIBBITSUF)
+
+DBGLINKS = \
+	-L$(PFROOT)/usr/lib$(LIBBITSUF)/Performer/DebugStatic \
+	-L$(PFROOT)/usr/lib$(LIBBITSUF)/Performer/DebugStatic/libpfdb \
+	-L$(PFROOT)/lib$(LIBBITSUF)
+
+OPTLINKS = \
+	-L$(PFROOT)/usr/lib$(LIBBITSUF)/Performer/Static \
+	-L$(PFROOT)/usr/lib$(LIBBITSUF)/Performer/Static/libpfdb \
+	-L$(PFROOT)/lib$(LIBBITSUF) \
+	-rdynamic \
+	-u pfdLoadFile_pfb \
+	-lpfpfb
+
+OEMLINKS = \
+	-L$(PFROOT)/usr/lib$(LIBBITSUF)/Performer/OEM \
+	-L$(PFROOT)/usr/lib$(LIBBITSUF)/Performer/Static \
+	-L$(PFROOT)/usr/lib$(LIBBITSUF)/Performer/Static/libpfdb \
+	-L$(PFROOT)/lib$(LIBBITSUF) \
+	-rdynamic \
+	-u pfdLoadFile_pfb \
+	-lpfpfb
+
+OPTEXTRA = /usr/X11R6/lib/libXxf86vm.a -lrt
+
+PFLIB = -lpfv -lpfdu -lpfutil -lpfdu -lpfui -lpf  
+
+ifdef $(PFSTATIC_CONVERTERS)
+     PFLIB += $(PFSTATIC_CONVERTERS) 
+endif
+
+LIBGL  = -L/usr/X11R6/lib -lGLU -lGL -lXext -lpthread
+
+ifeq ($(NEED_MOTIF_LIBS), 1)
+ifeq ("$(HOST_CPU)", "ia64")
+    MOTIF = -lGLw -lXt -lXp -lXpm
+else
+    MOTIF = -lGLw -lXm -lXt -lXp -lXpm
+endif
+endif
+
+SYSTEM = \
+	${LIBGL} \
+	${MOTIF} \
+	-lXmu \
+	-lX11 \
+	-lm \
+	-ldl

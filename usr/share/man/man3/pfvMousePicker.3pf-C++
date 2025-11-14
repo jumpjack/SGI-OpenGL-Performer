@@ -1,0 +1,62 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfvMousePicker" "3pf"
+.SH NAME
+.upperok
+.B pfvMousePicker
+\- 
+A pfvPicker implementation that uses mouse and keyboard
+events to determine current focus and to coordinate user-interaction.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfuEventStream*\ \ \ 'u
+#include <Performer/pfv/pfvMousePicker.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfvMousePicker::pfvMousePicker\fP();
+.nf
+.fi
+.TP
+pfuMouse*
+\f3\%pfvMousePicker::getMouse\fP();
+.nf
+.fi
+.TP
+pfuEventStream*
+\f3\%pfvMousePicker::getEventStream\fP();
+.fi
+.SH DESCRIPTION
+
+The pfvMousePicker extends the pfvPicker class and may be used directly
+by applications in order to coordinate user interaction with scene elements
+through mouse and keyboard input.
+
+\f3\%new pfvMousePicker\fP creates and returns a handle to a new pfvMousePicker
+object.
+
+\f3\%pfvMousePicker::getMouse()\fP returns a pointer to a pfuMouse structure
+stored within the pfvMousePicker object, which contains current mouse state and is
+updated by pfvMousePicker through function pfuGetMouse.
+
+\f3\%pfvMousePicker::getEventStream()\fP returns a pointer to a pfuEventStream
+structure stored within the pfvMousePicker object, which contains current
+keyboard state and is updated by pfvMousePicker through function pfuGetEvents.
+
+.SH NOTES
+
+pfvMousePicker objecys may be used by Performer applications that
+do not use the Display and Input Managers from libpfv.
+
+For examples of uses of the pfvMousePicker class, look at the sample code in
+/usr/share/Performer/src/pguide/libpfv/picker and the README file
+contained in that directory.
+
+
+.SH SEE ALSO
+pfvPicker,
+pfvInputMngrPicker,
+pfuGetMouse,
+pfuGetEvents

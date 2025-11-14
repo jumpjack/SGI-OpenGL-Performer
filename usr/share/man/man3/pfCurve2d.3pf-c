@@ -1,0 +1,755 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfCurve2d" "3pf"
+.SH NAME
+.upperok
+.B pfGetCurve2dClassType,
+.B pfCurve2dBeginT,
+.B pfCurve2dEndT,
+.B pfGetCurve2dBeginT,
+.B pfGetCurve2dEndT,
+.B pfCurve2dSetClosed,
+.B pfGetCurve2dClosed,
+.B pfCurve2dClosedTol,
+.B pfGetCurve2dClosedTol,
+.B pfCurve2dEvalPt,
+.B pfCurve2dEvalTan,
+.B pfCurve2dEvalNorm,
+.B pfCurve2dEvalCurv,
+.B pfCurve2dEvalAll
+\- 
+Abstract base class for all continuous 2D parametric curves.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfType\ *\ \ \ 'u
+#include <Performer/pf.h>
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfGetCurve2dClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfCurve2dBeginT\fP(pfCurve2d\ *curve,
+'in +2
+'ll -2
+pfReal\ t);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCurve2dEndT\fP(pfCurve2d\ *curve,
+'in +2
+'ll -2
+pfReal\ t);
+.in
+.ll
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfGetCurve2dBeginT\fP(pfCurve2d\ *curve);
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfGetCurve2dEndT\fP(pfCurve2d\ *curve);
+.nf
+.fi
+.TP
+void
+\f3\%pfCurve2dSetClosed\fP(pfCurve2d\ *curve,
+'in +2
+'ll -2
+pfLoop\ loopVal);
+.in
+.ll
+.nf
+.fi
+.TP
+pfLoop
+\f3\%pfGetCurve2dClosed\fP(pfCurve2d\ *curve);
+.nf
+.fi
+.TP
+void
+\f3\%pfCurve2dClosedTol\fP(pfCurve2d\ *curve,
+'in +2
+'ll -2
+pfReal\ tol);
+.in
+.ll
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfGetCurve2dClosedTol\fP(pfCurve2d\ *curve);
+.nf
+.fi
+.TP
+void
+\f3\%pfCurve2dEvalPt\fP(pfCurve2d\ *curve,
+'in +2
+'ll -2
+pfReal\ t,
+pfVec2\ &pt);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCurve2dEvalTan\fP(pfCurve2d\ *curve,
+'in +2
+'ll -2
+pfReal\ t,
+pfVec2\ &pt);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCurve2dEvalNorm\fP(pfCurve2d\ *curve,
+'in +2
+'ll -2
+pfReal\ t,
+pfVec2\ &pt);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCurve2dEvalCurv\fP(pfCurve2d\ *curve,
+'in +2
+'ll -2
+pfReal\ *curv);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCurve2dEvalAll\fP(pfCurve2d\ *curve,
+'in +2
+'ll -2
+pfReal\ t,
+pfVec2\ &pt,
+pfVec2\ &tan,
+pfReal\ *curv,
+pfVec2\ norm);
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfCurve2d\fP is
+derived from the parent class \f3\%pfRep\fP,
+so each of these member functions of
+class \f3\%pfRep\fP
+are also directly usable with objects
+of class \f3\%pfCurve2d\fP.
+Casting an object of class \f3\%pfCurve2d\fP
+to an object of class \f3\%pfRep\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfRep\fP.
+
+.PD 0
+.TP \w'void\ \ \ 'u
+void
+\f3\%pfRepOrigin\fP(pfRep\ *rep,
+'in +2
+'ll -2
+const\ pfVec3\ origin);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfRepOrient\fP(pfRep\ *rep,
+'in +2
+'ll -2
+const\ pfMatrix\ mat);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetRepOrigin\fP(pfRep\ *rep,
+'in +2
+'ll -2
+pfVec3*\ origin);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetRepOrient\fP(pfRep\ *rep,
+'in +2
+'ll -2
+pfMatrix\ *mat);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfRep\fP is itself derived from
+the parent class \f3\%pfGeode\fP, objects
+of class \f3\%pfCurve2d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfGeode\fP.
+
+.PD 0
+.TP \w'pfGeoSet\ *\ \ \ 'u
+int
+\f3\%pfAddGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfRemoveGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfInsertGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+int\ index,
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfReplaceGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ old,
+pfGeoSet*\ new);
+.in
+.ll
+.PD 0
+.TP
+pfGeoSet *
+\f3\%pfGetGSet\fP(const\ pfGeode*\ geode,
+'in +2
+'ll -2
+int\ index);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNumGSets\fP(const\ pfGeode*\ geode);
+
+.PD
+.PP
+Since the class
+\f3\%pfGeode\fP is itself derived from
+the parent class \f3\%pfNode\fP, objects
+of class \f3\%pfCurve2d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfNode\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfGroup *
+\f3\%pfGetParent\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNumParents\fP(const\ pfNode\ *node);
+.PD 0
+.TP
+void
+\f3\%pfNodeBSphere\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSphere\ *bsph,
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNodeBSphere\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSphere\ *bsph);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfClone\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfBufferClone\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode,
+pfBuffer\ *buf);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfFlatten\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNodeName\fP(pfNode\ *node,
+'in +2
+'ll -2
+const\ char\ *name);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetNodeName\fP(const\ pfNode\ *node);
+.PD 0
+.TP
+pfNode*
+\f3\%pfFindNode\fP(pfNode\ *node,
+'in +2
+'ll -2
+const\ char\ *pathName,
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfLookupNode\fP(const\ char\ *name,
+'in +2
+'ll -2
+pfType*\ type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNodeIsectSegs\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSegSet\ *segSet,
+pfHit\ **hits[]);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravMask\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ which,
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.PD 0
+.TP
+uint
+\f3\%pfGetNodeTravMask\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravFuncs\fP(pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+pfNodeTravFuncType\ pre,
+pfNodeTravFuncType\ post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetNodeTravFuncs\fP(const\ pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+pfNodeTravFuncType\ *pre,
+pfNodeTravFuncType\ *post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravData\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ which,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetNodeTravData\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravMode\fP(pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNodeTravMode\fP(const\ pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+int\ mode);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfNode\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfCurve2d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfCurve2d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH DESCRIPTION
+
+An \f3\%pfCurve2d\fP abstracts a general two dimensional
+parametric curve, parameterized by t, where t has a domain of
+[\f2endT\fP..\f2beginT\fP].  Each curve contains a
+parametric range and a pure virtual function, \f3\%evalPt\fP,
+to evaluate the curve.  The pfCurve2d class also
+contains virtual functions for evaluating the tangent,
+curvature, and normal as a function of \f2t\fP.  If a derived class
+does not provide any one of these higher-order evaluators, the
+\f3\%pfCurve2d\fP classes will approximate these values using central
+differences. The central difference is taken about a small delta
+in \f2u\fP, given by (\f2endT\fP - \f2beginT\fP) *
+\f3\%pfRep::functionTol\fP (see \f3\%pfRep\fP).
+
+Curves can be open, closed or periodic. In an open curve,
+the end point 2-D values are not coincident. In a closed
+curve, the end points are coincident in
+position. In a periodic curve, the endpoints are
+coincident in position and in tangent, and the
+parameter t is assumed to wrap toroidially. Coincidence is
+defined as the absolute value of the difference of the two
+values, such that this quantity is less than that of
+\f3\%getClosedTol\fP.  The curve's end point disposition may be
+overriden via the method-ref \f3\%setClosed\fP member function.
+
+\f3\%pfGetCurve2dClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfCurve2d\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfGetCurve2dClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking \f3\%pfGetType\fP on any instance of class
+\f3\%pfCurve2d\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use \f3\%pfIsOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+\f3\%pfNewCurve2d\fP creates an instance
+of an \f3\%pfCurve2d\fP. By default the parametric domain is defined as [0..1].
+
+
+\f3\%pfCurve2dBeginT\fP
+Sets the beginning parametric \f2t\fP value. This function has the
+side effect of evaluating the curve at this value and caching
+the result in the class's state.
+
+\f3\%pfCurve2dEndT\fP
+Sets the ending parametric \f2t\fP value. This function has the side
+effect of evaluating the curve at this value and caching the
+result in the class's state.
+
+\f3\%pfGetCurve2dBeginT\fP
+Returns the beginning value of the parametric domain.
+
+\f3\%pfGetCurve2dEndT\fP
+Returns the ending value of the parametric domain.
+
+
+
+
+
+
+\f3\%pfCurve2dSetClosed\fP
+Overrides the default value of the curve's end point disposition
+as described in the CLASS DESCRIPTION. Once, overriden the
+curve's end point
+disposition is not automatically determined.
+
+\f3\%pfGetCurve2dClosed\fP
+Returns the current value of the curve's end point disposition.
+
+\f3\%pfCurve2dClosedTol\fP
+Sets the tolerance used to determine when a curve is closed. By
+default, this value is set by \f3\%pfRep::subtractiveTol\fP.
+
+\f3\%pfGetCurve2dClosedTol\fP
+Returns the tolerance used to determine when a curve is closed.
+By default this value is set \f3\%pfRep::subtractiveTol\fP.
+
+\f3\%pfCurve2dEvalPt\fP
+Evaluates the curve at parametric value \f2t\fP, placing the
+returned value in \f2pnt\fP.  Note that this function is a pure
+virtual function and must be defined by at least one derived class.
+
+\f3\%pfCurve2dEvalTan\fP
+Evaluates the curve's tangent at parametric value \f2t\fP, placing the
+returned value in \f2tan\fP. If a derived class does not define
+a tangent function, the one in this class is invoked. It
+will compute the tangent using central differences (or the
+analytic tangent of a quadratic fit) and is given
+by the equation:
+.br
+
+tan = (f(t + dt) - f(t - dt)) / (2.0 * dt)
+.br
+
+where \f3\%f\fP is the point-valued curve function.
+.br
+
+\f3\%pfCurve2dEvalNorm\fP
+Evaluates the curve's principal normal at parametric value \f2t\fP, placing the
+returned value in \f2tan\fP. If a derived class does not define
+a normal function, the one in this class is invoked. It
+computes the tangent using central differences (or the
+analytic normal of a quadratic fit of the tangents) and is given
+by the equation:
+
+.br
+tan = (f'(t + dt) - f'(t - dt)) / (2.0 * dt)
+.br
+
+where \f2f'\fP is the vector valued tangent function.
+
+\f3\%pfCurve2dEvalCurv\fP
+Evaluates the curve's curvature at parametric value \f2t\fP, placing the
+returned value in \f2curv\fP. If a derived class does not define
+a curvature function, the one in this class is invoked. It
+computes the curvature by crossing the curves tangent and
+principal normal to produce the binormal. The curvature is given
+by:
+
+.br
+curv = || binormal || / (||tan|| * ||tan|| * ||tan||)
+.br
+
+\f3\%pfCurve2dEvalAll\fP
+A convenience function that evaluates the position, tangent,
+curvature and normal at the parameter \f2t\fP.  These values are
+computed in the manner described in the individual evaluation
+routines: \f3\%pfCurve2dEvalPt\fP, \f3\%pfCurve2dEvalTan\fP,
+\f3\%pfCurve2dEvalNorm\fP, \f3\%pfCurve2dEvalCurv\fP.
+
+.SH SEE ALSO
+pfRep,
+pfGeode

@@ -1,0 +1,296 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfdOptimizeGraph" "3pf"
+.SH NAME
+.upperok
+.B pfdMergeGraph,
+.B pfdStripGraph,
+.B pfdSpatializeGraph
+\- 
+Optimize Performer scene graph structures for rendering
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfNode\ *\ \ \ 'u
+#include <Performer/pfdu.h>
+.nf
+.fi
+.TP
+pfNode *
+\f3\%pfdMergeGraph\fP(pfNode\ *node,
+'in +2
+'ll -2
+unsigned\ int\ flags);
+.in
+.ll
+.nf
+.fi
+.TP
+pfNode *
+\f3\%pfdStripGraph\fP(pfNode\ *node,
+'in +2
+'ll -2
+unsigned\ int\ cacheLength,
+unsigned\ int\ flags);
+.in
+.ll
+.nf
+.fi
+.TP
+pfNode *
+\f3\%pfdSpatializeGraph\fP(pfNode\ *node,
+'in +2
+'ll -2
+unsigned\ int\ octreeLevels,
+unsigned\ int\ maxStripLength,
+unsigned\ int\ flags);
+.in
+.ll
+.fi
+.SH DESCRIPTION
+
+\f3\%pfdMergeGraph\fP gathers all \f3\%pfGeoSets\fP referenced in the each static
+subgraph rooted at \f2node\fP.  It then creates a new subgraph for each which
+has a minimum number of \f3\%pfGeoSets\fP by grouping together \f3\%pfGeoSets\fP which
+share state and attribute data.  By default, the function only operates on static
+subgraphs, and thus will not destroy \f3\%pfLOD\fP, \f3\%pfSequence\fP, or other dynamic
+structures in a hierarchy.  The new graph, which is not spatialized, is returned
+to the caller.  Controlling the behavior of this operation can be done by passing
+in the OR result of the following flags:
+
+.RS
+.TP
+\f3\%PFD_MERGE_GEOSETS\fP
+This token tells the function to merge the geoSets - if this token is not
+present, then no operations will be performed.
+.RE
+
+The next set of flags control the behavior for certain types of \f3\%pfGroup\fP
+nodes.  Nodes which typically are used as dynamic in scene graphs can be
+forced as static, which will allow for greater optimization.  In most cases,
+the currently selected child (or children) will be used as the subtree of the
+node.  These flags can be ORed into the \f2flags\fP parameter:
+
+.RS
+\f3\%PFD_STATIC_SWITCHES\fP
+.br
+\f3\%PFD_STATIC_LODS\fP
+.br
+\f3\%PFD_STATIC_SEQUENCES\fP
+.br
+\f3\%PFD_STATIC_MORPHS\fP
+.RE
+
+These functions currently treat all SCS and DCS nodes as dynamic.  If it is
+desired to optimize through these nodes, convert all possible DCS nodes to
+SCS nodes, and then flatten the graph.
+
+All methods described in this page can output geometry as either
+\f3\%pfGeoSets\fP or \f3\%pfGeoArrays\fP, and as either indexed or non-indexed.  The
+default behavior is to output non-indexed \f3\%pfGeoArrays\fP if any are present,
+and non-indexed \f3\%pfGeoSets\fP otherwise.  This can be controlled by ORing
+in the following tokens into the \f2flags\fP parameter:
+
+.RS
+\f3\%PFD_OUTPUT_GEOSETS\fP
+.br
+\f3\%PFD_OUTPUT_GEOARRAYS\fP
+.PD 0
+.TP
+\f3\%PFD_OUTPUT_INDEXED\fP
+These flags force the output format to be of the type and format indicated.
+.RE
+
+\f3\%pfdMergeGraph\fP returns the root to a new scene graph, and does not modify
+the graph which is rooted at \f2node\fP.  It is up to the calling application to
+delete the previous graph if it is no longer needed.  If no operations to the
+graph are required, the function may return the same node as input, in which
+case the node should not be deleted.
+
+It is important to note that there is no default behavior for this function -
+that is, if \f2flags\fP is set to 0, then it is assumed as meaning that the
+above options are disabled.  In this case, the result will be no change to
+the input geometry, including no conversion to an output format different than
+what is given.  This means a given set of flags can be sent to all three
+functions in the pfdOptimizeGraph pipeline, and undesired actions can be
+skipped by leaving them out of the flags.
+
+\f3\%pfdStripGraph\fP collects all \f3\%pfGeoSets\fP in the graph rooted by
+\f2node\fP and modifies each in several possible ways in
+order to increase performance.  This can include stripping (converting
+from separate primitives, such as triangles, to their stripped form,
+triangle strips) or unstripping geometry, merging stripped geometry, and
+reordering primitives.  On certain hardware, such as Onyx4, reordering
+primitives can improve performance by taking advantage of hardware vertex
+caches to decrease the number of transformed vertices.  Specifying an integer
+length for \f2cacheLength\fP will use the given value as the length of the cache
+on the target hardware.  If this is unknown or may vary on several targets,
+using a value of 0 will use a more generic algorithm providing better results
+on machines of varying cache lengths.  Controlling the behavior of the operation
+can be done by passing in the OR result of the following tokens as the \f2flags\fP
+parameter:
+
+.RS
+.TP
+\f3\%PFD_STRIP_UNSTRIPPED_PRIMITIVES\fP
+This token indicates that any primitives which are not stripped should be
+stripped.
+.RE
+
+.RS
+.TP
+\f3\%PFD_STRIP_STRIPPED_PRIMITIVES\fP
+This token indicates that any primitives which are already stripped should be
+restripped.
+.RE
+
+.RS
+.TP
+\f3\%PFD_UNSTRIP_STRIPPED_PRIMITIVES\fP
+This token indicates that any primitives which are already stripped should be
+unstripped, or converted back to a separated form.  If this token and
+PFD_STRIP_STRIPPED_PRIMITIVES are both passed, the input geometry is first
+unstripped, and then restripped.
+.RE
+
+.RS
+.TP
+\f3\%PFD_MERGE_TRISTRIPS\fP
+This token indicates that triangle strips should be joined with degenerate
+triangles to construct longer strips.  This will reduce the number of
+primitives in a \f3\%pfGeoSet\fP, and may improve performance by reducing the
+number of draw calls needed to
+render the geometry.
+.RE
+
+.RS
+.TP
+\f3\%PFD_REORDER_CACHE_REUSE\fP
+This token indicates that the primitives should be reordered to improve cache
+reuse.  On systems with a hardware vertex cache, this may improve performance,
+and is typically the most effective reordering strategy.
+.RE
+
+.RS
+.TP
+\f3\%PFD_REORDER_REDUCE_DEGENERATES\fP
+This token indicates that the reordering of primitives should seek to reduce
+the number of degenerate merging triangles.  This is not typically as effective
+as reordering to improve cache reuse.
+.RE
+
+As in \f3\%pfdMergeGraph\fP, the function has no default behavior, and will
+perform no graph modification if no flags are passed in. The same output flags
+can be passed to \f3\%pfdStripGraph\fP as \f3\%pfdMergeGraph\fP.
+
+\f3\%pfdSpatializeGraph\fP operates similarily to pfdSpatialize and pfdBreakup.  It
+takes the graph rooted at \f2node\fP, and first breaks up the geometry into smaller
+chunks, which may improve spatialization, and thus culling.  This breakup turns
+each geode into a subgraph rooted by a \f3\%pfGroup\fP node with several \f3\%pfGeode\fP
+children.  Next, each static subgraph is spatialized via pfSpatialize.  Similarily
+to \f3\%pfdMergeGraph\fP, this operation does not change the dynamic aspects of a
+scene graph.  Graphs rooted by nodes such as \f3\%pfSwitch\fP and \f3\%pfSequence\fP will not
+be changed by the operation.  The \f2maxStripLength\fP parameter controls how long of
+strips breakup will allow.  If this value is set to 0, then no maximum will be used.
+The \f2octreeLevels\fP parameter controls the target number of octree levels for the
+breakup and spatialization operations.  However, depending upon the number of
+\f3\%pfGeoSets\fP in the graph, there may be slightly more or less levels in the actual
+output graph.  Like \f3\%pfdStripGraph\fP, the \f2flags\fP parameter is used to pass in
+the OR result of the following tokens to control the behavior of the operation.
+
+.RS
+.TP
+\f3\%PFD_BREAKUP_GEOSETS\fP
+This token indicates that the breakup operation should be performed.
+.RE
+
+.RS
+.TP
+\f3\%PFD_SPATIALIZE_GRAPH\fP
+This token indicates that the spatialization operation should be performed.
+.RE
+
+As in \f3\%pfdMergeGraph\fP, the function has no default behavior, and will
+perform no graph modification if no flags are passed in.  Like both above
+functions, the output can be controlled by the same tokens
+passed through the \f2flags\fP parameter, and returns the root to a new scene
+graph.
+
+Collectively, the three above functions can be run as a pipeline on an input
+scene graph to reformat and optimize the graph for best performance on a given
+hardware.  Additionally, some compund tokens are available for setting the flags
+which can be passed to all three functions to modify behavior.  These tokens are:
+
+.RS
+.TP
+\f3\%PFD_OPTIMIZE_AGGRESSIVE\fP
+This token indicates that the operations should perform their most aggressive
+optimizations.  This includes restripping all primitives, reordering to
+improve cache reuse, merging strips, and performing all spatialization steps.
+While this may not always be the best set of operations, it should provide an
+excellent starting point, especially for optimizing on newer hardware, such as
+Onyx4.
+.RE
+
+.RS
+.TP
+\f3\%PFD_OPTIMIZE_CONSERVATIVE\fP
+This token is used for performing only the safest optimizations.  These
+optimizations are unlikely to decrease performance, and may be useful for
+optimizing across several different platforms and generations of hardware.
+.RE
+
+.RS
+.TP
+\f3\%PFD_OPTIMIZE_INDEXED_TRIS\fP
+On some hardware, indexed triangles may be the fastest geometry format.  For
+these systems, the above token will use aggressive methods, but output to
+an indexed, unstripped, but reordered format.
+.RE
+
+These tokens are combinations of the previous tokens, and may be used in
+compound with any of the previously mention tokens (most notably, the
+output tokens).  All three compound tokens include PFD_OUTPUT_INDEXED,
+so if that mode is not desired an application could remove it by
+performing an AND of token and the negation of PFD_OUTPUT_INDEXED.
+
+The following code sample illustrates using the optimization functions
+in a pipeline on an input graph and saving to a file.
+
+.Ex
+.nf
+
+    root = pfdLoadFile(inputFile);
+
+    if (root == NULL)
+    {
+    	pfNotify(PFNFY_FATAL, PFNFY_USAGE,
+	    "Input graph was not found.  Quitting.");
+    }
+
+    // First, call merge graph
+    root = pfdMergeGraph(root, PFD_OPTIMIZE_AGGRESSIVE);
+
+    // Now strip each of the merged geoSets
+    // length of the cache is 12 vertices
+    root = pfdStripGraph(root, 12, PFD_OPTIMIZE_AGGRESSIVE);
+
+    // Finally, spatialize the graph
+    // Have 3 octree levels, and no maximum strip length
+    root = pfdSpatializeGraph(root, 3, 0, PFD_OPTIMIZE_AGGRESSIVE);
+
+    // Save new scene graph
+    pfdStoreFile(root, outputFile);
+.Ee
+.fi
+.na
+
+
+.SH NOTES
+
+The libpfdu source code, object code and documentation are provided
+as unsupported software.  Routines are subject to change in future
+releases.
+.SH SEE ALSO
+pfGeoSet,
+pfGeoArray

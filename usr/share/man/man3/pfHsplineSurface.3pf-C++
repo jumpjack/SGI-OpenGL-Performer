@@ -1,0 +1,849 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfHsplineSurface" "3pf"
+.SH NAME
+.upperok
+.B pfHsplineSurface
+\- 
+A 3D Hermite Surface
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType\ *\ \ \ 'u
+#include <Performer/pf/pfHsplineSurface.h>
+.nf
+.fi
+.TP
+static pfType *
+\f3\%pfHsplineSurface::getClassType\fP(void);
+.nf
+.fi
+.TP
+\ 
+\f3\%pfHsplineSurface::pfHsplineSurface\fP();
+.nf
+.fi
+.TP
+\ 
+\f3\%pfHsplineSurface::pfHsplineSurface\fP(pfReal\ *p,
+'in +2
+'ll -2
+pfReal\ *tu,
+pfReal\ *tv,
+pfReal\ *tuv,
+pfReal\ *uu,
+pfReal\ *vv,
+int\ uKnotCount,
+int\ vKnotCount);
+.in
+.ll
+.nf
+.fi
+.TP
+pfVec3&
+\f3\%pfHsplineSurface::getP\fP(int\ i,
+'in +2
+'ll -2
+int\ j);
+.in
+.ll
+.nf
+.fi
+.TP
+pfVec3&
+\f3\%pfHsplineSurface::getTu\fP(int\ i,
+'in +2
+'ll -2
+int\ j);
+.in
+.ll
+.nf
+.fi
+.TP
+pfVec3&
+\f3\%pfHsplineSurface::getTv\fP(int\ i,
+'in +2
+'ll -2
+int\ j);
+.in
+.ll
+.nf
+.fi
+.TP
+pfVec3&
+\f3\%pfHsplineSurface::getTuv\fP(int\ i,
+'in +2
+'ll -2
+int\ j);
+.in
+.ll
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfHsplineSurface::getUknot\fP(int\ i);
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfHsplineSurface::getVknot\fP(int\ j);
+.nf
+.fi
+.TP
+int
+\f3\%pfHsplineSurface::getUknotCount\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfHsplineSurface::getVknotCount\fP();
+.nf
+.fi
+.TP
+pfBool
+\f3\%pfHsplineSurface::setCylindrical\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfHsplineSurface::setAll\fP(pfReal\ *p,
+'in +2
+'ll -2
+pfReal\ *tu,
+pfReal\ *tv,
+pfReal\ *tuv,
+pfReal\ *uu,
+pfReal\ *vv,
+int\ uKnotCount,
+int\ vKnotCount);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfHsplineSurface::setCylindrical\fP(pfBool\ cylindrical);
+.nf
+.fi
+.TP
+void
+\f3\%pfHsplineSurface::evalPt\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ pnt);
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfHsplineSurface\fP is
+derived from the parent class \f3\%pfParaSurface\fP,
+so each of these member functions of
+class \f3\%pfParaSurface\fP
+are also directly usable with objects
+of class \f3\%pfHsplineSurface\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfParaSurface\fP.
+
+.PD 0
+.TP \w'pfGeoState*\ \ \ 'u
+void
+\f3\%pfParaSurface::setBeginU\fP(pfReal\ u);
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::setEndU\fP(pfReal\ u);
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::setBeginV\fP(pfReal\ v);
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::setEndV\fP(pfReal\ v);
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::setSolidId\fP(int\ solidId);
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::setTopoId\fP(int\ topoId);
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::setSurfaceId\fP(int\ surfaceId);
+.PD 0
+.TP
+pfReal
+\f3\%pfParaSurface::getBeginU\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+pfReal
+\f3\%pfParaSurface::getEndU\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+pfReal
+\f3\%pfParaSurface::getBeginV\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+pfReal
+\f3\%pfParaSurface::getEndV\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+int
+\f3\%pfParaSurface::getTrimLoopCount\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+pfLoop
+\f3\%pfParaSurface::getTrimLoopClosed\fP(int\ loopNum);
+.PD 0
+.TP
+int
+\f3\%pfParaSurface::getTrimCurveCount\fP(int\ loopNum);
+.PD 0
+.TP
+pfEdge*
+\f3\%pfParaSurface::getTrimCurve\fP(int\ loopNum,
+'in +2
+'ll -2
+int\ curveNum);
+.in
+.ll
+.PD 0
+.TP
+pfTopo*
+\f3\%pfParaSurface::getTopo\fP();
+.PD 0
+.TP
+int
+\f3\%pfParaSurface::getTopoId\fP();
+.PD 0
+.TP
+int
+\f3\%pfParaSurface::getSolidId\fP();
+.PD 0
+.TP
+int
+\f3\%pfParaSurface::getSurfaceId\fP();
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::getHandednessHint\fP(pfBool\ _clockWise);
+.PD 0
+.TP
+pfBool
+\f3\%pfParaSurface::getHandednessHint\fP();
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::insertTrimCurve\fP(int\ loopNum,
+'in +2
+'ll -2
+pfCurve2d\ *c,
+pfDisCurve2d\ *d);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::addTrimCurve\fP(int\ loopNum,
+'in +2
+'ll -2
+pfCurve2d\ *c,
+pfDisCurve2d\ *d);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::setTrimLoopClosed\fP(int\ loopNum,
+'in +2
+'ll -2
+pfLoop\ closed);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::evalPt\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ pnt);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::evalDu\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ Du);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::evalDv\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ Dv);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::evalDuu\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ Duu);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::evalDvv\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ Dvv);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::evalDuv\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ Duv);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::evalNorm\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ norm);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::evalD\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfReal\ theta,
+pfVec3&\ D);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::evalDD\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfReal\ theta,
+pfVec3&\ DD);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfParaSurface::setGState\fP(pfGeoState\ *gState);
+.PD 0
+.TP
+pfGeoState*
+\f3\%pfParaSurface::getGState\fP();
+.PD 0
+.TP
+void
+\f3\%pfParaSurface::clearTessellation\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfParaSurface\fP is itself derived from
+the parent class \f3\%pfGeode\fP, objects
+of class \f3\%pfHsplineSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfGeode\fP.
+
+.PD 0
+.TP \w'void\ \ \ 'u
+void
+\f3\%pfRep::setOrigin\fP(const\ pfVec3\ *origin);
+.PD 0
+.TP
+void
+\f3\%pfRep::setOrient\fP(const\ pfMatrix\ *mat);
+.PD 0
+.TP
+void
+\f3\%pfRep::getOrigin\fP(pfVec3&\ origin);
+.PD 0
+.TP
+void
+\f3\%pfRep::getOrient\fP(pfMatrix&\ matrix);
+
+.PD
+.PP
+Since the class
+\f3\%pfGeode\fP is itself derived from
+the parent class \f3\%pfGeode\fP, objects
+of class \f3\%pfHsplineSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfGeode\fP.
+
+.PD 0
+.TP \w'pfGeoSet\ *\ \ \ 'u
+int
+\f3\%pfGeode::addGSet\fP(pfGeoSet*\ gset);
+.PD 0
+.TP
+int
+\f3\%pfGeode::removeGSet\fP(pfGeoSet*\ gset);
+.PD 0
+.TP
+int
+\f3\%pfGeode::insertGSet\fP(int\ index,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGeode::replaceGSet\fP(pfGeoSet*\ old,
+'in +2
+'ll -2
+pfGeoSet*\ new);
+.in
+.ll
+.PD 0
+.TP
+pfGeoSet *
+\f3\%pfGeode::getGSet\fP(int\ index);
+.PD 0
+.TP
+int
+\f3\%pfGeode::getNumGSets\fP(void);
+
+.PD
+.PP
+Since the class
+\f3\%pfGeode\fP is itself derived from
+the parent class \f3\%pfNode\fP, objects
+of class \f3\%pfHsplineSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfNode\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfGroup *
+\f3\%pfNode::getParent\fP(int\ i);
+.PD 0
+.TP
+int
+\f3\%pfNode::getNumParents\fP(void);
+.PD 0
+.TP
+void
+\f3\%pfNode::setBound\fP(pfSphere\ *bsph,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::getBound\fP(pfSphere\ *bsph);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::clone\fP(int\ mode);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::bufferClone\fP(int\ mode,
+'in +2
+'ll -2
+pfBuffer\ *buf);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::flatten\fP(int\ mode);
+.PD 0
+.TP
+int
+\f3\%pfNode::setName\fP(const\ char\ *name);
+.PD 0
+.TP
+const char *
+\f3\%pfNode::getName\fP(void);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::find\fP(const\ char\ *pathName,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::lookup\fP(const\ char\ *name,
+'in +2
+'ll -2
+pfType*\ type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::isect\fP(pfSegSet\ *segSet,
+'in +2
+'ll -2
+pfHit\ **hits[]);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravMask\fP(int\ which,
+'in +2
+'ll -2
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.PD 0
+.TP
+uint
+\f3\%pfNode::getTravMask\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravFuncs\fP(int\ which,
+'in +2
+'ll -2
+pfNodeTravFuncType\ pre,
+pfNodeTravFuncType\ post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::getTravFuncs\fP(int\ which,
+'in +2
+'ll -2
+pfNodeTravFuncType\ *pre,
+pfNodeTravFuncType\ *post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravData\fP(int\ which,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfNode::getTravData\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravMode\fP(int\ which,
+'in +2
+'ll -2
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::getTravMode\fP(int\ which,
+'in +2
+'ll -2
+int\ mode)\ const;
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfNode\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfHsplineSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfHsplineSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+
+\f2pfHsplineSurface\fP defines an
+Hermite surface, parameterized by u and v. A Hermite surface is defined
+by u-knot values \f3\%uu\fP, v-knot values \f3\%vv\fP, two
+dimensional array of points \f3\%p\fP, tangents in u \f3\%tu\fP
+, tangents in v \f3\%tv\fP, and cross derivatives \f3\%tuv\fP
+at these cross knot points.
+.br
+
+The domain of the Hermite surface is a rectangle [\f3\%beginU\fP, \f3\%endU\fP], X
+[\f3\%beginV\fP, \f3\%endV\fP]. The domain limits are interited members from
+its superclass \f2pfParaSurface\fP. By default, \f3\%beginU\fP is the first
+u knot value and \f3\%endU\fP is the last knot value, and
+similarly for \f3\%beginV\fP and \f3\%endV\fP.
+
+\f2pfHsplineSurface\fP keeps a flag named \f3\%cylindrical\fP which,
+when set to true, indicates that the coordinates are cylindrical in
+which case \f2evalPt\fP converts each point into cartesian
+coordinates: assuming the cylindrical coordinates are (c0,c1,c2),
+then the cartesian coordinates (x0, x1, x2) are
+
+.br
+x0 = c1 * cos(c0);
+.br
+x1 = c1 * sin(c0);
+.br
+x2 = c2;
+.br
+
+\f3\%pfHsplineSurface::getClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfHsplineSurface\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfHsplineSurface::getClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking the
+virtual function \f3\%getType\fP on any instance of class
+\f3\%pfHsplineSurface\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use  the member
+function \f3\%isOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+\f3\%pfHsplineSurface::pfHsplineSurface\fP creates an instance
+of \f3\%pfHsplineSurface\fP. No valid data is set.
+
+\f3\%pfNewHsplineSurface(pfReal *p,pfReal *tu,pfReal *tv,pfReal *tuv,pfReal *uu,pfReal *vv,int uKnotCount,int vKnotCount)\fP
+creates an instance of \f2pfHsplineSurface\fP.
+\f3\%p\fP, \f3\%tu\fP, \f3\%tv\fP, \f3\%tuv\fP, \f3\%uu\fP,
+and \f3\%vv\fP are copied from \f3\%p\fP, \f3\%tu\fP, \f3\%tv\fP, \f3\%tuv\fP, \f3\%uu\fP, and
+\f3\%vv\fP, respectively. \f3\%uKnotCount\fP is the length of \f3\%uu\fP, and \f3\%vKnotCount\fP is
+the length of \f3\%vv\fP. The correspondence between \f3\%p\fP and \f3\%p\fP is the following:
+\f3\%p\fP[i*\f3\%vKnotCount\fP + j] is copied to \f3\%p\fP[i][j] for i=0,..., \f3\%uKnotCount\fP-1, and
+j=0, ..., \f3\%vKnotCount\fP-1.
+
+\f3\%pfHsplineSurface::getP\fP returns the
+points of the surface at the cross knot points (\f3\%uu\fP[i], \f3\%vv\fP[j]).
+
+\f3\%pfHsplineSurface::getTu\fP returns the
+tangents in the u direction of the surface at the cross knot
+points (\f3\%uu\fP[i], \f3\%vv\fP[j]).
+
+\f3\%pfHsplineSurface::getTv\fP returns the
+tangents in the v direction of the surface at the cross knot
+points (\f3\%uu\fP[i], \f3\%vv\fP[j]).
+
+\f3\%pfHsplineSurface::getTuv\fP returns the
+cross derivatives of the surface at the cross knot points
+(\f3\%uu\fP[i], \f3\%vv\fP[j]).
+
+\f3\%pfHsplineSurface::getUknot\fP
+returns the u knot value \f3\%uu\fP[i].
+
+\f3\%pfHsplineSurface::getVknot\fP
+returns the v knot value \f3\%vv\fP[j].
+
+\f3\%pfHsplineSurface::getUknotCount\fP
+returns the number of u knot values.
+
+\f3\%pfHsplineSurface::getVknotCount\fP
+returns the number of v knot values.
+
+\f3\%pfHsplineSurface::getCylindrical\fP
+returns \f3\%TRUE\fP if the points and derivatives are in cylindrical
+coordinates, \f3\%FALSE\fP otherwise.
+
+\f3\%pfHsplineSurface::setAll\fP
+\f3\%p\fP, \f3\%tu\fP, \f3\%tv\fP, \f3\%tuv\fP, \f3\%uu\fP,
+and \f3\%vv\fP are copied from \f3\%p\fP, \f3\%tu\fP, \f3\%tv\fP, \f3\%tuv\fP, \f3\%uu\fP, and
+\f3\%vv\fP, respectively. \f3\%uKnotCount\fP is the length of \f3\%uu\fP, and \f3\%vKnotCount\fP is
+the length of \f3\%vv\fP. The correspondence between \f3\%p\fP and \f3\%p\fP is the following:
+\f3\%p\fP[i*\f3\%vKnotCount\fP + j] is copied to \f3\%p\fP[i][j] for i=0,..., \f3\%uKnotCount\fP-1, and
+j=0, ..., \f3\%vKnotCount\fP-1.
+
+
+\f3\%pfHsplineSurface::setCylindrical\fP
+sets a flag then, when enabled, means that the points and derivatives are
+in cylindrical coordinates.
+
+\f3\%pfHsplineSurface::evalPt\fP
+evaluates the surface at (\f3\%u\fP, \f3\%v\fP). The evaluated point is
+stored in \f3\%pnt\fP.
+
+.SH SEE ALSO
+pfRep,
+pfGeode,
+pfParaSurface

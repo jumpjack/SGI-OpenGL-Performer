@@ -1,0 +1,431 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfvDisplayMngr" "3pf"
+.SH NAME
+.upperok
+.B pfvDisplayMngr
+\- 
+Set up multi-channel, multi-pipe and multi-view Display Configurations
+through XML files or API calls.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfvDisplayMngr*\ \ \ 'u
+#include <Performer/pfv/pfvDisplay.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfvDisplayMngr::pfvDisplayMngr\fP();
+.nf
+.fi
+.TP
+\ 
+\f3\%pfvDisplayMngr::pfvDisplayMngr\fP(char*\ filename);
+.nf
+.fi
+.TP
+\ 
+\f3\%pfvDisplayMngr::pfvDisplayMngr\fP(pfvXmlNode*\ xml);
+.nf
+.fi
+.TP
+static pfvDisplayMngr*
+\f3\%pfvDisplayMngr::getMngr\fP();
+.nf
+.fi
+.TP
+virtual int
+\f3\%pfvDisplayMngr::loadFile\fP(char*\ filename);
+.nf
+.fi
+.TP
+virtual int
+\f3\%pfvDisplayMngr::parseXml\fP(pfvXmlNode*\ xml);
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvDisplayMngr::preConfig\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvDisplayMngr::postConfig\fP();
+.nf
+.fi
+.TP
+virtual pfvDispPipe*
+\f3\%pfvDisplayMngr::createPipe\fP(pfvXmlNode*\ xml);
+.nf
+.fi
+.TP
+int
+\f3\%pfvDisplayMngr::getNumPipes\fP();
+.nf
+.fi
+.TP
+pfvDispPipe*
+\f3\%pfvDisplayMngr::getPipe\fP(int\ i);
+.nf
+.fi
+.TP
+pfvDispPipe*
+\f3\%pfvDisplayMngr::findPipe\fP(char*\ _name);
+.nf
+.fi
+.TP
+virtual pfvDispView*
+\f3\%pfvDisplayMngr::createView\fP(pfvXmlNode*\ xml);
+.nf
+.fi
+.TP
+int
+\f3\%pfvDisplayMngr::getNumViews\fP();
+.nf
+.fi
+.TP
+pfvDispView*
+\f3\%pfvDisplayMngr::getView\fP(int\ i);
+.nf
+.fi
+.TP
+pfvDispView*
+\f3\%pfvDisplayMngr::findView\fP(char*\ _name);
+.nf
+.fi
+.TP
+int
+\f3\%pfvDisplayMngr::getNumPWins\fP();
+.nf
+.fi
+.TP
+pfvDispPWin*
+\f3\%pfvDisplayMngr::getPWin\fP(int\ i);
+.nf
+.fi
+.TP
+pfvDispPWin*
+\f3\%pfvDisplayMngr::findPWin\fP(char*\ _name);
+.nf
+.fi
+.TP
+pfvDispPWin*
+\f3\%pfvDisplayMngr::findPWin\fP(pfPipeWindow*\ pw);
+.nf
+.fi
+.TP
+int
+\f3\%pfvDisplayMngr::getNumChans\fP();
+.nf
+.fi
+.TP
+pfvDispChan*
+\f3\%pfvDisplayMngr::getChan\fP(int\ i);
+.nf
+.fi
+.TP
+pfvDispChan*
+\f3\%pfvDisplayMngr::findChan\fP(char*\ _name);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfvDisplayMngr\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfvDisplayMngr\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfvDisplayMngr\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+The pfvDisplayMngr class provides an easy way to manage the configuration of
+display objects (pipes, windows and channels) and allows user to set up
+multiple views across multiple graphics pipes. All libpfv display objects can
+be fully configured through XML files and/or through API calls.
+
+\f3\%new pfvDisplayMngr()\fP creates and returns a handle to a pfvDisplayMngr.
+Only a single pfvDisplayMngr may be created in the course of an application.
+Deletion of the Display Manager is not supported.
+
+\f3\%new pfvDisplayMngr(char* filename)\fP creates and returns a handle
+to a pfvDisplayMngr. Before returning, the XML file named filename is parsed and
+its contents are used to create and configure any number of display objects
+(pipes, pwins, channels and views).
+
+\f3\%new pfvDisplayMngr(pfvXmlNode*xml)\fP creates and returns a handle
+to a pfvDisplayMngr. Before returning, the pfvXmlNode is examined and its
+contents are used to create and configure any number of display objects
+(pipes, pwins, channels and views).
+
+\f3\%pfvDisplayMngr::getMngr\fP returns a handle to the Display Manager, if one
+has been created, NULL otherwise.
+
+\f3\%pfvDisplayMngr::loadFile\fP opens and parses the XML file named filename. Its
+contents are used to create and configure any number of display objects
+(pipes, pwins, channels and views).
+If the method is called multiple times new display objects are added
+to existing ones.
+This method must be called before calling \f3\%pfvDisplayMngr::preConfig\fP.
+
+\f3\%pfvDisplayMngr::parseXml\fP examines the pfvXmlNode using its contents to
+create and configure any number of display objects (pipes, pwins, channels and
+views). If the method is called multiple times new display objects are added
+to existing ones.
+This method must be called before calling \f3\%pfvDisplayMngr::preConfig\fP.
+
+\f3\%pfvDisplayMngr::preConfig\fP ensures that at least one pipe is part of the
+display configuration and creates a default pfvDispPipe object if necessary.
+Then, it calls pfMultipipe() to specify the number of pfPipes that need to be
+created by pfConfig.
+It also ensures that there is at least one view, and creates a default
+pfvDispView object if necessary. It then ensures that all pwins that have been
+created have at least one channel, and creates default pfvDispChan objects on
+pwins that have none. It then assignes any unassigned channel to the first view
+in view-list. Finally, it goes through all views, and creates a pwin (on pipe0)
+and a corresponding channel for each channel-less view.
+This method must be called before pfConfig.
+
+\f3\%pfvDisplayMngr::postConfig\fP must be called after calling pfConfig, to
+realize all libpfv Display objects. This is where the Performer display objects
+(pfPipeWindow and pfChannels) associated with the libpfv objects get created.
+
+\f3\%pfvDisplayMngr::createPipe\fP instructs the Display Manager to create a new
+pfvDispPipe object, add it to its pipe-list and return a handle to it.
+This method must be called before calling \f3\%pfvDisplayMngr::preConfig\fP.
+
+\f3\%pfvDisplayMngr::getNumPipes\fP returns the number of pipes currently in Display
+Manager's pipe-list.
+
+\f3\%pfvDisplayMngr::getPipe\fP returns a handle to the ith pipe in Display Manager's
+pipe-list, or NULL if i is not a valid index.
+
+\f3\%pfvDisplayMngr::findPipe\fP returns a handle to the first pipe in Display Manager's
+pipe-list whose name matches _name. If no pipe's name matches, method returns NULL.
+
+\f3\%pfvDisplayMngr::createView\fP instructs the Display Manager to create a new
+pfvDispView object, add it to its view-list and return a handle to it.
+This method must be called before calling \f3\%pfvDisplayMngr::preConfig\fP.
+Note that newly created views will have no channels.
+
+\f3\%pfvDisplayMngr::getNumViews\fP returns the number of views currently in Display
+Manager's view-list.
+
+\f3\%pfvDisplayMngr::getView\fP returns a handle to the ith view in Display Manager's
+view-list, or NULL if i is not a valid index.
+
+\f3\%pfvDisplayMngr::findView\fP returns a handle to the first view in Display Manager's
+view-list whose name matches _name. If no view's name matches, method returns NULL.
+
+\f3\%pfvDisplayMngr::getNumPWins\fP returns the number of pwins currently in Display
+Manager's pwin-list.
+
+\f3\%pfvDisplayMngr::getPWin\fP returns a handle to the ith pwin in Display Manager's
+pwin-list, or NULL if i is not a valid index.
+
+\f3\%pfvDisplayMngr::findPWin(char* _name)\fP returns a handle to the first pwin in
+Display Manager's pwin-list whose name matches _name. If no pwin's name matches,
+method returns NULL.
+
+\f3\%pfvDisplayMngr::findPWin(pfPipeWindow*pw)\fP returns a handle to the first pwin in
+Display Manager's pwin-list whose pfPipeWindow handle is pw. If no pwin's handle is
+equal to pw, method returns NULL.
+
+\f3\%pfvDisplayMngr::getNumChans\fP returns the number of channels currently in Display
+Manager's chan-list.
+
+\f3\%pfvDisplayMngr::getChan\fP returns a handle to the ith chan in Display Manager's
+chan-list, or NULL if i is not a valid index.
+
+\f3\%pfvDisplayMngr::findChan\fP returns a handle to the first chan in Display Manager's
+chan-list whose name matches _name. If no chan's name matches, method returns NULL.
+
+.br
+
+\f3\%XML FILE CONFIGURATION\fP
+
+If a filename is passed on to pfvDisplayMngr constructor or through
+\f3\%parseFile\fP, it is expected to contain a single <display> tag, as shown below:
+
+.Ex
+.nf
+
+<?xml version="1.0" ?>
+<display> ... </display>
+.Ee
+.fi
+.na
+
+
+Note that in both cases the <display> tag is then parsed through
+\f3\%parseXml()\fP. The list of valid tags inside <display> is:
+
+.RS
+.TP 8
+\f3\%<pipe>\fP
+configures a hardware pipe, including pwins and channels. See man page for pfvDispPipe for details.
+.TP 8
+\f3\%<view>\fP
+sets up a pfDispView. See man page pfDispView for details.
+.RE
+
+.SH NOTES
+
+
+
+.SH SEE ALSO
+pfMultipipe,
+pfConfig,
+pfvXml,
+pfvDispPipe,
+pfvDispPWin,
+pfvDispChan,
+pfvViewer,
+pfvView,
+pfvWorld,
+pfvModule,
+pfvInputMngr

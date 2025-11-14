@@ -1,0 +1,37 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfuFindASDs" "3pf"
+.SH NAME
+.upperok
+.B pfuFindASDs
+\- 
+Collection of all pfASD nodes in the scene graph
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'void\ \ \ 'u
+#include <Performer/pfutil.h>
+.nf
+.fi
+.TP
+void
+\f3\%pfuFindASDs\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfList\ *ASDs);
+.in
+.ll
+.fi
+.SH DESCRIPTION
+
+
+\f3\%pfuFindASDs\fP finds all pfASD nodes in the scene graph rooted by
+\f2node\fP and store them in pfList \f2ASDs\fP.
+\f2ASDs\fP should be initialized before passing to this function.
+.SH NOTES
+
+The libpfutil source code, object code and documentation are provided
+as unsupported software.  Routines are subject to change in future
+releases.
+.SH SEE ALSO
+pfASD

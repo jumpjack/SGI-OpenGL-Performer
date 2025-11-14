@@ -1,0 +1,428 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfvmSnapshot" "3pf"
+.SH NAME
+.upperok
+.B pfvmSnapshot
+\- 
+Snapshot module for pfvViewer
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'\\ \ \ \ 'u
+#include <Performer/pfvm/pfvmSnapshot.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfvmSnapshot::pfvmSnapshot\fP();
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfvmSnapshot\fP is
+derived from the parent class \f3\%pfvModule\fP,
+so each of these member functions of
+class \f3\%pfvModule\fP
+are also directly usable with objects
+of class \f3\%pfvmSnapshot\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfvModule\fP.
+
+.PD 0
+.TP \w'virtual\ void\ \ \ 'u
+int
+\f3\%pfvModule::getScope\fP();
+.PD 0
+.TP
+int
+\f3\%pfvModule::getScopeIndex\fP();
+.PD 0
+.TP
+pfvObject*
+\f3\%pfvModule::getScopeTarget\fP();
+.PD 0
+.TP
+int
+\f3\%pfvModule::autoScope\fP(\ int*scopeIndex\ );
+.PD 0
+.TP
+void
+\f3\%pfvModule::bindCallback\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfvModule::unbindCallback\fP(int\ which);
+.PD 0
+.TP
+int
+\f3\%pfvModule::getCBMask\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preConfig\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postConfig\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::enterView\fP(pfvView*v);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::exitView\fP(pfvView*v);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::enterWorld\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::exitWorld\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::sync\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::frame\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preCull\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postCull\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preDraw\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postDraw\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::overlay\fP(pfvDispChan*chan);
+.PD 0
+.TP
+int
+\f3\%pfvModule::bindKeys\fP(char*keys);
+.PD 0
+.TP
+int
+\f3\%pfvModule::unbindKeys\fP(char*keys)
+.PD 0
+.TP
+char*
+\f3\%pfvModule::getEventMask\fP()
+.PD 0
+.TP
+void
+\f3\%pfvModule::setEventMask\fP(char*\ str);
+.PD 0
+.TP
+virtual int
+\f3\%pfvModule::handleEvent\fP(int\ evType,
+'in +2
+'ll -2
+char\ key);
+.in
+.ll
+.PD 0
+.TP
+uint64_t
+\f3\%pfvModule::getViewMask\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfvModule\fP is itself derived from
+the parent class \f3\%pfvobject\fP, objects
+of class \f3\%pfvmSnapshot\fP can also be used
+with these functions designed for
+objects of class \f3\%pfvobject\fP.
+
+.PD 0
+.TP \w'virtual\ int\ \ \ 'u
+virtual int
+\f3\%pfvObject::parseXml\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+virtual int
+\f3\%pfvObject::setXmlField\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+char*
+\f3\%pfvObject::getName\fP();
+.PD 0
+.TP
+void
+\f3\%pfvObject::setName\fP(char*_name);
+
+.PD
+.PP
+Since the class
+\f3\%pfvobject\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfvmSnapshot\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfvmSnapshot\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+
+pfvmSnapshot is a pfvViewer module that allows user to save screen captures
+in response to key presses.
+
+
+.Ex
+.nf
+
+========
+\f3\%XML tags\fP
+========
+.Ee
+.fi
+.na
+
+
+.Ex
+.nf
+
+    <module>
+        <class>pfvmSnapshot</class>
+        <data>
+            ...
+            parameters
+            ...
+        </data>
+    </module>
+.Ee
+.fi
+.na
+
+
+where \f3\%parameters\fP is one or more of the following:
+
+<BaseName>string</BaseName> where string is the basename of the file(s) to be
+written.  The default is "snap".
+
+<NumDigits>int</NumDigits> where int indicates the minimum number of digits
+that should make up the numerical part of filenames. The default value is 2,
+which when appended to the default basename, generates the following filenames:
+snap01.rgb, snap02.rgb ..., snap10.rgb etc.
+
+<SingleChan>bool</SingleChan> where bool is 1 or 0.  If it is 1, it means to
+only save a snapshot of the channel on which the key was pressed.  The
+default is 0 which will save a snapshot of the entire pipewindow over
+which the key was pressed.
+
+<SaveAlpha>bool</SaveAlpha> where bool is 1 or 0.  The default is 0, which
+means not to save alpha information.
+
+<key>string</key> where string is the key that will trigger the snapshot.
+See man page for pfvInputMngr::getKeyName() and pfvinput.h for a complete
+list of keys and associated strings. The default key is F12.
+
+Consecutive images will be saved with a filename of the format
+basename%d.rgb[a], where %d is the index of the saved image.
+
+.Ex
+.nf
+
+    <module>
+        <class>pfvmSnapshot</class>
+        <data>
+            <basename>snapshot</basename>
+            <singlechan>0</singlechan>
+            <savealpha>1</saveslpha>
+            <key>s</key>
+        </data>
+    </module>
+.Ee
+.fi
+.na
+
+
+.Ex
+.nf
+
+=======
+\f3\%Scoping\fP
+=======
+.Ee
+.fi
+.na
+
+A pfvmSnapshot module can be scoped globally, to a single view, or
+to a single world.
+
+If scoped globally, pfvmSnapshot module will respond to keypresses
+over all pipewindows, and save snapshots of whatever channel (or pwin)
+key was pressed over.
+
+If scoped to a view, pfvmSnapshot module will only respond to
+keypresses over channels belonging to its target view.
+
+If scoped to a world, pfvmSnapshot module will respond to keypresses
+over any view which is currently viewing module's target world.
+
+.SH NOTES
+
+The source code for the pfvmSnapshot Module is provided and can be
+found in /usr/share/Performer/src/pguide/libpfv/viewer/modules/pfvmSnapshot
+
+For examples of pfvViewer XML configuration files, look at the sample .pfv
+files in /usr/share/Performer/config.
+
+.SH SEE ALSO
+pfvModule,
+pfvViewer,
+pfvXml

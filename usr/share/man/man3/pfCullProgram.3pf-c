@@ -1,0 +1,766 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfCullProgram" "3pf"
+.SH NAME
+.upperok
+.B pfCullProgramResetPgm,
+.B pfCullProgramAddPgmOpcode,
+.B pfCullProgramAddPgmInstruction,
+.B pfCullProgramNumPolytopes,
+.B pfGetCullProgramNumPolytopes,
+.B pfCullProgramPolytope,
+.B pfGetCullProgramPolytope,
+.B pfCullProgramFlags,
+.B pfGetCullProgramFlags,
+.B pfCullProgramTestPolytope,
+.B pfCullProgramAddBinParent,
+.B pfCullProgramIsSubbinOf,
+.B pfCullProgramResetBinParents
+\- 
+Specifies a set of operations applied to each node and each
+pfGeoSet during cull traversal.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfPolytope*\ \ \ 'u
+#include <Performer/pf.h>
+.nf
+.fi
+.TP
+void
+\f3\%pfCullProgramResetPgm\fP(pfCullProgram*\ cullprogram);
+.nf
+.fi
+.TP
+void
+\f3\%pfCullProgramAddPgmOpcode\fP(pfCullProgram*\ cullprogram,
+'in +2
+'ll -2
+int\ opcode,
+int\ data);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCullProgramAddPgmInstruction\fP(pfCullProgram*\ cullprogram,
+'in +2
+'ll -2
+_pfCullPgInstruction\ instruction,
+int\ data);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCullProgramNumPolytopes\fP(pfCullProgram*\ cullprogram,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetCullProgramNumPolytopes\fP(pfCullProgram*\ cullprogram);
+.nf
+.fi
+.TP
+void
+\f3\%pfCullProgramPolytope\fP(pfCullProgram*\ cullprogram,
+'in +2
+'ll -2
+int\ index,
+pfPolytope\ *pol);
+.in
+.ll
+.nf
+.fi
+.TP
+pfPolytope*
+\f3\%pfGetCullProgramPolytope\fP(pfCullProgram*\ cullprogram,
+'in +2
+'ll -2
+int\ index);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCullProgramFlags\fP(pfCullProgram*\ cullprogram,
+'in +2
+'ll -2
+int\ which,
+int\ value);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetCullProgramFlags\fP(pfCullProgram*\ cullprogram,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfCullProgramTestPolytope\fP(pfCullProgram*\ cullprogram,
+'in +2
+'ll -2
+int\ index);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCullProgramAddBinParent\fP(pfCullProgram*\ cullprogram,
+'in +2
+'ll -2
+int\ bin);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfCullProgramIsSubbinOf\fP(pfCullProgram*\ cullprogram,
+'in +2
+'ll -2
+int\ bin);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCullProgramResetBinParents\fP(pfCullProgram*\ cullprogram);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfCullProgram\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfCullProgram\fP.
+Casting an object of class \f3\%pfCullProgram\fP
+to an object of class \f3\%pfObject\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfCullProgram\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH DESCRIPTION
+
+A pfCullProgram is a class that is used to set up a cull program,
+a sequence of instructions that are executed for each scene graph node
+and each pfGeoSet during the cull traversal.
+There can be two separate cull programs, one for nodes and one for pfGeoSets.
+The node cull program uses a set of polytopes. Based on the position
+of the node with respect to each polytope (inside, outside, intersects)
+it can determine whether the node is culled out (good for occlusion culling
+or small feature culling)
+or whether all pfGeoSets under this node are assigned to a specific bin.
+The pfGeoSet cull program also uses a set of polytopes
+and assigns each pfGeoSet to a different bin based on the position
+of the pfGeoSet with respect to each polytope or it culls out the pfGeoSet.
+The best use of cull programs is for occlusion culling, small feature culling,
+or in multi-pass rendering when in
+some passes only parts of the scene have to be rendered and being
+able to assign these part to a bin can reduce the rendering time.
+
+.br
+There is always a default pfCullProgram present on pfChannel.
+To access it, you can call
+\f3\%LcpfGetChanCullProgram\fP. Then
+you can set the program's instructions, the polytopes, and enable
+the cull program by setting flag \f3\%PFCULL_PROGRAM\fP using
+\f3\%pfChanTravMode\fP (see pfChannel for
+more details).
+
+Example:
+.Ex
+.nf
+
+pfCullProgram *cullPgm = pfGetChanCullProgram(channel);
+
+pfCullProgramResetPgm(cullPgm, PFCULLPG_GEOSET_PROGRAM);
+pfCullProgramAddPgmOpcode(cullPgm, opcode1, data1);
+ ...
+pfCullProgramAddPgmOpcode(cullPgm, opcodeN, dataN);
+
+pfCullProgramResetPgm(cullPgm, PFCULLPG_NODE_PROGRAM);
+pfCullProgramAddPgmOpcode(cullPgm, opcode1, data1);
+ ...
+pfCullProgramAddPgmOpcode(cullPgm, opcodeM, dataM);
+
+pfCullProgramNumPolytopes(cullPgm, 2);
+pfCullProgramPolytope(cullPgm, ptope1);
+pfCullProgramPolytope(cullPgm, ptope2);
+
+.Ee
+.fi
+.na
+
+
+You can define both node and pfGeoSet cull program at once by setting
+the flag in \f3\%pfCullProgramResetPgm\fP
+to PFCULLPG_GEOSET_PROGRAM | PFCULLPG_NODE_PROGRAM.
+
+.br
+
+POLYTOPES
+
+Cull program polytopes are standard pfPolytopes.
+They could be used to defined various areas: it could be some subset
+of a view frustum in which the geometry is drawn using different attributes,
+it could be a bounding box around some area of interest and so on.
+
+To initialize cull program polytopes, you set the number of polytopes that are
+used by cull programs using
+\f3\%pfCullProgramNumPolytopes\fP.
+Then create new pfPolytope in the shared arena and set it using
+\f3\%pfCullProgramPolytope\fP. The polytopes
+are indexed from 0.
+Polytopes are shared between the node and pfGeoSet cull program,
+even if they are different.
+
+
+To modify a polytope of certain index during the simulation, you get
+a pointer to the polytope using
+\f3\%pfGetCullProgramPolytope\fP,
+modify it, and then call
+\f3\%pfCullProgramPolytope\fP.
+
+
+.br
+
+PREDEFINED CULL PROGRAM INSTRUCTIONS
+
+A cull program is a set of instructions that operate on bins and
+defined polytopes. Instructions are defined in sequence. First, you
+reset the default program (which consists of return instruction only)
+using \f3\%pfCullProgramResetPpgm\fP
+and then specify each instruction by its opcode
+(\f3\%pfCullProgramAddPgmOpcode\fP)
+or directly by specifying a function
+(\f3\%pfCullProgramAddPgmInstruction\fP). Each instruction has
+associated an integer value, used as a parameter
+for the instruction.
+
+The cull program starts with the bin that is associated with the pfGeoSet
+and as it is executed it modifies it. The output is the new bin assignment.
+
+The following instructions can be specified by an opcode.
+.RS
+.TP 5
+\f3\%PFCULLPG_TEST_POLYTOPE n\fP
+Test bounding box of the pfGeoSet or bounding sphere of a pfNode
+against the polytope with index
+\f2n\fP. The result is one of \f3\%PFIS_FALSE\fP (all out), \f3\%PFIS_MAYBE\fP
+(possible intersection), \f3\%PFIS_MAYBE | PFIS_TRUE\fP (all in).
+
+.TP
+\f3\%PFCULLPG_TEST_IS_SUBBIN_OF b\fP
+Test whether the bin that has been determined up to this point is
+a subbin of bin \f2b\fP. The result is 1 or 0.
+Note that bin \f2b\fP is considered a subbin of itself.
+
+.TP
+\f3\%PFCULLPG_TEST_IS_TRANSPARENT\fP
+Test whether the pfGeoSet is transparent.
+The parameter is ignored. The result is 1 or 0.
+
+.TP
+\f3\%PFCULLPG_TEST_IS_LIGHT_POINT\fP
+Test whether the pfGeoSet belongs to a light point bin.
+The parameter is ignored. The result is 1 or 0.
+
+.TP
+\f3\%PFCULLPG_TEST_SMALLER_THAN\fP
+Test whether the screen size of a pfGeoSet or pfNode is below the
+given number of pixels. The result is 1 or 0.
+
+.TP
+\f3\%PFCULLPG_ASSIGN_BIN_MAYBE b\fP
+Assign bin \f2b\fP to the pfGeoSet if the result of the last polytope
+test was \f3\%PFIS_MAYBE\fP.
+
+.TP
+\f3\%PFCULLPG_ASSIGN_BIN_TRUE b\fP
+Assign bin \f2b\fP to the pfGeoSet if the result of the last binary
+test was 1.
+
+.TP
+\f3\%PFCULLPG_ASSIGN_BIN_ALL_IN b\fP
+Assign bin \f2b\fP to the pfGeoSet if the result of the last polytope
+test was  \f3\%PFIS_MAYBE | PFIS_TRUE\fP.
+
+.TP
+\f3\%PFCULLPG_ASSIGN_BIN_ALL_OUT b\fP
+Assign bin \f2b\fP to the pfGeoSet if the result of the last polytope
+test was  \f3\%PFIS_FALSE\fP.
+
+.TP
+\f3\%PFCULLPG_ASSIGN_BIN_FALSE b\fP
+Assign bin \f2b\fP to the pfGeoSet if the result of the last polytope
+test was 0.
+
+
+.TP
+\f3\%PFCULLPG_ASSIGN_BIN b\fP
+Assign bin \f2b\fP to the pfGeoSet.
+
+
+.TP
+\f3\%PFCULLPG_ADD_BIN_MAYBE b\fP
+Assign a subbin of bin \f2b\fP and the existing bin to the pfGeoSet
+if the result of the last polytope
+test was \f3\%PFIS_MAYBE\fP. If the existing bin is -1, the instruction
+operates as an assign instruction. If the subbin does not exist
+it is dynamically created.
+
+.TP
+\f3\%PFCULLPG_ADD_BIN_TRUE b\fP
+Assign a subbin of bin \f2b\fP and the existing bin to the pfGeoSet
+if the result of the last binary test was 1.
+
+.TP
+\f3\%PFCULLPG_ADD_BIN_ALL_IN b\fP
+Assign a subbin of bin \f2b\fP and the existing bin to the pfGeoSet
+if the result of the last polytope test was  \f3\%PFIS_MAYBE | PFIS_TRUE\fP.
+
+.TP
+\f3\%PFCULLPG_ADD_BIN_ALL_OUT b\fP
+Assign a subbin of bin \f2b\fP and the existing bin to the pfGeoSet
+if the result of the last polytope test was  \f3\%PFIS_FALSE\fP.
+
+.TP
+\f3\%PFCULLPG_ADD_BIN_FALSE b\fP
+Assign a subbin of bin \f2b\fP and the existing bin to the pfGeoSet
+if the result of the last polytope test was 0.
+
+
+.TP
+\f3\%PFCULLPG_ADD_BIN b\fP
+Assign a subbin of bin \f2b\fP and the existing bin to the pfGeoSet.
+
+
+.TP
+\f3\%PFCULLPG_JUMP_MAYBE c\fP
+Skip next \f2c\fP instructions if the result of the last polytope
+test was \f3\%PFIS_MAYBE\fP. If \f2c\fP is negative, go back \f2|c|-1\fP
+instructions.
+
+.TP
+\f3\%PFCULLPG_JUMP_TRUE c\fP
+Skip next \f2c\fP instructions if the result of the last binary test was 1.
+
+.TP
+\f3\%PFCULLPG_JUMP_ALL_IN c\fP
+Skip next \f2c\fP instructions
+if the result of the last polytope test was  \f3\%PFIS_MAYBE | PFIS_TRUE\fP.
+
+.TP
+\f3\%PFCULLPG_JUMP_ALL_OUT c\fP
+Skip next \f2c\fP instructions
+if the result of the last polytope test was  \f3\%PFIS_FALSE\fP.
+
+.TP
+\f3\%PFCULLPG_JUMP_FALSE c\fP
+Skip next \f2c\fP instructions
+if the result of the last polytope test was 0.
+
+
+.TP
+\f3\%PFCULLPG_JUMP c\fP
+Skip next \f2c\fP instructions.
+
+
+
+.TP
+\f3\%PFCULLPG_RETURN flags\fP
+Finish execution of the cull program. Each cull program has to be terminated
+by a return instruction. The parameter is a combination of the following
+binary flags:
+\f3\%PFCULLPG_CULL_ON_ALL_IN\fP, \f3\%PFCULLPG_CULL_ON_ALL_OUT\fP,
+\f3\%PFCULLPG_CULL_ON_MAYBE\fP,
+\f3\%PFCULLPG_CULL_ON_TRUE\fP, \f3\%PFCULLPG_CULL_ON_FALSE\fP,
+\f3\%PFCULLPG_CULL\fP,
+\f3\%PFCULLPG_TEST_TRANSPARENCY\fP, \f3\%PFCULLPG_DONT_TEST_TRANSPARENCY\fP,
+\f3\%PFCULLPG_TEST_LPOINTS\fP, and \f3\%PFCULLPG_DONT_TEST_LPOINTS\fP.
+
+The first six flags determine whether the node or the pfGeoSet is culled
+out, optionally based on the result of the last polytope test.
+In that case any bin assignment made by the cull program is ignored.
+
+The last four flags control whether an additional test for the pfGeoSet being
+transparent or being a light point is performed.
+These flags have effect only on the pfGeoSet cull program. If the pfGeoSet
+is transparent or is a light point, the pfGeoSet is assigned
+a subbin of the transparent bin or the light point bin and the bin
+resulting from the cull program.
+
+If initially the pfGeoSet
+has no bin assigned to it, both the transparency and light point tests
+are performed (to follow the operation of a regular cull traversal).
+If those tests are not needed the two DONT_TEST flags can be used.
+If the pfGeoSet has initially assigned a bin, the tests are not performed
+unless the binary flags specify so.
+
+If you need to perform any of these two tests earlier, for example,
+to differentiate bin assignment based on transparency, you can use
+instructions \f3\%PFCULLPG_TEST_IS_TRANSPARENT\fP and
+\f3\%PFCULLPG_TEST_IS_LIGHT_POINT\fP.
+
+.RE
+
+It is not recommended to use instructions that modify bin assignment
+in a node cull program.
+
+.br
+
+USER-DEFINED CULL PROGRAM INSTRUCTIONS
+
+The user may provide his/her own instructions. The instruction has to
+be a function, that takes two parameters, a pointer to pfCullProgram and
+and an integer value (the instruction parameter). The instruction has
+to return a value by which the instruction counter is increased - 1 for
+all instructions except jump instructions. Actually, it is possible
+to write whole cull programs as a single user-defined instruction.
+
+There are two variables user-defined instruction can access
+during the execution of a cull program and there are several
+useful methods they may use. The variables are:
+.RS
+.TP 5
+\f3\%currentResult\fP
+stores the result of the last polytope test or a binary test.
+
+.TP
+\f3\%bbox\fP
+pfGeoSet's bounding box (not applicable in node cull programs).
+
+.TP
+\f3\%bsphere\fP
+nodes's bounding sphere (not applicable in geoset cull programs).
+.RE
+
+There are four methods that can be used in instructions:
+.RS
+.TP
+\f3\%pfCullProgramTestPolytope(pgm,n)\fP
+Test polytope \f2n\fP using the pfGeoSet's bounding box \f3\%bbox\fP
+or node's bounding sphere.
+It is recommended to use this function rather than doing the test
+directly because the result is often already known by testing the nodes above
+the current pfGeoSet or node and the test can be avoided.
+
+.TP
+\f3\%pfCullProgramAddBinParent(pgm,b)\fP
+The cull program keeps the list of parents that identify the current bin
+(to avoid creating many subbins that may not be needed). This
+function adds a new parent \f2b\fP, which could be also a subbin.
+
+.TP
+\f3\%pfCullProgramIsSubbinOf(pgm,b)\fP
+Tests whether the current bin is a subbin of bin \f2b\fP.
+
+.TP
+\f3\%pfCullProgramResetBinParents(pgm)\fP
+This method resets the list of parents of the current bin.
+.RE
+
+For example, the predefined instruction \f3\%PFCULLPG_ASSIGN_BIN_MAYBE\fP
+can be implemented as:
+
+.Ex
+.nf
+
+int MyAssignBinMaybe(pfCullProgram *pgm, int data)
+{
+    if(pgm->currentResult & PFIS_MAYBE) {
+        pfCullProgramResetBinParents(pgm);
+        pfCullProgramAddBinParent(pgm, data);
+    }
+    return 1;
+}
+.Ee
+.fi
+.na
+
+
+.br
+
+CULL TRAVERSAL
+
+To reduce the amount of testing performed for each pfGeoSet, each node
+of the tree is tested against all cull program polytopes (only when
+cull programs are enabled). If the test is conclusive, that is the
+bounding sphere of the node is inside or outside of a polytope,
+children of the node are not tested against the given polytope.
+It is recommended to use the node cull program only to determine culling
+and assign bins only at the pfGeoSet level using the pfGeoSet cull program.
+
+If culling to the view frustum is enabled (flag \f3\%PFCULL_VIEW\fP set in
+\f3\%pfChanTravMode\fP - see pfChannel for
+more details) it is done before the cull program is executed. In this case
+pfGeoSets that are not intersecting view frustum are culled out and
+cull program is not executed for them.
+
+A sample code illustrating the use of cull programs can be found
+in /usr/share/Performer/src/pguide/libpf/C++: cullPgmSimple,
+cullPgmMultipass.
+
+.br
+
+\f3\%OCCLUSION CULLING USING CULL PROGRAMS\fP
+
+In order to use cull programs for occlusion culling you have to
+choose the occluders in the scene, for example walls in a room
+or the walls of the nearest buildings in a city. Then you have to
+create a polytope around the occluder. If it is a rectangle one
+face for the rectangle and 4 faces for edges - 4 planes each
+defined by the edge and the eye. You have to update the polytope
+or polytopes every time the eye or the occluder moves.
+
+You can find and example of occlusion culling in
+/usr/share/Performer/src/pguide/libpf/C++/occlusionCull.C.
+The sample program also includes a function that for a polygon defined
+by 4 vertices creates a polytope that can be used by a cull program
+to perform occlusion culling.
+
+At present the polytopes have to be convex. Consequently, in case
+two occluders are touching but their common shape is concave they
+have to be defined as two polytopes. In that case the geometry that
+is occluded by both occluders and that spans their common boundary is
+not culled out. To avoid that problem, you can define a convex polytope
+that contains both shapes (a convex hull) and then define convex
+cut areas that are not part of the occluders. This way you can also add
+holes in occluders. As long as you start with a convex polytope, you
+can subtract as many convex polytopes as you need.
+
+The cull program then looks like:
+.Ex
+.nf
+
+
+PFCULLPG_TEST_POLYTOPE, 0 // convex hull
+PFCULLPG_JUMP_ALL_IN, 1
+PFCULLPG_RETURN, 0        // no cull
+
+PFCULLPG_TEST_POLYTOPE, 1 // first cutout area
+PFCULLPG_JUMP_ALL_OUT, 1
+PFCULLPG_RETURN, 0        // no cull
+
+...
+
+PFCULLPG_TEST_POLYTOPE, N // n-th cutout area
+PFCULLPG_JUMP_ALL_OUT, 1
+PFCULLPG_RETURN, 0        // no cull
+
+PFCULLPG_RETURN, PFCULLPG_CULL
+.Ee
+.fi
+.na
+
+
+See /usr/share/Performer/src/pguide/libpf/C++/occlusionCullConcave.C
+for an example.
+
+.br
+
+
+\f3\%SMALL FEATURE CULLING USING CULL PROGRAMS\fP
+
+Since cull programs have access to bounding spheres of nodes and
+bounding boxes of geosets they can be used for small feature
+culling. In small feature culling geometry that is smaller
+(in screen space) than a given number of pixels is culled out.
+
+A cull program that performs a small feature culling looks
+as follows:
+
+.Ex
+.nf
+
+PFCULLPG_TEST_SMALLER_THAN, 1.5 // smaller than 1.5 pixels
+PFCULLPG_RETURN, PFCULLPG_CULL_ON_TRUE
+.Ee
+.fi
+.na
+
+
+Do not forget to specify this program both for nodes and geosets.
+You can find and example of small feature culling in
+/usr/share/Performer/src/pguide/libpf/C++/cullSmallFeature.C.
+
+.br
+
+.SH SEE ALSO
+pfObject,
+pfChannel

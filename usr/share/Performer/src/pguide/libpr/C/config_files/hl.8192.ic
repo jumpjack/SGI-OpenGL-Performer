@@ -1,0 +1,15 @@
+ic_version1.0
+#
+# Now you can put comments in
+#
+# setenv DATAFILES <directory path to data>
+#
+ext_format PFTEX_PACK_8
+int_format PFTEX_RGB_8
+img_format PFTEX_RGB
+virt_size 8192	8192	1
+cache_size 4	4	1
+valid_region 512	512	1
+tile_size 512	512	1
+tile_base $(PFCLIPDATA)hl
+default_tile 8192.c000.r000.raw888

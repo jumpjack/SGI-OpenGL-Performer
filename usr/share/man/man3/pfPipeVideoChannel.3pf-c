@@ -1,0 +1,1046 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfPipeVideoChannel" "3pf"
+.SH NAME
+.upperok
+.B pfNewPVChan,
+.B pfGetPVChanClassType,
+.B pfPVChanAreaScale,
+.B pfPVChanCallig,
+.B pfPVChanDVRMode,
+.B pfPVChanFullRect,
+.B pfPVChanId,
+.B pfGetPVChanLoad,
+.B pfPVChanMaxDecScale,
+.B pfPVChanMaxIncScale,
+.B pfPVChanMaxScale,
+.B pfPVChanMinDecScale,
+.B pfPVChanMinIncScale,
+.B pfPVChanMinScale,
+.B pfPVChanMode,
+.B pfPVChanOutputOrigin,
+.B pfPVChanOutputSize,
+.B pfPVChanScale,
+.B pfPVChanStress,
+.B pfPVChanStressFilter,
+.B pfPVChanWSWindow,
+.B pfGetPVChanAreaScale,
+.B pfGetPVChanId,
+.B pfGetPVChanCallig,
+.B pfGetPVChanDVRMode,
+.B pfGetPVChanInfo,
+.B pfGetPVChanMaxDecScale,
+.B pfGetPVChanMaxIncScale,
+.B pfGetPVChanMaxScale,
+.B pfGetPVChanMinDecScale,
+.B pfGetPVChanMinDeltas,
+.B pfGetPVChanMinIncScale,
+.B pfGetPVChanMinScale,
+.B pfGetPVChanMode,
+.B pfGetPVChanOrigin,
+.B pfGetPVChanOutputOrigin,
+.B pfGetPVChanOutputSize,
+.B pfGetPVChanPipe,
+.B pfGetPVChanPWin,
+.B pfGetPVChanPWinIndex,
+.B pfGetPVChanScale,
+.B pfGetPVChanSize,
+.B pfGetPVChanScreen,
+.B pfGetPVChanStress,
+.B pfGetPVChanStressFilter,
+.B pfGetPVChanWSWindow,
+.B pfApplyPVChan,
+.B pfBindPVChan,
+.B pfSelectPVChan,
+.B pfUnbindPVChan,
+.B pfIsPVChanBound,
+.B pfIsPVChanActive
+\- 
+Multiprocessed video channel hookup for pfPipes, pfWindows, and pfChannels
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfPipeVideoC\ \ \ 'u
+#include <Performer/pr.h>
+.nf
+.fi
+.TP
+pfPipeVideoChannel *
+\f3\%pfNewPVChan\fP(pfPipe\ *pipe);
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfGetPVChanClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfPVChanAreaScale\fP(pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+float\ s);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPVChanCallig\fP(pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+pfCalligraphic*\ callig);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPVChanDVRMode\fP(pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPVChanFullRect\fP(pfPipeVideoChannel*\ pvchan);
+.nf
+.fi
+.TP
+void
+\f3\%pfPVChanId\fP(pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+int\ index);
+.in
+.ll
+.nf
+.fi
+.TP
+float
+\f3\%pfGetPVChanLoad\fP(const\ pfPipeVideoChannel*\ pvchan);
+.nf
+.fi
+.TP
+void
+\f3\%pfPVChanMaxDecScale\fP(pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+float\ xs,
+float\ ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPVChanMaxIncScale\fP(pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+float\ xs,
+float\ ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPVChanMaxScale\fP(pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+float\ xs,
+float\ ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPVChanMinDecScale\fP(pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+float\ xs,
+float\ ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPVChanMinIncScale\fP(pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+float\ xs,
+float\ ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPVChanMinScale\fP(pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+float\ xs,
+float\ ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPVChanMode\fP(pfPipeVideoChannel*\ _pvchan,
+'in +2
+'ll -2
+int\ _mode,
+int\ _val);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPVChanOutputOrigin\fP(pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+int\ xo,
+int\ yo);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPVChanOutputSize\fP(pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+int\ xs,
+int\ ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPVChanScale\fP(pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+float\ xs,
+float\ ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPVChanStress\fP(pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+float\ stress);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPVChanStressFilter\fP(pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+float\ frac,
+float\ low,
+float\ high,
+float\ pipeLoadScale,
+float\ stressScale,
+float\ max);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPVChanWSWindow\fP(pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+pfWSWindow\ wsWin);
+.in
+.ll
+.nf
+.fi
+.TP
+float
+\f3\%pfGetPVChanAreaScale\fP(pfPipeVideoChannel*\ pvchan);
+.nf
+.fi
+.TP
+int
+\f3\%pfGetPVChanId\fP(pfPipeVideoChannel*\ pvchan);
+.nf
+.fi
+.TP
+pfCalligraphic*
+\f3\%pfGetPVChanCallig\fP(const\ pfPipeVideoChannel*pvchan);
+.nf
+.fi
+.TP
+float
+\f3\%pfGetPVChanDVRMode\fP(pfPipeVideoChannel*\ pvchan);
+.nf
+.fi
+.TP
+pfWSVideoChannelInfo
+\f3\%pfGetPVChanInfo\fP(pfPipeVideoChannel*\ pvchan);
+.nf
+.fi
+.TP
+void
+\f3\%pfGetPVChanMaxDecScale\fP(const\ pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+float\ *xs,
+float\ *ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetPVChanMaxIncScale\fP(const\ pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+float\ *xs,
+float\ *ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetPVChanMaxScale\fP(const\ pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+float\ *xs,
+float\ *ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetPVChanMinDecScale\fP(const\ pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+float\ *xs,
+float\ *ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetPVChanMinDeltas\fP(pfPipeVideoChannel*\ _pvchan,
+'in +2
+'ll -2
+int\ *dx,
+int\ *dy);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetPVChanMinIncScale\fP(const\ pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+float\ *xs,
+float\ *ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetPVChanMinScale\fP(const\ pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+float\ *xs,
+float\ *ys);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetPVChanMode\fP(pfPipeVideoChannel*\ _pvchan,
+'in +2
+'ll -2
+int\ _mode);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetPVChanOrigin\fP(pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+int\ *xo,
+int\ *yo);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetPVChanOutputOrigin\fP(const\ pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+int\ *xo,
+int\ *yo);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetPVChanOutputSize\fP(const\ pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+int\ *xs,
+int\ *ys);
+.in
+.ll
+.nf
+.fi
+.TP
+pfPipe *
+\f3\%pfGetPVChanPipe\fP(pfPipeVideoChannel*\ pvchan);
+.nf
+.fi
+.TP
+pfPipeWindow *
+\f3\%pfGetPVChanPWin\fP(pfPipeVideoChannel*\ pvchan);
+.nf
+.fi
+.TP
+int
+\f3\%pfGetPVChanPWinIndex\fP(pfPipeVideoChannel*\ pvchan);
+.nf
+.fi
+.TP
+void
+\f3\%pfGetPVChanScale\fP(const\ pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+float\ *xs,
+float\ *ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetPVChanSize\fP(pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+int\ *xs,
+int\ *ys);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetPVChanScreen\fP(const\ pfPipeVideoChannel*\ pvchan);
+.nf
+.fi
+.TP
+float
+\f3\%pfGetPVChanStress\fP(const\ pfPipeVideoChannel*\ pvchan);
+.nf
+.fi
+.TP
+void
+\f3\%pfGetPVChanStressFilter\fP(const\ pfPipeVideoChannel*\ pvchan,
+'in +2
+'ll -2
+float\ *frac,
+float\ *low,
+float\ *high,
+float\ *pipeLoadScale,
+float\ *stressScale,
+float\ *max);
+.in
+.ll
+.nf
+.fi
+.TP
+pfWSWindow
+\f3\%pfGetPVChanWSWindow\fP(const\ pfPipeVideoChannel*\ pvchan);
+.nf
+.fi
+.TP
+void
+\f3\%pfApplyPVChan\fP(pfPipeVideoChannel*\ pvchan);
+.nf
+.fi
+.TP
+void
+\f3\%pfBindPVChan\fP(pfPipeVideoChannel*\ pvchan);
+.nf
+.fi
+.TP
+void
+\f3\%pfSelectPVChan\fP(pfPipeVideoChannel*\ _pvchan);
+.nf
+.fi
+.TP
+void
+\f3\%pfUnbindPVChan\fP(pfPipeVideoChannel*\ pvchan);
+.nf
+.fi
+.TP
+int
+\f3\%pfIsPVChanBound\fP(const\ pfPipeVideoChannel*\ pvchan);
+.nf
+.fi
+.TP
+int
+\f3\%pfIsPVChanActive\fP(const\ pfPipeVideoChannel*\ pvchan);
+.fi
+
+.Ex
+.nf
+
+/* typedef of X-based Performer Types */
+typedef XSGIvcChannelInfo         *pfWSVideoChannelInfo;
+.Ee
+.fi
+.na
+
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfPipeVideoChannel\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfPipeVideoChannel\fP.
+Casting an object of class \f3\%pfPipeVideoChannel\fP
+to an object of class \f3\%pfObject\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfPipeVideoChannel\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH PARAMETERS
+.TP \w'pvchan\ \ 'u
+\f2pvchan\fP
+identifies a pfPipeVideoChannel
+.SH DESCRIPTION
+
+The \f3\%pfPipeVideoChannel\fP capability is used to direct the output of
+pfChannels to different video outputs. A pfPipeVideoChannel is created
+from a pfPipe and can only be used to manage video channels on the graphics
+pipeline managed by the parent pfPipe. pfPipeVideoChannels are attached
+to pfPipeWindows that cover their output area.  A pfPipeVideoChannel belongs
+to one pfPipeWindow at a time and a pfPipeWindow may manage multiple
+pfPipeVideoChannels.
+
+pfPipeVideoChannels are similar to pfVideoChannels but are tracked/maintained by
+libpf and are used by libpf to direct final rendering output of pfChannels
+within a pfPipeWindow.
+Because of their similarity, many of the pfPipeVideoChannel routines are
+identical to pfVideoChannel routines accept for the fact that the
+pfPVChan<*> routines
+operate on a pfPipeVideoChannel and the pfVChan<*> routines operate on a
+pfVideoChannels.  These corresponding routines are listed in the table below
+and their functionality is documented in the pfVideoChannels man page.
+
+.ne 34
+.TS
+center tab($);
+C | C
+L | L .
+pfPipeVideoChannel routine$pfVideoChannels routine
+_
+pfPVChanAreaScale$pfVChanAreaScale
+pfPVChanFullRect$pfVChanFullRect
+pfPVChanId$pfVChanId
+pfPVChanMinScale$pfVChanMinScale
+pfPVChanMaxScale$pfVChanMaxScale
+pfPVChanOutputOrigin$pfVChanOutputOrigin
+pfPVChanOutputSize$pfVChanOutputSize
+pfPVChanScale$pfVChanScale
+pfPVChanWSWindow$pfVChanWSWindow
+pfGetPVChanAreaScale$pfGetVChanAreaScale
+pfGetPVChanId$pfGetVChanId
+pfGetPVChanMaxScale$pfGetVChanMaxScale
+pfGetPVChanMinDeltas$pfGetVChanMinDeltas
+pfGetPVChanMinScale$pfGetVChanMinScale
+pfGetPVChanMode$pfGetVChanMode
+pfGetPVChanOrigin$pfGetVChanOrigin
+pfGetPVChanOutputOrigin$pfGetVChanOutputOrigin
+pfGetPVChanOutputSize$pfGetVChanOutputSize
+pfGetPVChanScale$pfGetVChanScale
+pfGetPVChanSize$pfGetVChanSize
+pfGetPVChanScreen$pfGetVChanScreen
+pfGetPVChanScreenOutputOrigin$pfGetVChanScreenOutputOrigin
+pfGetPVChanInfo$pfGetPVChanInfo
+pfGetPVChanWSWindow$pfGetVChanWSWindow
+pfApplyPVChan$pfApplyVChan
+pfBindPVChan$pfBindVChan
+pfUnbindPVChan$pfUnbindVChan
+pfIsPVChanBound$pfIsVChanBound
+pfIsPVChanActive$pfIsVChanActive
+pfPVChanMode$pfVChanMode
+pfSelectPVChan$pfSelectVChan
+.TE
+
+
+\f3\%pfNewPVChan\fP creates and returns a handle to a pfPipeVideoChannel.
+pfPipeVideoChannels are always allocated from shared memory.
+
+\f3\%pfGetPVChanClassType\fP returns
+the \f3\%pfType\fP* for the class \f3\%pfPipeVideoChannel\fP.
+The \f3\%pfType\fP* returned
+by \f3\%pfGetPVChanClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking \f3\%pfGetType\fP on any instance of class
+\f3\%pfPipeVideoChannel\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use \f3\%pfIsOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+\f3\%pfPVChanId\fP selects the hardware output
+video channel for the pfPipeVideoChannel to use.
+The output video channel of a pfPipeVideoChannel can be queried
+with \f3\%pfGetPVChanId\fP.
+Care should be taken with hard-coding this number because these numbers
+are not guaranteed to start at 0 or be sequential and have different meanings
+on different hardware platforms.  pfPipeWindows by default will assign
+their pfPipeVideoChannels to available hardware video channels.
+Note that a video channel Id is relative to a screen and information about
+a video channel cannot be known until the screen is known, either by having
+it set explicitly on the parent pfPipe with \f3\%pfPipeScreen\fP
+or pfPipeWindow  with  \f3\%pfPWinScreen\fP
+or having the pfPipeWindow opened and thus the screen being set implicitly.
+
+\f3\%pfPVChanMode\fP sets a given mode to
+\f2val\fP where \f2mode\fP may be one of the following:
+.RS
+.TP
+\f3\%PFVCHAN_SYNC\fP
+sets the video boundary upon which changes to the video channel origin and
+size should take effect: \f3\%PFVCHAN_SYNC_SWAP\fP for swapbuffers (the default)
+and \f3\%PFVCHAN_SYNC_FIELD\fP for a field, or vertical retrace, boundary.
+For resizing for load management, the default swapbuffers boundary is
+usually appropriate. Allowing changes to the origin and size take
+effect on the following field boundary allows the panning of video output
+from the visible color buffer asynchronous to drawing and so should be used
+in conjunction with the \f3\%PFVCHAN_AUTO_APPLY\fP mode and doing a
+\f3\%pfSelectVChan\fP on the pfPipeVideoChannel.
+.TP
+\f3\%PFVCHAN_AUTO_APPLY\fP
+accepts a boolean value indicating if changes to \f2pvchan\fP should be
+applied automatically, as opposed to waiting for
+an explicit call to \f3\%pfApplyVChan\fP.  The changes
+are not applied by the set routines because those routines may
+be called from an asynchronous process.
+On InfiniteReality changes to the video channel
+must be applied by the draw process so these
+are applied automatically by the DRAW process. The
+\f3\%pfSelectPVChan\fP for
+\f2pvchan\fP is done automatically by its pfPipe.  Only one
+pfPipeVideoChannel can be actively \f3\%PFVCHAN_AUTO_APPLY\fP at
+a time for a single pfPipe.
+.RE
+\f3\%pfGetPVChanMode\fP will return the
+value of the specified \f2mode\fP for \f2pvchan\fP.
+
+\f3\%pfPVChanDVRMode\fP sets the dynamic
+video resizing mode to that specified by \f2mode\fP which may be one of:
+.RS
+.TP
+\f3\%PFPVC_DVR_OFF\fP
+to disable dynamic video resizing, the default.
+.TP
+\f3\%PFPVC_DVR_MANUAL\fP
+to allow the manual specification of video channel resizing through
+routines like
+\f3\%pfPVChanOutputSize\fP,
+\f3\%pfPVChanAreaScale\fP, and
+\f3\%pfPVChanScale\fP.
+.TP
+\f3\%PFPVC_DVR_AUTO\fP
+allows the automatic dynamic resizing of video channels based
+on the current load and stress filter of the pfPipeVideoChannel.
+Dynamic resizing of pfPipeVideoChannel will only be done when
+a stress filter has been specified with
+\f3\%pfPVChanStressFilter\fP
+that includes a non-zero stress scale value.
+.RE
+
+\f3\%pfPVChanMaxDecScale\fP
+sets the maximum X and Y decrement scaling that can happen in a single
+step of automatic dynamic video resizing. A scale value of (-1) removes
+the upper bound on decremental scales and is the default.
+
+\f3\%pfPVChanMaxIncScale\fP
+sets the maximum X and Y increment scaling that can happen in a single
+step of automatic dynamic video resizing. A scale value of (-1) removes
+the upper bound on incremental scales and is the default.
+
+\f3\%pfPVChanMinDecScale\fP
+sets the minimum X and Y decrement scaling that can happen in a single
+step of automatic dynamic video resizing.  The default value is 0.0.
+
+\f3\%pfPVChanMinIncScale\fP
+sets the minimum X and Y increment scaling that can happen in a single
+step of automatic dynamic video resizing.  The default value is 0.0.
+
+\f3\%pfPVChanStress\fP
+sets the stress of the pfPipeVideoChannel for the current frame.
+This call should be made in the application process after
+pfSync and before pfFrame to affect the next immediate draw process frame.
+
+\f3\%pfPVChanStressFilter\fP
+sets the parameters for computing stress, when not explicitly set for
+the current frame by \f3\%pfPVChanStress\fP,
+for \f2pvchan\fP.
+\f2frac\fP is the fraction of a frame period
+\f2pvchan\fP is expected to take
+to render.  \f2frac\fP should be 1.0 if only a single pfPipeVideoChannel is drawn
+on a pfPipe and should be > 0.0 and < 1.0 when using multiple active
+pfPipeVideoChannels.  \f2frac\fP allows the application to apportion rendering
+time amongst multiple video channels so that a channel rendering complex
+scenes may be allocated more time than a channel rendering simple ones.
+\f3\%pfGetPVChanStressFilter\fP
+returns the stress filter parameters for
+\f2pvchan\fP.
+If \f2stressScale\fP is non-zero, stress is computed for the pfPipeVideoChannel
+every frame.
+\f2low\fP and \f2high\fP define a hysteresis band for system load.  When
+load is >= \f2low\fP and <= \f2high\fP, stress is held constant.  When load
+is < \f2low\fP or > \f2high\fP, OpenGL Performer will reduce or increase stress
+respectively by dynamically resizing the output area of the pfPipeVideoChannel
+until load stabilizes within the hysteresis band.  \f2low\fP
+should be <= \f2high\fP and they both should be positive.  If \f2pipeLoadScale\fP
+is non-zero, the load of the pfPipe of the pfPipeVideoChannel will be
+considered in computing stress.
+pfPipeVideoChannel stress is computed using the following algorithm:
+.Ex
+.nf
+
+    pfPipeVideoChannel *pvchan;
+    ......
+    float vcLoad = pfGetPVChanLoad(pvchan);
+    float pipeLoad = pfGetPipeLoad(pvchan);
+    float stressLevel = pfGetPVChanStress(pvchan);
+    float areaScale;
+
+    /* consider pipe load for stress */
+    if (pipeLoad > vcLoad)
+	vcLoad += pipeLoadScale*(pipeLoad - vcLoad);
+    else if (pipeLoad < vcLoad)
+	vcLoad -= pipeLoadScale*(vcLoad - pipeLoad);
+
+
+    /* scale by frac of proper draw time relative to 1 sec. */
+    if (vcLoad > 0.0f)
+    {
+	if ((vcLoad <= lowLoad) || (vcLoad >= highLoad))
+	{
+	    scale = (1.0f / vcLoad);
+	    if ((stressLevel > 0.0f) && (stressLevel != 1.0f))
+		scale *= (1.0f / (stressLevel * stressLevel));
+	    areaScale = scale * pfGetPVChanAreaScale(pvchan);
+	}
+	else
+	{
+	    stressLevel = 1.0f;
+	    return;
+	}
+    }
+    else
+	areaScale = 1.0f;
+
+    pfPVChanAreaScale(pvchan, areaScale);
+.Ee
+.fi
+.na
+
+The resulting computed scale value is then compared against the
+limits on minimum and maximum overall scale values for the pfPipeVideoChannel,
+as well as the limits on minimum and maximum incremental and
+decremental scaling steps permitted in a single step.
+
+\f3\%pfGetPVChanLoad\fP
+will return the last computed load for
+\f2pvchan\fP.  The
+load value is defined as time * frameRate / \f2frac\fP, where time is
+the sum of the rendering times of the pfChannels drawing to the
+pfPipeVideoChannel.
+
+\f3\%pfGetPVChanMaxDecScale\fP
+returns the X and Y upper bounds on scaling decrements for
+\f2pvchan\fP in \f2x\fP and \f2y\fP.
+
+\f3\%pfGetPVChanMaxIncScale\fP
+returns the X and Y upper bounds on scaling increments for
+\f2pvchan\fP in \f2x\fP and \f2y\fP.
+
+\f3\%pfGetPVChanMinDecScale\fP
+returns the X and Y lower bounds on scaling decrements for
+\f2pvchan\fP in \f2x\fP and \f2y\fP.
+
+\f3\%pfGetPVChanMinIncScale\fP
+returns the X and Y lower bounds on scaling increments for
+\f2pvchan\fP in \f2x\fP and \f2y\fP.
+
+\f3\%pfGetPVChanPipe\fP returns the parent pfPipe of
+\f2pvchan\fP.
+\f3\%pfGetPVChanPWin\fP returns the
+pfPipeWindow of \f2pvchan\fP.
+\f3\%pfGetPVChanPWinIndex\fP can be used to get the position
+of a channel in its pfPipeWindow list.  A return value of (-1) indicates that the
+pfPipeVideoChannel is not assigned to a pfPipeWindow.
+pfPipeVideoChannels can be added or moved
+to other pfPipeWindows via list style API on pfPipeWindows. See the
+\f3\%pfPWinAddPVChan\fP, \f3\%pfPWinPVChan\fP, and \f3\%pfPWinRemovePVChan\fP man pages
+for more information.
+
+Example 1: How to set up a pfChannel, pfPipeVideoChannel, and pfPipeWindow
+.Ex
+.nf
+
+    pfPipe *pipe = pfGetPipe(0);
+    pfChannel *chan = pfNewChan(pipe);
+    pfPipeWindow *pwin = pfNewPWin(pipe);
+    pfPipeVideoChannel pvchan = pfNewPVChan(pipe);
+    int index;
+
+    /* select the screen of interest  - can be done here or implicitly through
+     * the pfPipeWindow but no pfPipeVideoChannel queries can be done until the
+     * screen is known
+     */
+    pfPipeScreen(pipe, 0);
+    /* select output video channel; default is to find first active */
+    pfPVChanId(pvchan, 0);
+    /* assign the pfPipeVideoChannel to the pfPipeWindow */
+    index = pfPWinAddPVChan(pwin, pvchan);
+    /* assign the pfChannel to the video channel via its pfPipeWindow */
+    pfChanPWinPVChanIndex(chan, index);
+.Ee
+.fi
+.na
+
+
+\f3\%pfSelectPVChan\fP makes \f2pvchan\fP
+the current pfPipeVideoChannel in the process to have \f3\%PFVCHAN_AUTO_APPLY\fP
+changes applied in the current process. This is done automatically in the DRAW
+process for pfPipeVideoChannels that have \f3\%PFVCHAN_AUTO_APPLY\fP enabled.
+The pfVideoChannel contained withint the pfPipeVideoChannel will be
+selected. \f3\%pfGetCurVChan\fP will return a pointer to the current
+pfVideoChannel.
+
+\f3\%pfApplyPVChan\fP will cause outstanding
+changes to \f2pvchan\fP to be immediately applied to the selected
+hardware video channel.  On InfiniteReality, changes to the video output origin
+and size should be done in the DRAW process and so OpenGL Performer automatically
+does an apply, if necessary, automatically at
+the start of the frame.  The changes will then effect the video scan-out
+of that immediate frame.  Changes made in the APP process between \f3\%pfSync\fP and
+\f3\%pfFrame\fP will affect the next immediate DRAW process.
+
+\f3\%pfPVChanCallig\fP let you set the \f2callig\fP
+to use for calligraphic lights points. \f3\%pfGetPVChanCallig\fP
+returns the pfCalligraphic in use. Please see the CALLIGRAPHIC section of pfChannel
+for more information.
+
+.SH NOTES
+
+
+pfPipeVideoChannel functionality is not currently supported under Linux.
+
+An XSGIvc video channel may only be bound to a single window at a time on the system.
+Only  a single pfPipeVideoChannel may bind a hardware video channel.
+
+On InfiniteReality, changes to video channel origin and size require an active graphics
+context and so should be made in the DRAW to avoid a graphics context change which
+can be expensive.
+
+See the sample program /usr/share/Performer/src/pguide/libpr/C/queryvchan.c
+for an example of how to query general video channel attributes.
+See the sample program /usr/share/Performer/src/pguide/libpf/C/pvchan.c for
+an example of basic pfPipeVideoChannel setup.
+See the sample program /usr/share/Performer/src/pguide/libpr/C/vchan.c for
+a basic resizing example using pfVideoChannels.
+
+.SH SEE ALSO
+pfDelete,
+pfGetNumScreenVChans,
+pfNewChan,
+pfGetPipe,
+pfNewPWin,
+pfNewVChan,
+XSGIvc,
+glXSGIvcQueryChannelInfo,
+glXBindChannelToWindowSGIX.

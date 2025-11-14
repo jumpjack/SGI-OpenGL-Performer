@@ -1,0 +1,374 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfTopo" "3pf"
+.SH NAME
+.upperok
+.B pfTopo
+\- 
+Topology information of surfaces
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType\ *\ \ \ 'u
+#include <Performer/pf/pfTopo.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfTopo::pfTopo\fP();
+.nf
+.fi
+.TP
+static pfType *
+\f3\%pfTopo::getClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfTopo::setDistanceTol\fP(pfReal\ tol,
+'in +2
+'ll -2
+pfLengthUnits\ u);
+.in
+.ll
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfTopo::getDistanceTol\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfTopo::setSurface\fP(int\ i,
+'in +2
+'ll -2
+pfParaSurface\ *sur);
+.in
+.ll
+.nf
+.fi
+.TP
+pfParaSurface*
+\f3\%pfTopo::getSurface\fP(int\ i);
+.nf
+.fi
+.TP
+int
+\f3\%pfTopo::getSurfaceCount\fP();
+.nf
+.fi
+.TP
+pfBoundary*
+\f3\%pfTopo::getBoundary\fP(int\ i);
+.nf
+.fi
+.TP
+int
+\f3\%pfTopo::getBoundaryCount\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfTopo::getSolidCount\fP();
+.nf
+.fi
+.TP
+pfSolid*
+\f3\%pfTopo::getSolid\fP(int\ i);
+.nf
+.fi
+.TP
+int
+\f3\%pfTopo::addSolid\fP(pfSolid\ *solid);
+.nf
+.fi
+.TP
+int
+\f3\%pfTopo::addBoundary\fP(pfBoundary\ *bnd);
+.nf
+.fi
+.TP
+int
+\f3\%pfTopo::buildTopology\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfTopo::buildSolids\fP();
+.nf
+.fi
+.TP
+static pfTopo*
+\f3\%pfTopo::getGlobalTopo\fP(int\ n);
+.nf
+.fi
+.TP
+static int
+\f3\%pfTopo::getNumTopos\fP();
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfTopo\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfTopo\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfTopo\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+pfTopo holds the topology information of the surfaces. The basic
+topology information consists of the shared boundaries of any two
+surfaces. Such connectivity information can be used to avoid cracks
+at tessellation time, to find the shells (a set of connected surfaces)
+of a model, to allow better mesh optimizations because the meshes
+are larger when there are no cracks between adjacent surfaces.
+
+This class provides functions \f3\%pfTopo::buildTopology\fP
+and the utility function \f3\%pfdTopoBuildTopologyTraverse\fP
+to compute the connectivity information for any given set of surfaces
+(stored in \f3\%surface\fP).
+
+Another way  to invoke topology computation is through the tessellator.
+(See \f3\%pfTessellateAction\fP).
+
+If the connectivity information is already known and you don't
+want to invoke topology computation, you may choose
+to construct the topology yourself using the member function
+\f3\%pfTopo::addBoundary\fP.
+
+\f3\%new\fP(arena) allocates a pfTopo from the specified memory arena,
+or from the process heap if \f2arena\fP is NULL.  \f3\%new\fP allocates a
+pfTopo from the default memory arena (see \f3\%pfGetSharedArena\fP).
+Like other pfObjects, pfTopos cannot be created statically,
+automatically on the stack or in arrays.  pfTopos should be deleted
+with \f3\%pfDelete\fP rather than the delete operator.
+
+\f3\%pfTopo::getClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfTopo\fP. the \f3\%pfType\fP* returned
+by \f3\%pfTopo::getClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking the
+virtual function \f3\%getType\fP on any instance of class
+\f3\%pfTopo\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use  the member
+function \f3\%isOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+\f3\%pfTopo::setDistanceTol\fP sets the tolerance
+for determining wheter curves overlap or not at topology construction,
+and the member \f3\%units\fP which is the measure unit in the object space.
+
+\f3\%pfTopo::getDistanceTol\fP returns the tolerance
+which is used for determining whether curves overlap or not at topology
+construction and which can be set by \f3\%pfTopo::setDistanceTol\fP.
+
+\f3\%pfTopo::getSurface\fP returns the i'th element
+of the \f3\%surface\fP array.
+
+\f3\%pfTopo::getSurfaceCount\fP returns the
+number of surfaces.
+
+\f3\%pfTopo::getBoundary\fP returns the i'th
+element of the \f3\%boudary\fP list.
+
+\f3\%pfTopo::getBoundaryCount\fP returns
+the number of boundaries.
+
+\f3\%pfTopo::getSolidCount\fP returns the
+number of solids (see \f3\%pfTopo::buildSolids\fP.)
+
+\f3\%pfTopo::getSolid\fP returns the i'th solid (see
+\f3\%pfTopo::buildSolids\fP.)
+
+\f3\%pfTopo::addSollid\fP returns the index of
+solid in topo if successful and -1 otherwise.
+
+\f3\%pfTopo::addSurface\fP adds a surface onto
+the \f3\%surface\fP list. Returns 0 if \f3\%sur\fP was already in the list.
+
+\f3\%pfTopo::addBoundary\fP adds a boundary onto
+the \f3\%boundary\fP list.
+
+\f3\%pfTopo::buildTopology\fP
+Given a list of surfaces (\f3\%surface\fP), computes the
+shared boundaries and junctions of these surfaces. The
+shared boundaries are put into \f3\%boundary\fP, and
+the junctions are put into \f3\%junction\fP.
+
+The previously existing boundaries and junctions, if any, are deleted.
+In the current implementation, the junctions, which can be
+computed from the boundaries, are not computed.
+Also notice that the cache space for samplePoints is
+deallocated at the end of this function.
+
+It assumes that the surfaces have been added to the topology data structure
+(\f3\%pfTopo::addSurface\fP) by the user.
+If the surface list is empty, the method  prints a warning message and returns.
+
+\f3\%pfTopo::buildSolids\fP
+Creates solids (\f3\%pfSolid\fP) from the list of all surfaces
+in this topology, and return the number of solids that have been created. Each
+solid is a list of connected surfaces.
+These solids can be accessed using \f3\%pfTopo::getSolidCount\fP
+and \f3\%pfTopo::getSolid\fP.
+
+\f3\%pfGetTopoGlobalTopopfTopo::getGlobalTopo\fP returns
+a pointer to the n'th \f3\%pfTopo\fP in the global topology list.
+
+\f3\%pfGetTopoNumTopospfTopo::getNumTopos\fP returns the
+number of \f3\%pfTopo\fPs stored in the global topology list.
+
+.SH SEE ALSO
+pfSolid,
+pfBoundary,
+pfJunction,
+pfTessellateAction,
+pfTessParaSurfaceAction,
+pfdTopoBuildTopologyTraverse

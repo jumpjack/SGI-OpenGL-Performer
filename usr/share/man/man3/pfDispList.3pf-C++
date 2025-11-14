@@ -1,0 +1,589 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfDispList" "3pf"
+.SH NAME
+.upperok
+.B pfDispList,
+.B pfDrawGLObj,
+.B pfGetCurDList
+\- 
+Create and control a display list
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType\ *\ \ \ 'u
+#include <Performer/pr/pfDispList.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfDispList::pfDispList\fP(int\ type,
+'in +2
+'ll -2
+int\ size)
+.in
+.ll
+.nf
+.fi
+.TP
+static pfType *
+\f3\%pfDispList::getClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfDispList::open\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfDispList::reset\fP(void);
+.nf
+.fi
+.TP
+static void
+\f3\%pfDispList::close\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfDispList::getSize\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfDispList::getDListType\fP(void);
+.nf
+.fi
+.TP
+static void
+\f3\%pfDispList::addCmd\fP(int\ cmd);
+.nf
+.fi
+.TP
+int
+\f3\%pfDispList::append\fP(const\ pfDispList\ *src);
+.nf
+.fi
+.TP
+static void
+\f3\%pfDispList::callback\fP(pfDListFuncType\ callback,
+'in +2
+'ll -2
+int\ nbytes,
+void\ *data);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfDispList::draw\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfDispList::compile\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfDispList::preprocess\fP(int\ flag);
+.nf
+.fi
+.TP
+void
+\f3\%pfDispList::setMode\fP(int\ mode,
+'in +2
+'ll -2
+int\ value);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfDispList::getMode\fP(int\ mode);
+.nf
+.fi
+.TP
+void
+\f3\%pfDrawGLObj\fP(GLOBJECT\ obj);
+.nf
+.fi
+.TP
+pfDispList *
+\f3\%pfGetCurDList\fP(void);
+.fi
+
+.Ex
+.nf
+
+typedef void (*pfDListFuncType)(void *data);
+.Ee
+.fi
+.na
+
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfDispList\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfDispList\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+void\ *arena);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfDispList\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+A pfDispList is a reusable display list that captures certain libpr
+commands.
+\f3\%new\fP(arena) allocates a pfDispList from the specified memory arena,
+or from the process heap if \f2arena\fP is NULL.  \f3\%new\fP allocates a
+pfDispList from the default memory arena (see \f3\%pfGetSharedArena\fP).
+Like other pfObjects, pfDispLists cannot be created statically,
+automatically on the stack or in arrays.  The arguments to the
+constructor specify the type and size of the display list.
+pfDispLists should be deleted with \f3\%pfDelete\fP rather than the delete
+operator.
+
+\f2type\fP is a symbolic token that specifies a type of pfDispList and
+is either \f3\%PFDL_FLAT\fP or \f3\%PFDL_RING\fP.  A \f3\%PFDL_FLAT\fP display
+list is a linear list of commands and data while a \f3\%PFDL_RING\fP is
+configured as a ring buffer (FIFO).  A ring buffer is provided for
+multiprocessed paired producer and consumer applications where the
+producer writes to the buffer while the consumer simultaneously reads
+from, and draws the buffer.  OpenGL Performer automatically ensures ring
+buffer consistency by providing synchronization and mutual exclusion
+to processes on ring buffer full or empty conditions.
+\f3\%pfDispList::getDListType\fP returns the type
+of a pfDispList.
+
+\f3\%pfDispList::getClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfDispList\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfDispList::getClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking the
+virtual function \f3\%getType\fP on any instance of class
+\f3\%pfDispList\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use  the member
+function \f3\%isOfType\fPto test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+The \f2size\fP argument to \f3\%new pfDispList\fP gives a hint in words about how
+much storage the pfDispList will require.  If more storage is required,
+OpenGL Performer will automatically grow the pfDispList by \f2size\fP words
+at a time.  \f2arena\fP specifies the malloc arena out of which the
+pfDispList is allocated or NULL for allocation off the heap.
+\f3\%pfDispList::getSize\fP returns the size of \f2dlist\fP that was requested by
+\f3\%new pfDispList\fP, not its current size.
+
+\f3\%pfDispList::open\fP opens the pfDispList for appending and puts the calling
+process into display list mode.  When in display list mode,
+display-listable \f3\%libpr\fP commands are recorded in the currently active display
+list rather than being executed immediately.  libpr commands that may
+be recorded in a pfDispList say so in their respective man pages.  Only
+one pfDispList may be open at a time.  \f3\%pfGetCurDList\fP returns the
+currently active display list or \f3\%NULL\fP if the calling process is in
+immediate mode.
+
+The currently active pfDispList is a global value but is stored in the
+PRDA process header so that \f2share\fP \f2group\fP \f2processes\fP (see
+\f3\%sproc\fP) need not share the same currently active pfDispList.
+
+The contents of one pfDispList may be appended to a second pfDispList
+with the function
+\f3\%pfDispList::append\fP.
+All pfDispList elements in \f2src\fP are appended to the pfDispList
+on which the append method is invoked.
+
+Each pfDispList maintains head and tail pointers that indicate where
+in the list commands are to be appended and evaluated respectively.
+Commands entered into the display list are appended after the head
+pointer and increment the head pointer appropriately.  Commands drawn
+by \f3\%pfDispList::draw\fP increment the tail pointer but do not remove
+commands from the list.  In the \f3\%PFDL_RING\fP case, OpenGL Performer
+ensures that the tail pointer does not overrun the head pointer and
+vice versa by spinning processes.
+
+Both head and tail pointers are reset to the beginning of the
+pfDispList by
+the \f3\%pfDispList::reset\fP member function
+so that any additions to the current
+pfDispList will overwrite previously entered commands.  The tail
+pointers of flat lists are automatically reset by \f3\%pfDispList::draw\fP when
+the tail pointer reaches the head pointer so that the pfDispList may be
+rendered again from the beginning.
+
+The member function \f3\%pfDispList::close\fP 'closes' the active
+pfDispList and returns the application to immediate mode.
+
+For \f3\%PFDL_FLAT\fP display lists, \f3\%pfDispList::draw\fP
+traverses the pfDispList
+from the tail to the head pointer, and then resets the tail pointer to
+the beginning of the pfDispList.  If the pfDispList is
+a \f3\%PFDL_RING\fP, \f3\%pfDispList::draw\fP will
+continually draw the display list, returning
+control to the application only on \f3\%PFDL_END_OF_FRAME\fP or
+\f3\%PFDL_RETURN\fP commands (see \f3\%pfDispList::addCmd\fP).
+After returning, a subsequent call to
+the member function \f3\%pfDispList::draw\fP
+will restart drawing from the
+previous position in the list.
+
+The \f3\%pfDispList::draw\fP member function interprets the commands and
+data in the pfDispList and executes libpr state routines that in turn
+execute graphics library commands that send command tokens down the
+graphics pipeline.  \f3\%pfDispList::draw\fP is itself a display-listable
+command provided that pfDispList object is not the currently active pfDispList.
+The return value is the end of frame, \f3\%PFDL_END_OF_FRAME\fP,
+forced return \f3\%PFDL_RETURN\fP, or end of list \f3\%PFDL_END_OF_LIST\fP token
+will be returned or else -1 if an error
+is encountered.  If the current pfDispList mode is \f3\%PFDL_MODE_COMPILE_GL\fP,
+the \f3\%PFDL_END_OF_LIST\fP token will be returned.
+
+\f3\%pfDispList::compile\fP will compile a pfDispList into
+a GL display list. The return value is that from
+\f3\%pfDispList::draw\fP and will be -1 if an error is
+encountered.
+Note that user callback functions in pfDispLists are only exectued upon display
+list creation.
+
+\f3\%pfDispList::setMode\fP sets the specified \f2mode\fP to the
+given value.  The supported mode is \f3\%PFDL_MODE_COMPILE_GL\fP and when set
+to 1, this causes the associated GL display list to be drawn when
+\f3\%pfDispList::draw\fP is called and a new GL display
+list will be auto-created if one does not exist or of the current
+display list is dirty. By default, \f3\%PFDL_MODE_COMPILE_GL\fP is false.
+User callback functions in pfDispLists are only exectued upon display list
+creation.
+\f3\%pfDispList::getMode\fP returns the current
+value of \f2mode\fP.
+
+The following example draws a pfGeoSet into a pfDispList and then
+subsequently draws the pfDispList:
+.Ex
+.nf
+
+/* Open DList and append GSet */
+dlist->open();
+pfEnable(PFEN_WIREFRAME);
+gset->draw();
+
+/* Close DList and return to immediate mode */
+pfDispList::close();
+
+/* Draw 'gset' in wireframe */
+dlist->draw();
+.Ee
+.fi
+.na
+
+\f3\%pfDispList::callback\fP allows custom rendering in the middle of a display
+list by putting a function callback and data in the current display
+list.  Up to 64 bytes of user-data may be copied into the display
+list.  \f2nbytes\fP specifies the length of data that \f2data\fP
+references.  When a callback token is encountered while drawing a
+display list, the function \f2callback\fP will be called with a pointer
+to the user data that is cached in the display list.  A callback may
+call \f3\%pfPushState\fP upon entering and \f3\%pfPopState\fP when leaving to
+ensure that any state changes made in the callback will be not
+inherited by subsequent geometry.
+
+\f3\%pfDispList::addCmd\fP adds \f2cmd\fP to the currently active display list.
+\f2cmd\fP is one of the following symbolic tokens, both of which return
+control to the application but indicate different situations.
+.RS
+\f3\%PFDL_RETURN\fP
+.br
+\f3\%PFDL_END_OF_FRAME\fP
+.RE
+
+\f3\%pfDrawGLObj\fP will directly draw the graphics library display list object
+identified by \f2obj\fP (\f3\%glCallList\fP in OpenGL) if there is no active
+pfDispList. If there is an open pfDispList, then \f3\%pfDrawGLObj\fP will simply
+add the identifier and command to the active pfDispList.
+
+OpenGL Performer optimizes pfDispList's when they are being built by
+eliminating redundant mode changes and by unwinding pfGeoStates into
+their component parts.  As a result, modifications to objects after they
+are placed in a pfDispList may be ignored by the pfDispList.  To be safe,
+do not modify any objects that were placed in one or more pfDispLists.
+
+Here is an example of this phenomenon:
+.Ex
+.nf
+
+/* Attach gstate0 to gset */
+gset->setGState(gstate0);
+
+/* Open dlist as current pfDispList */
+dlist->open();
+gset->draw();
+
+/* Return to immediate mode */
+pfDispList::close();
+
+/* Attach gstate1 to gset */
+gset->setGState(gstate1);
+
+/*
+ * dlist will use gstate0 and not be aware that gset was modified to
+ * use gstate1.
+ */
+dlist->draw();
+.Ee
+.fi
+.na
+
+.RE
+
+.SS Preprocessing a Display List
+
+The following routines are useful in \f3\%libpr\fP-only applications; \f3\%libpf\fP
+applications do not need to call these routines.  Preprocessing of the light
+point display list is automatically managed by the \f3\%libpf\fP Light Point
+process (see \f3\%pfConfig\fP).
+
+\f3\%pfDispList::preprocess\fP is used to
+preprocess a display list in order to
+accelerate it's handling in the draw process.  This call must be
+encapsulated between the open and close of another pfDispList.
+It is just like drawing a pfDispList into another one.
+
+The \f2flag\fP is a bit field that indicates which preprocessing is to be
+done. Currently only \f3\%PFDL_PREPROCESS_LPSTATE\fP (which computes the
+appearance of each light point) is defined. See \f3\%pfLPointState\fP and
+\f3\%pfCalligraphic\fP for further information.
+
+Preprocessing makes sense only if it is done in a separate process, so
+that these computations can be done while the Draw Process is drawing
+other display lists. Typically, the Draw Process will draw the polygons
+of the scene while the Preprocessing process is performing the light
+point computations. This is what the Light Point Process does in libpf.
+
+Given that \f2lpointDrawDList\fP is an empty RING Display List, and that
+\f2lpointPreprocessDList\fP is a FLAT Display List that contains all the
+pfGeoset that have to be preprocessed, the typical code for the Light
+Point Process is:
+.Ex
+.nf
+
+// select the pfCalligraphic to render with (optional)
+pfSelectCalligraphic(calligraphic);
+
+// set the performer View Matrix
+pfViewMat(viewMat);
+// can be obtain from invMat.invertOrthoN(viewMat);
+// and also not mandatory. Will be computed from viewMat if not given
+pfInvViewMat(invViewMat);
+// needed to compute true projected pixel size
+pfNearPixDist(nearPixDist);
+// can use getGLProjMat from a Frustum to get this matrix
+pfProjMat(projMat);
+// Open the Draw RING Display List
+lpointDrawDList->open();
+// preprocess the LPoint FLAT Display List
+lpointPreprocessDList->preprocess(PFDL_PREPROCESS_LPSTATE);
+// Post an end of frame token in the ring Dlist
+pfDispList::addCmd(PFDL_END_OF_FRAME);
+// Close the Draw RING Display List
+pfDispList::close();
+.Ee
+.fi
+.na
+
+
+Note that pfSelectCalligraphic, pfViewMat, pfInvViewMat, pfNearPixDist
+and pfProjMat are all Display List-able, and should not go in the
+lpointDrawDList, as they are needed to configure the preprocessing.
+
+Also, processing of pfLPointState requires that the \f3\%pfModelMat()\fP
+matrix are stored in the lpointPreprocessDList each time the model
+matrix changes before drawing a pfGeoSet. This is done automatically
+by the Culler in a \f3\%libpf\fP application.
+
+So, the Draw Process simply looks like this:
+.Ex
+.nf
+
+// do usual Channel settings
+// including pfPixScale if using DVR
+pfPixScale(scale);
+// draw the polygons
+polygonDList->draw();
+// draw the light point Draw Ring DLIST
+lpointDrawDList->draw();
+//  will exit at the EndOfFrame token
+// whatever
+// then swapbuffer
+.Ee
+.fi
+.na
+
+
+Note that in the case of calligraphic light points it is mandatory
+that the lpoints are the last geometric elements sent to the graphic
+pipe.
+.SH SEE ALSO
+pfCalligraphic,
+pfDelete,
+pfGeoState,
+pfLPointState,
+pfObject,
+pfState,
+callobj,
+sproc

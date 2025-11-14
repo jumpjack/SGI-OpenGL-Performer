@@ -1,0 +1,125 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "gopt" "3pf"
+.SH NAME
+.upperok
+.B pfdLoadFile_gopt
+\- 
+Pseudoloader for generating optimized Performer scene graphs
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfNode*\ \ \ 'u
+pfNode*
+\f3\%pfdLoadFile_gopt\fP(const\ char\ *fileName);
+.fi
+.SH DESCRIPTION
+
+
+\f3\%pfdLoadFile_gopt\fP loads a database file and performs several key
+optimizations which may improve performance of the scene graph.  The
+fileName is specified in one of two formats:
+
+\f3\%file.ext.<parameters>.gopt\fP
+.br
+In this format, parameters is a comma separated list of keywords or
+keyword=value pairs.  The following are legal keywords:
+
+.RS
+\f3\%aggressive\fP
+.br
+\f3\%conservative\fP
+.br
+\f3\%indexedtris\fP
+.br
+\f3\%merge\fP
+.br
+\f3\%nomerge\fP
+.br
+\f3\%staticswitches\fP
+.br
+\f3\%staticlods\fP
+.br
+\f3\%staticsequences\fP
+.br
+\f3\%strip\fP
+.br
+\f3\%unstrip\fP
+.br
+\f3\%join\fP
+.br
+\f3\%nojoin\fP
+.br
+\f3\%cachereuse\fP
+.br
+\f3\%reducedegens\fP
+.br
+\f3\%noreorder\fP
+.br
+\f3\%breakup\fP
+.br
+\f3\%nobreakup\fP
+.br
+\f3\%spatialize\fP
+.br
+\f3\%nospatialize\fP
+.br
+\f3\%geoset\fP
+.br
+\f3\%geoarray\fP
+.br
+\f3\%indexed\fP
+.br
+\f3\%unindexed\fP
+.RE
+
+Each of these keywords enables or disables a related operation or mode
+of the pfdOptimizeGraph pipeline, which consists of \f3\%pfdMergeGraph\fP,
+\f3\%pfdStripGraph\fP, and finally \f3\%pfdSpatializeGraph\fP.  For example,
+including the \f3\%merge\fP keyword adds the \f3\%PFD_MERGE_GEOSETS\fP flag to all
+operations, while including the \f3\%nomerge\fP keyword removes the
+\f3\%PFD_MERGE_GEOSETS\fP flag from all operations.  The \f3\%strip\fP and
+\f3\%unstrip\fP keywords similarily, with the first forcing restripping of all
+primitive types (\f3\%PFD_STRIP_UNSTRIPPED_PRIMITIVES\fP and
+\f3\%PFD_STRIP_STRIPPED_PRIMITIVES\fP are both passed in as flags, and
+\f3\%PFD_UNSTRIP_STRIPPED_PRIMITIVES\fP is not passed), while the second forces the
+opposite behavior.
+
+.RS
+\f3\%cachelength=\fP<int>
+.br
+\f3\%octree=\fP<int>
+.br
+\f3\%striplength=\fP<int>
+.RE
+
+These parameters must have an integer value following the equals sign,
+and will set the related values of the functions to the specified value.
+For more information about all the keywords and their functionality,
+see \f3\%pfdOptimizeGraph\fP.
+
+If at least one parameter is specified, then there is no default
+operations by the optimizer except those explicitly enabled.  That is,
+if the \f2fileName\fP is foo.pfb.cachereuse.gopt, then the optimize
+pipeline will not join triangle strips, breakup geosets, or spatialize
+the graph.  Additionally, since some keywords have opposing behavior,
+the order they are specified matters.  For example, if the file is
+foo.pfb.indexed,unindexed.gopt, then the resulting geometry will be
+non-indexed.
+
+\f3\%file.ext.gopt\fP
+.br
+If this format is specified, then the optimizer uses a default
+operation mode, which consists of aggressive optimization, but with
+no breakup, and with output to indexed geoarrays.  This is equivalent to
+file.ext.aggressive,nobreakup,geoarray.gopt.
+
+.SH NOTES
+
+The libpfdb source code, object code and documentation are provided
+as unsupported software.  Routines are subject to change in future
+releases.
+
+.SH SEE ALSO
+pfdLoadFile(3pf),
+pfdOptimizeGraph

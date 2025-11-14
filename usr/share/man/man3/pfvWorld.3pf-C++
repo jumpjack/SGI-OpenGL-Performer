@@ -1,0 +1,87 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfvWorld" "3pf"
+.SH NAME
+.upperok
+.B pfvWorld
+\- 
+Configure one or more scenes (Worlds) for pfvViewer Applications
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfvView*\ \ \ 'u
+#include <Performer/pfv/pfvViewer.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfvWorld::pfvWorld\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfvWorld::getNumViews\fP();
+.nf
+.fi
+.TP
+pfvView*
+\f3\%pfvWorld::getView\fP(int\ i=0);
+.nf
+.fi
+.TP
+pfScene*
+\f3\%pfvWorld::getScene\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfvWorld::addNode\fP(pfNode*node);
+.nf
+.fi
+.TP
+uint64_t
+\f3\%pfvWorld::getViewMask\fP();
+.fi
+.SH DESCRIPTION
+
+
+The pfvWorld class is used to represent the contents of a scene in
+a pfvViewer application. In addition to having an associated pfScene,
+a pfvWorld will manage a list of scoped pfvModules.
+
+A pfvWorld object cannot be created through its constructor (which is
+private). Instead, a pfvWorld must be created through the
+pfvViewer::createWorld method.
+
+During the course of an application a pfvWorld may be viewed by a
+number of views, and possibly by more than one view simoultaneously.
+
+\f3\%pfvWorld::getNumViews()\fP will return the number of views currently
+viewing world. Note that this number is not updated immediately after
+a call to \f3\%pfvView::setTargetWorld()\fP, but will be updated at the end
+of the current frame, when pfvViewer carries out actual switching (see
+man page for pfvView).
+
+\f3\%pfvWorld::getView\fP returns the ith view in world's view-list, if i is
+a valid index, or NULL otherwise.
+
+\f3\%pfvWorld::getScene()\fP returns a pointer to the pfScene object associated
+to a pfvWorld. Since pfScene object is created by pfvViewer::config, this
+method returns NULL if called before modules' POSTCONFIG callbacks are called.
+
+\f3\%pfvWorld::addNode()\fP adds node to pfScene associated with world.
+This method must be called after pfConfig() has been called (by viewer),
+ie no sooner than modules' POSTCONFIG  callbacks.
+
+\f3\%pfvWorld::getViewMask()\fP returns a 64-bit mask indicating  which views
+are currently viewing this world.
+The bit corresponding to any pfvView v is given by 1<<(v->getIndex()).
+
+.SH NOTES
+
+
+
+.SH SEE ALSO
+pfvViewer,
+pfvView,
+pfScene

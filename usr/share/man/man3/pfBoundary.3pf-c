@@ -1,0 +1,294 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfBoundary" "3pf"
+.SH NAME
+.upperok
+.B pfNewBoundary,
+.B pfGetBoundaryClassType,
+.B pfBoundaryAddEdge,
+.B pfGetBoundarySurface,
+.B pfBoundarySurface
+\- 
+Winged boundary
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfBoundary\ *\ \ \ 'u
+#include <Performer/pf.h>
+.nf
+.fi
+.TP
+pfBoundary *
+\f3\%pfNewBoundary\fP(void\ *arena);
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfGetBoundaryClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfBoundaryAddEdge\fP(pfBoundary\ *b,
+'in +2
+'ll -2
+int\ i,
+pfParaSurface\ *sur,
+int\ trimLoop,
+int\ trimCurve);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetBoundarySurface\fP(pfBoundary\ *b,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfBoundarySurface\fP(pfBoundary\ *b,
+'in +2
+'ll -2
+int\ i,
+int\ surfaceId);
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfBoundary\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfBoundary\fP.
+Casting an object of class \f3\%pfBoundary\fP
+to an object of class \f3\%pfObject\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfBoundary\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH DESCRIPTION
+
+pfBoundary defines a trim curve in UV space. It can be either a
+discrete or continuous curve. For the purpose of topology
+construction (\f3\%pfBoundary\fP), an edge contains an index to the
+boundary list in the class \f3\%pfBoundary\fP.
+
+\f3\%pfNewBoundary\fP creates and returns a handle to a pfBoundary.  \f2arena\fP
+specifies a malloc arena out of which the pfBoundary is allocated or
+\f3\%NULL\fP for allocation off the process heap.  pfBoundarys can be
+deleted with \f3\%pfDelete\fP.
+
+\f3\%pfGetBoundaryClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfBoundary\fP. the \f3\%pfType\fP* returned
+by \f3\%pfGetBoundaryClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking \f3\%pfGetType\fP on any instance of class
+\f3\%pfBoundary\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use \f3\%pfIsOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+\f3\%pfGetBoundaryBoundary\fP returns the boundary
+id of the boundary associated with this edge.
+
+\f3\%pfGetBoundaryBoundaryDir\fP returns the
+boundary direction set in \f3\%pfBoundaryBoundaryDir\fP.
+
+\f3\%pfGetBoundaryContCurve\fP returns a pointer to the
+continuous 2D curve representing this edge. Returns NULL if the edge is
+not represented by a continous curve.
+
+\f3\%pfGetBoundaryDisCurve\fP returns a pointer to the
+discrete 2D curve representing this edge. Returns NULL if the edge is
+not represented by a discrete curve.
+
+\f3\%pfBoundaryContCurve\fP sets the continuous
+curve to be \f2c\fP. It also references \f2c\fP.
+
+\f3\%pfBoundaryDisCurve\fP sets the discrete
+curve to be \f2d\fP. It also references \f2d\fP.
+
+\f3\%pfGetBoundaryBoundary\fP returns the boundary
+id of the boundary associated with this edge.
+
+\f3\%pfBoundaryBoundary\fP sets the boundary id.
+
+\f3\%pfBoundaryBoundaryDir\fP when the value is -1,
+it indicates that if we evaluate (3D space) this trim curve from beginT to
+endT, the XYZ points are in the reverse order of the 'xyzBoundary' in the
+corresponding boundary. When the value is 1, if indicates that the order
+is the same.
+
+\f3\%pfGetBoundaryBoundaryDir\fP returns the
+boundary direction set in \f3\%pfBoundaryBoundaryDir\fP.
+
+.SH SEE ALSO
+pfTopo,
+pfCurve2d,
+pfDisCurve2d,
+pfDisCurve3d,
+pfParaSurface

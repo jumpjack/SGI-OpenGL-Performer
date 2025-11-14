@@ -1,0 +1,491 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfGeode" "3pf"
+.SH NAME
+.upperok
+.B pfGeode
+\- 
+Create, modify, and query a geometry node.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType\ *\ \ \ 'u
+#include <Performer/pf/pfGeode.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfGeode::pfGeode\fP();
+.nf
+.fi
+.TP
+static pfType *
+\f3\%pfGeode::getClassType\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfGeode::addGSet\fP(pfGeoSet*\ gset);
+.nf
+.fi
+.TP
+int
+\f3\%pfGeode::removeGSet\fP(pfGeoSet*\ gset);
+.nf
+.fi
+.TP
+int
+\f3\%pfGeode::insertGSet\fP(int\ index,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGeode::replaceGSet\fP(pfGeoSet*\ old,
+'in +2
+'ll -2
+pfGeoSet*\ new);
+.in
+.ll
+.nf
+.fi
+.TP
+pfGeoSet *
+\f3\%pfGeode::getGSet\fP(int\ index);
+.nf
+.fi
+.TP
+int
+\f3\%pfGeode::getNumGSets\fP(void);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfGeode\fP is
+derived from the parent class \f3\%pfNode\fP,
+so each of these member functions of
+class \f3\%pfNode\fP
+are also directly usable with objects
+of class \f3\%pfGeode\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfNode\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfGroup *
+\f3\%pfNode::getParent\fP(int\ i);
+.PD 0
+.TP
+int
+\f3\%pfNode::getNumParents\fP(void);
+.PD 0
+.TP
+void
+\f3\%pfNode::setBound\fP(pfSphere\ *bsph,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::getBound\fP(pfSphere\ *bsph);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::clone\fP(int\ mode);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::bufferClone\fP(int\ mode,
+'in +2
+'ll -2
+pfBuffer\ *buf);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::flatten\fP(int\ mode);
+.PD 0
+.TP
+int
+\f3\%pfNode::setName\fP(const\ char\ *name);
+.PD 0
+.TP
+const char *
+\f3\%pfNode::getName\fP(void);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::find\fP(const\ char\ *pathName,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::lookup\fP(const\ char\ *name,
+'in +2
+'ll -2
+pfType*\ type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::isect\fP(pfSegSet\ *segSet,
+'in +2
+'ll -2
+pfHit\ **hits[]);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravMask\fP(int\ which,
+'in +2
+'ll -2
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.PD 0
+.TP
+uint
+\f3\%pfNode::getTravMask\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravFuncs\fP(int\ which,
+'in +2
+'ll -2
+pfNodeTravFuncType\ pre,
+pfNodeTravFuncType\ post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::getTravFuncs\fP(int\ which,
+'in +2
+'ll -2
+pfNodeTravFuncType\ *pre,
+pfNodeTravFuncType\ *post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravData\fP(int\ which,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfNode::getTravData\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravMode\fP(int\ which,
+'in +2
+'ll -2
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::getTravMode\fP(int\ which,
+'in +2
+'ll -2
+int\ mode)\ const;
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfNode\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfGeode\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfGeode\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH PARAMETERS
+.TP \w'geode\ \ 'u
+\f2geode\fP
+identifies a pfGeode.
+.SH DESCRIPTION
+
+The name "pfGeode" is short for Geometry Node.  A pfGeode is a leaf
+node in the OpenGL Performer scene graph hierarchy and is derived from
+pfNode so it can use pfNode API.  A pfGeode is simply a list of
+pfGeoSets which it draws and intersects with.  A pfGeode is the
+smallest cullable unit unless \f3\%PFCULL_GSET\fP is set by
+\f3\%pfChannel::setTravMode\fP in which case OpenGL Performer will cull individual
+pfGeoSets within pfGeodes.
+
+The bounding volume of a pfGeode is that which surrounds all its
+pfGeoSets.  Unless the bounding volume is considered static (see
+\f3\%pfNode::setBound\fP), OpenGL Performer will compute a new volume when the
+list of pfGeoSets is modified by \f3\%pfGeode::addGSet\fP, \f3\%pfGeode::removeGSet\fP,
+\f3\%pfGeode::insertGSet\fP or \f3\%pfGeode::replaceGSet\fP.  If the bounding box of a child
+pfGeoSet changes, call \f3\%pfNode::setBound\fP to tell OpenGL Performer to
+update the bounding volume of the pfGeode.
+
+\f3\%new pfGeode\fP creates and returns a handle to a pfGeode.  Like
+other pfNodes, pfGeodes are always allocated from shared memory
+and cannot be created statically, on the stack or in arrays.
+pfGeodes can be deleted using \f3\%pfDelete\fP.
+
+\f3\%pfGeode::getClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfGeode\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfGeode::getClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking the
+virtual function \f3\%getType\fP on any instance of class
+\f3\%pfGeode\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use  the member
+function \f3\%isOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+
+\f3\%pfGeode::addGSet\fP appends \f2gset\fP to the pfGeode's pfGeoSet list.
+\f3\%pfGeode::removeGSet\fP removes \f2gset\fP from the list and shifts the list
+down over the vacant spot.  For example, if \f2gset\fP had index 0, then
+index 1 becomes index 0, index 2 becomes index 1 and so on.
+\f3\%pfGeode::removeGSet\fP returns a 1 if \f2gset\fP was actually removed and 0 if
+it was not found in the list.  \f3\%pfGeode::addGSet\fP and \f3\%pfGeode::removeGSet\fP will
+cause OpenGL Performer to recompute new bounding volumes for the pfGeode unless
+it is configured to use static bounding volumes.
+
+\f3\%pfGeode::insertGSet\fP will insert \f2gset\fP before the pfGeoSet with index
+\f2index\fP.  \f2index\fP must be within the range 0 to
+\f3\%pfGeode::getNumGSets()\fP.  \f3\%pfGeode::replaceGSet\fP replaces \f2old\fP with
+\f2new\fP and returns 1 if the operation was successful or 0 if \f2old\fP
+was not found in the list.  \f3\%pfGeode::insertGSet\fP and \f3\%pfGeode::replaceGSet\fP will
+cause OpenGL Performer to recompute new bounding volumes for the pfGeode
+unless it is configured to use static bounding volumes.
+
+\f3\%pfGeode::getNumGSets\fP returns the number of pfGeoSets in the pfGeode.
+\f3\%pfGeode::getGSet\fP returns a handle to the pfGeoSet with index \f2index\fP or
+\f3\%NULL\fP if the index is out of range.
+
+If database sorting is disabled, that is if the \f3\%PFCULL_SORT\fP mode of
+\f3\%pfChannel::setTravMode\fP is not set, the pfGeoSets in a pfGeode will be drawn
+in the order they appear on the list.  If sorting is enabled, there is
+no guarantee about the drawing order, since the reordering of GeoSets
+for minimum state-changing overhead is one of the primary design
+motivations of OpenGL Performer's libpf and libpr.
+.SH NOTES
+
+pfGeode geometry is not multibuffered by OpenGL Performer when in
+multiprocessing mode in order to save memory.  Therefore there are some
+restrictions on dynamic geometry.  Modified vertex positions will be
+culled properly only if a static bound is defined which surrounds all
+possible excursions of the dynamic geometry.  Since the draw process
+may be drawing the geometry at the same time the application process is
+modifying it, cracks may appear between polygons which share a dynamic
+vertex.  Creation and deletion of vertices are not currently supported
+by OpenGL Performer.  However, the application may handle its own
+multibuffering of pfGeodes through mutual exclusion with locks or
+through the use of parallel data structures and pfSwitch nodes to
+achieve any kind of dynamic geometry.
+
+The shifting behavior of \f3\%pfGeode::removeGSet\fP can cause some confusion.  The
+following sample code shows how to remove all pfGeoSets from \f2geode\fP:
+
+.Ex
+.nf
+
+int	i;
+int	n = geode->getNumGSets();
+
+for (i = 0; i < n; i++)
+    geode->removeGSet(geode->getGSet(0)); /* 0, not i */
+.Ee
+.fi
+.na
+
+Alternately, you can traverse the list from back to front, in which
+case the shift never hits the fan.
+.Ex
+.nf
+
+int	i;
+int	n = geode->getNumGSets();
+
+for (i = n - 1; i >= 0; i--)
+    geode->removeGSet(geode->getGSet(i)); /* i, not 0 */
+.Ee
+.fi
+.na
+
+
+When sorting is enabled (see \f3\%pfChannel::setTravMode\fP and \f3\%PFCULL_SORT\fP),
+transparent pfGeoSets are drawn last unless the pfGeode has a pre or
+post draw callback (see \f3\%pfNode::setTravFuncs\fP).  Drawing transparent
+pfGeoSets after opaque geometry reduces artifacts when blended
+transparency (see \f3\%pfTransparency\fP) is used and can improve fill
+rate performance.
+.SH SEE ALSO
+pfChannel,
+pfGeoSet,
+pfNode,
+pfTransparency,
+pfDelete

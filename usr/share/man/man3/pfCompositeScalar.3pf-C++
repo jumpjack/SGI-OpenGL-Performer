@@ -1,0 +1,274 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfCompositeScalar" "3pf"
+.SH NAME
+.upperok
+.B pfCompositeScalar
+\- 
+A composite scalar function
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType\ *\ \ \ 'u
+#include <Performer/pf/pfScalars.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfCompositeScalar::pfCompositeScalar\fP();
+.nf
+.fi
+.TP
+static pfType *
+\f3\%pfCompositeScalar::getClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfCompositeScalar::setOutF\fP(pfScalar\ *outF);
+.nf
+.fi
+.TP
+pfScalar *
+\f3\%pfCompositeScalar::getOutF\fP()\ const;
+.nf
+.fi
+.TP
+void
+\f3\%pfCompositeScalar::setInF\fP(pfScalar\ *inF);
+.nf
+.fi
+.TP
+pfScalar *
+\f3\%pfCompositeScalar::getInF\fP()\ const;
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfCompositeScalar::eval\fP(pfReal\ u);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfCompositeScalar\fP is
+derived from the parent class \f3\%pfScalar\fP,
+so each of these member functions of
+class \f3\%pfScalar\fP
+are also directly usable with objects
+of class \f3\%pfCompositeScalar\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfScalar\fP.
+
+.PD 0
+.TP \w'pfReal\ \ \ 'u
+pfReal
+\f3\%pfScalar::eval\fP(pfReal\ u)\ =\ 0;
+
+.PD
+.PP
+Since the class
+\f3\%pfScalar\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfCompositeScalar\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfCompositeScalar\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+pfCompositeScalar defines a composite scalar function that is obtained
+by compositing two scalar functions. Assume f and g are two scalar functions,
+and let h denote the composite function of f and then then
+
+.br
+h(u) = f(g(u)).
+.br
+
+We call f the outside function and g the inside function (in reference to
+the compositing order).
+
+\f3\%new\fP(arena) allocates a pfCompositeScalar from the specified memory arena,
+or from the process heap if \f2arena\fP is NULL.  \f3\%new\fP allocates a
+pfCompositeScalar from the default memory arena (see \f3\%pfGetSharedArena\fP).
+Like other pfObjects, pfCompositeScalars cannot be created statically,
+automatically on the stack or in arrays.  pfCompositeScalars should be deleted
+with \f3\%pfDelete\fP rather than the delete operator.
+
+\f3\%pfCompositeScalar::getClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfCompositeScalar\fP. the \f3\%pfType\fP* returned
+by \f3\%pfCompositeScalar::getClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking the
+virtual function \f3\%getType\fP on any instance of class
+\f3\%pfCompositeScalar\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use  the member
+function \f3\%isOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+
+\f3\%pfCompositeScalar::pfCompositeScalar()\fP
+creates an instance of \f2pfCompositeScalar\fP with \f3\%outF\fP and \f3\%inF\fP
+set to NULL.
+
+\f3\%pfCompositeScalar::pfCompositeScalar(pfScalar *outFun,pfScalar *inFun)\fP
+creates an instance of \f2pfCompositeScalar\fP with \f3\%outF\fP and \f3\%inF\fP set
+to \f3\%outFun\fP and \f3\%inFun\fP respectively.
+
+\f3\%pfCompositeScalar::setOutF\fP
+sets the outside function.
+
+\f3\%pfCompositeScalar::getOutF\fP
+returns the outside function.
+
+\f3\%pfCompositeScalar::setInF\fP
+sets the inside function.
+
+\f3\%pfCompositeScalar::getInF\fP
+returns the inside function.
+
+\f3\%pfCompositeScalar::eval\fP evaluates function at given value of \f3\%u\fP.
+
+.SH SEE ALSO
+pfObject,
+pfScalar

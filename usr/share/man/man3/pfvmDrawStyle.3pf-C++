@@ -1,0 +1,433 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfvmDrawStyle" "3pf"
+.SH NAME
+.upperok
+.B pfvmDrawStyle
+\- 
+DrawStyle module for pfvViewer
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'\\ \ \ \ 'u
+#include <Performer/pfvm/pfvmDrawStyle.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfvmDrawStyle::pfvmDrawStyle\fP(\ pfvXmlNode*\ xml=NULL);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfvmDrawStyle\fP is
+derived from the parent class \f3\%pfvModule\fP,
+so each of these member functions of
+class \f3\%pfvModule\fP
+are also directly usable with objects
+of class \f3\%pfvmDrawStyle\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfvModule\fP.
+
+.PD 0
+.TP \w'virtual\ void\ \ \ 'u
+int
+\f3\%pfvModule::getScope\fP();
+.PD 0
+.TP
+int
+\f3\%pfvModule::getScopeIndex\fP();
+.PD 0
+.TP
+pfvObject*
+\f3\%pfvModule::getScopeTarget\fP();
+.PD 0
+.TP
+int
+\f3\%pfvModule::autoScope\fP(\ int*scopeIndex\ );
+.PD 0
+.TP
+void
+\f3\%pfvModule::bindCallback\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfvModule::unbindCallback\fP(int\ which);
+.PD 0
+.TP
+int
+\f3\%pfvModule::getCBMask\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preConfig\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postConfig\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::enterView\fP(pfvView*v);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::exitView\fP(pfvView*v);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::enterWorld\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::exitWorld\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::sync\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::frame\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preCull\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postCull\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preDraw\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postDraw\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::overlay\fP(pfvDispChan*chan);
+.PD 0
+.TP
+int
+\f3\%pfvModule::bindKeys\fP(char*keys);
+.PD 0
+.TP
+int
+\f3\%pfvModule::unbindKeys\fP(char*keys)
+.PD 0
+.TP
+char*
+\f3\%pfvModule::getEventMask\fP()
+.PD 0
+.TP
+void
+\f3\%pfvModule::setEventMask\fP(char*\ str);
+.PD 0
+.TP
+virtual int
+\f3\%pfvModule::handleEvent\fP(int\ evType,
+'in +2
+'ll -2
+char\ key);
+.in
+.ll
+.PD 0
+.TP
+uint64_t
+\f3\%pfvModule::getViewMask\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfvModule\fP is itself derived from
+the parent class \f3\%pfvobject\fP, objects
+of class \f3\%pfvmDrawStyle\fP can also be used
+with these functions designed for
+objects of class \f3\%pfvobject\fP.
+
+.PD 0
+.TP \w'virtual\ int\ \ \ 'u
+virtual int
+\f3\%pfvObject::parseXml\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+virtual int
+\f3\%pfvObject::setXmlField\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+char*
+\f3\%pfvObject::getName\fP();
+.PD 0
+.TP
+void
+\f3\%pfvObject::setName\fP(char*_name);
+
+.PD
+.PP
+Since the class
+\f3\%pfvobject\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfvmDrawStyle\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfvmDrawStyle\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+
+pfvmDrawStyle is a pfvViewer module that allows user to change the drawstyle
+with keypress.
+
+.Ex
+.nf
+
+========
+\f3\%XML tags\fP
+========
+.Ee
+.fi
+.na
+
+
+.Ex
+.nf
+
+    <module>
+        <class>pfvmDrawStyle</class>
+        <data>
+            ...
+            parameters
+            ...
+        </data>
+    </module>
+.Ee
+.fi
+.na
+
+
+where \f3\%parameters\fP is one or more of the following:
+
+\f3\%<name>\fPstring\f3\%</name>\fP where \f3\%string\fP is the name assigned to the
+module.
+
+\f3\%<texture>\fPvalue\f3\%</texture>\fP where \f3\%value\fP is either on or off.  If set
+to 'off', textures are initially disabled.  By default it is enabled.
+Texturing can be toggled with the 't' key.
+
+\f3\%<backface>\fPvalue\f3\%</backface>\fP where \f3\%value\fP is either on or off.  If
+set to 'on', backface culling is initially enabled.  By default it is
+disabled.  Backface culling can be toggled with the 'b' key.
+
+\f3\%<lighting>\fPvalue\f3\%</lighting>\fP where \f3\%value\fP is either on or off.  If
+set to 'off', lighting is initally disabled.  By default it is enabled.
+Lighting can be toggled with the 'l' key.
+
+\f3\%<drawstyle>\fPint\f3\%</drawstyle>\fP where \f3\%int\fP is an integer indicating
+the drawstyle.  See the PFUSTYLE* values defined in pfutil.h.  The default
+is 0, which corresponds to filled.  When the 'w' key is pressed, it toggles
+between wireframe and filled.  When the 'W' key is pressed, it cycles
+through the available drawstyles.
+
+.Ex
+.nf
+
+Example:
+    <module>
+        <class>pfvmDrawStyle</class>
+        <data>
+            <name>drawing_styles</name>
+            <lighting>on</lighting>
+            <backface>on</backface>
+            <texture>off</texture>
+
+            <!-- set drawstyle to wireframe ->
+            <drawstyle>1</drawstyle>
+        </data>
+    </module>
+.Ee
+.fi
+.na
+
+
+.Ex
+.nf
+
+=======
+\f3\%Scoping\fP
+=======
+.Ee
+.fi
+.na
+
+A pfvmDrawStyle module can be scoped globally, to a single view, or
+to a single world.
+
+If scoped globally, pfvmDrawStyle will respond to all key presses, and
+will simoultaneously control the drawstyle of all views in pfvViewer
+application.
+
+If scoped to a view, pfvmDrawStyle will only respond to key presses over
+its target-view, and will only control the drawstyle of geometry rendered
+within such view.
+
+If scoped to a world, pfvmDrawStyle will respond to keypresses on any view
+while it is viewing module's target world, and will simoultaneously control
+the drawing style for all views currently viewing target world.
+
+.SH NOTES
+
+The source code for the pfvmDrawStyle Module is provided and can be
+found in /usr/share/Performer/src/pguide/libpfv/viewer/modules/pfvmDrawStyle
+
+For examples of pfvViewer XML configuration files, look at the sample .pfv
+files in /usr/share/Performer/config.
+
+.SH SEE ALSO
+pfuPreDrawStyle,
+pfuPostDrawStyle,
+pfvModule,
+pfvViewer,
+pfvXml

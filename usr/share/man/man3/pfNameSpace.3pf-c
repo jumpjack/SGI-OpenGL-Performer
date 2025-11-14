@@ -1,0 +1,122 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfNameSpace" "3pf"
+.SH NAME
+.upperok
+.B pfGetNameSpace,
+.B pfInsertNSNamedData,
+.B pfGetNSNamedData,
+.B pfRemoveNSNamedData,
+.B pfNSNameChangeCallback
+\- 
+Manage named data attached to objects
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfNameSpace*\ \ \ 'u
+#include <Performer/pr.h>
+.nf
+.fi
+.TP
+pfNameSpace*
+\f3\%pfGetNameSpace\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfInsertNSNamedData\fP(pfNameSpace*\ ns,
+'in +2
+'ll -2
+pfObject\ *object,
+char\ *name,
+void\ *data);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetNSNamedData\fP(pfNameSpace*\ ns,
+'in +2
+'ll -2
+pfObject\ *object,
+char\ *name);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfRemoveNSNamedData\fP(pfNameSpace*\ ns,
+'in +2
+'ll -2
+pfObject\ *object,
+char\ *name);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfNSNameChangeCallback\fP(pfObject\ *object,
+'in +2
+'ll -2
+char*\ name,
+pfNameChangeCallbackType\ func,
+void\ *userData);
+.in
+.ll
+.nf
+.fi
+.TP
+typedef void
+\f3\%(*pfNameChangeCallbackType)\fP(void\ *userData,
+'in +2
+'ll -2
+void\ *oldData,
+void\ *newData);
+.in
+.ll
+.fi
+.SH DESCRIPTION
+
+
+\f3\%pfNameSpace\fP is a mechanism for attaching and retrieving named data
+on any \f3\%pfObject\fP. This named data is used by \f3\%pfShader\fP and
+\f3\%pfShaderManager\fP when resolving shaders that refer to attributes by
+name rather than pointer. pfNameSpace is not multi-buffered, so
+changes are not frame-synchronous.
+
+\f3\%pfGetNameSpace\fP returns a pointer
+to the single, globally active instance of pfNameSpace.
+
+\f3\%pfInsertNSNamedData\fP attaches
+the specified data with the specified name on the target object. The
+new data will replace any old data with the same name.
+
+\f3\%pfGetNSNamedData\fP returns the the
+data with the specified name that's attached to the specified
+object. If there is no data with the given name, \f3\%NULL\fP is returned.
+
+\f3\%pfRemoveNSNamedData\fP removes
+the data with the specified name from the specified object if it
+exists.
+
+\f3\%pfNSNameChangeCallback\fP
+attaches a callback to the specified named data that is invoked if the
+pointer that the name refers to changes. That is, if calling
+\f3\%pfInsertNSNamedData\fP performs
+a name replacement rather than a new name insertion. If the specified
+named data does not exist in the namespace, the callback is ignored. The
+\f3\%userData\fP pointer is passed through to the callback function when it is
+invoked.
+
+.SH NOTES
+
+
+.SH BUGS
+
+
+.SH SEE ALSO
+pfShaderManager,
+pfShader

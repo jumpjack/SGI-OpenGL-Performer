@@ -1,0 +1,142 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfuSelectFBConfig" "3pf"
+.SH NAME
+.upperok
+.B pfuSelectFBConfig,
+.B pfuFBConstraintValue,
+.B pfuFBConstraintRange
+\- 
+Open X display, open GLX window, get GLX window handle.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfuFBConfigConstraint\ \ \ 'u
+#include <Performer/pfutil.h>
+.nf
+.fi
+.TP
+pfFBConfig
+\f3\%pfuSelectFBConfig\fP(Display\ *display,
+'in +2
+'ll -2
+int\ screen,
+pfuFBConfigConstraint\ *constraints,
+int\ numConstraints,
+void\ *arena);
+.in
+.ll
+.nf
+.fi
+.TP
+pfuFBConfigConstraint
+\f3\%pfuFBConstraintValue\fP(int\ constraint,
+'in +2
+'ll -2
+int\ value,
+float\ weight);
+.in
+.ll
+.nf
+.fi
+.TP
+pfuFBConfigConstraint
+\f3\%pfuFBConstraintRange\fP(int\ constraint,
+'in +2
+'ll -2
+int\ minValue,
+int\ maxValue,
+float\ underWeight,
+float\ overWeight);
+.in
+.ll
+.fi
+.SH DESCRIPTION
+
+\f3\%pfuInitUtil\fP should be called immediately after \f3\%pfConfig\fP when using
+these routines to initialize shared memory used by the utility library.
+
+\f3\%pfuSelectFBConfig\fP is an OpenGL framebuffer configuration chooser
+for selecting Visuals for OpenGL windows.  The selection algorithm takes
+an array of \f2constraints\fP, each of which has a given range and weights (or
+penalties) for being outside of the range, either above or below.  It
+then first selects the visual which meets all specified criteria, but
+has the lowest penalty.  That is, the visual which is in or above the
+specified range but has the least amount of weighted excess.  If multiple
+visuals have the same total penalty, the first one will be selected.
+If no visuals meet all constraints, the visual which is computed to have
+the least total weighted error is selected, where one or more constraints
+minimum values are not met.  Constraints which are not specified in the
+array will not affect the score of a visual - thus, not specifying a
+constraint is not the same as specifying a visual with a value of 0, and
+these constraints will not be minimized or maximized.
+
+If the \f2display\fP is NULL, the current pfWSConnection libpr will be
+used.  See the \f3\%pfGetCurWSConnection\fP reference page for more
+information.  If the \f2screen\fP is (-1), the default screen of the
+pfWSConnection will be used.
+
+\f3\%pfuFBConstraintValue\fP is a convenience routine which eases the creation
+of pfuFBConfigConstraint structures used for input to \f3\%pfuSelectFBConfig\fP.
+The \f2constraint\fP parameter is a PFFB_ token specifiying which visual
+parameter to constrain, \f2value\fP indicates the desired value, and
+\f2weight\fP indicates the relative influence of this constraint.
+
+\f3\%pfuFBConstraintRange\fP is also a convenience routine used to build
+pfuFBConfigConstraint structures, but allows for specifying the desired
+range of the constraint.  The \f2underWeight\fP parameter allows for
+specifying the relative penalty for a visual being deficient, and the
+\f2overWeight\fP parameter allows for specifying the relative penalty for
+a visual being in excess of the desired range.
+
+Valid PFFB_ tokens for use as the \f2constraint\fP parameter to these functions
+are:
+
+.RS
+\f3\%PFFB_USE_GL\fP
+.br
+\f3\%PFFB_BUFFER_SIZE\fP
+.br
+\f3\%PFFB_LEVEL\fP
+.br
+\f3\%PFFB_RGBA\fP
+.br
+\f3\%PFFB_DOUBLEBUFFER\fP
+.br
+\f3\%PFFB_STEREO\fP
+.br
+\f3\%PFFB_AUX_BUFFERS\fP
+.br
+\f3\%PFFB_RED_SIZE\fP
+.br
+\f3\%PFFB_GREEN_SIZE\fP
+.br
+\f3\%PFFB_BLUE_SIZE\fP
+.br
+\f3\%PFFB_ALPHA_SIZE\fP
+.br
+\f3\%PFFB_DEPTH_SIZE\fP
+.br
+\f3\%PFFB_STENCIL_SIZE\fP
+.br
+\f3\%PFFB_ACCUM_RED_SIZE\fP
+.br
+\f3\%PFFB_ACCUM_GREEN_SIZE\fP
+.br
+\f3\%PFFB_ACCUM_BLUE_SIZE\fP
+.br
+\f3\%PFFB_ACCUM_ALPHA_SIZE\fP
+.br
+\f3\%PFFB_SAMPLES\fP
+.br
+\f3\%PFFB_SAMPLE_BUFFER\fP
+.RE
+
+.SH NOTES
+
+The libpfutil source code, object code and documentation are provided
+as unsupported software.  Routines are subject to change in future
+releases.
+.SH SEE ALSO
+pfuInitUtil,
+pfuGLXWinopen

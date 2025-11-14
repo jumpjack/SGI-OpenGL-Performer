@@ -1,0 +1,813 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfParaSurface" "3pf"
+.SH NAME
+.upperok
+.B pfParaSurface
+\- 
+A trimmed parametric surface.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType\ *\ \ \ 'u
+#include <Performer/pf/pfParaSurface.h>
+.nf
+.fi
+.TP
+static pfType *
+\f3\%pfParaSurface::getClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::setBeginU\fP(pfReal\ u);
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::setEndU\fP(pfReal\ u);
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::setBeginV\fP(pfReal\ v);
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::setEndV\fP(pfReal\ v);
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::setSolidId\fP(int\ solidId);
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::setTopoId\fP(int\ topoId);
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::setSurfaceId\fP(int\ surfaceId);
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfParaSurface::getBeginU\fP(pfParaSurface*\ surf);
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfParaSurface::getEndU\fP(pfParaSurface*\ surf);
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfParaSurface::getBeginV\fP(pfParaSurface*\ surf);
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfParaSurface::getEndV\fP(pfParaSurface*\ surf);
+.nf
+.fi
+.TP
+int
+\f3\%pfParaSurface::getTrimLoopCount\fP(pfParaSurface*\ surf);
+.nf
+.fi
+.TP
+pfLoop
+\f3\%pfParaSurface::getTrimLoopClosed\fP(int\ loopNum);
+.nf
+.fi
+.TP
+int
+\f3\%pfParaSurface::getTrimCurveCount\fP(int\ loopNum);
+.nf
+.fi
+.TP
+pfEdge*
+\f3\%pfParaSurface::getTrimCurve\fP(int\ loopNum,
+'in +2
+'ll -2
+int\ curveNum);
+.in
+.ll
+.nf
+.fi
+.TP
+pfTopo*
+\f3\%pfParaSurface::getTopo\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfParaSurface::getTopoId\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfParaSurface::getSolidId\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfParaSurface::getSurfaceId\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::getHandednessHint\fP(pfBool\ _clockWise);
+.nf
+.fi
+.TP
+pfBool
+\f3\%pfParaSurface::getHandednessHint\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::insertTrimCurve\fP(int\ loopNum,
+'in +2
+'ll -2
+pfCurve2d\ *c,
+pfDisCurve2d\ *d);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::addTrimCurve\fP(int\ loopNum,
+'in +2
+'ll -2
+pfCurve2d\ *c,
+pfDisCurve2d\ *d);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::setTrimLoopClosed\fP(int\ loopNum,
+'in +2
+'ll -2
+pfLoop\ closed);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::evalPt\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ pnt);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::evalDu\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ Du);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::evalDv\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ Dv);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::evalDuu\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ Duu);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::evalDvv\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ Dvv);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::evalDuv\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ Duv);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::evalNorm\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfVec3&\ norm);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::evalD\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfReal\ theta,
+pfVec3&\ D);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::evalDD\fP(pfReal\ u,
+'in +2
+'ll -2
+pfReal\ v,
+pfReal\ theta,
+pfVec3&\ DD);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfParaSurface::setGState\fP(pfGeoState\ *gState);
+.nf
+.fi
+.TP
+pfGeoState*
+\f3\%pfParaSurface::getGState\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfParaSurface::clearTessellation\fP();
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfParaSurface\fP is
+derived from the parent class \f3\%pfGeode\fP,
+so each of these member functions of
+class \f3\%pfGeode\fP
+are also directly usable with objects
+of class \f3\%pfParaSurface\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfGeode\fP.
+
+.PD 0
+.TP \w'void\ \ \ 'u
+void
+\f3\%pfRep::setOrigin\fP(const\ pfVec3\ *origin);
+.PD 0
+.TP
+void
+\f3\%pfRep::setOrient\fP(const\ pfMatrix\ *mat);
+.PD 0
+.TP
+void
+\f3\%pfRep::getOrigin\fP(pfVec3&\ origin);
+.PD 0
+.TP
+void
+\f3\%pfRep::getOrient\fP(pfMatrix&\ matrix);
+
+.PD
+.PP
+Since the class
+\f3\%pfGeode\fP is itself derived from
+the parent class \f3\%pfGeode\fP, objects
+of class \f3\%pfParaSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfGeode\fP.
+
+.PD 0
+.TP \w'pfGeoSet\ *\ \ \ 'u
+int
+\f3\%pfGeode::addGSet\fP(pfGeoSet*\ gset);
+.PD 0
+.TP
+int
+\f3\%pfGeode::removeGSet\fP(pfGeoSet*\ gset);
+.PD 0
+.TP
+int
+\f3\%pfGeode::insertGSet\fP(int\ index,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGeode::replaceGSet\fP(pfGeoSet*\ old,
+'in +2
+'ll -2
+pfGeoSet*\ new);
+.in
+.ll
+.PD 0
+.TP
+pfGeoSet *
+\f3\%pfGeode::getGSet\fP(int\ index);
+.PD 0
+.TP
+int
+\f3\%pfGeode::getNumGSets\fP(void);
+
+.PD
+.PP
+Since the class
+\f3\%pfGeode\fP is itself derived from
+the parent class \f3\%pfNode\fP, objects
+of class \f3\%pfParaSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfNode\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfGroup *
+\f3\%pfNode::getParent\fP(int\ i);
+.PD 0
+.TP
+int
+\f3\%pfNode::getNumParents\fP(void);
+.PD 0
+.TP
+void
+\f3\%pfNode::setBound\fP(pfSphere\ *bsph,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::getBound\fP(pfSphere\ *bsph);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::clone\fP(int\ mode);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::bufferClone\fP(int\ mode,
+'in +2
+'ll -2
+pfBuffer\ *buf);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::flatten\fP(int\ mode);
+.PD 0
+.TP
+int
+\f3\%pfNode::setName\fP(const\ char\ *name);
+.PD 0
+.TP
+const char *
+\f3\%pfNode::getName\fP(void);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::find\fP(const\ char\ *pathName,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::lookup\fP(const\ char\ *name,
+'in +2
+'ll -2
+pfType*\ type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::isect\fP(pfSegSet\ *segSet,
+'in +2
+'ll -2
+pfHit\ **hits[]);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravMask\fP(int\ which,
+'in +2
+'ll -2
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.PD 0
+.TP
+uint
+\f3\%pfNode::getTravMask\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravFuncs\fP(int\ which,
+'in +2
+'ll -2
+pfNodeTravFuncType\ pre,
+pfNodeTravFuncType\ post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::getTravFuncs\fP(int\ which,
+'in +2
+'ll -2
+pfNodeTravFuncType\ *pre,
+pfNodeTravFuncType\ *post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravData\fP(int\ which,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfNode::getTravData\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravMode\fP(int\ which,
+'in +2
+'ll -2
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::getTravMode\fP(int\ which,
+'in +2
+'ll -2
+int\ mode)\ const;
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfNode\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfParaSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfParaSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+A parametric surface is a mapping from 2D UV space (parametric
+space) to 3D XYZ space (object space) with the domain being a
+rectangle specified by [beginU, endU] X [beginV, endV].
+
+A trimmed parametric surface is a parametric surface with some
+number of trim loops which redefines the domain by, intuitively
+speaking, cutting holes in the domain rectangle. Each trim loop
+divides the UV plane into two areas: the one enclosed by this
+loop and the one outside this loop. If a trim loop is oriented
+counter-clock wise, the area enclosed by this loop is retained
+(as part of the domain), and the part outside is discarded. If
+a trim loop is oriented clock wise, the area enclosed by this
+loop is discarded, and the part outside is retained.
+
+It is assumed that any two trim loops do not intersect, and
+each trim loop does not intersect itself. If any of these
+conditions are violated, the result of the tessellation is not
+defined.
+
+The following suggestions should help to clarify these
+conventions. The outmost trim loop should be counter clockwise.
+The one immediately enclosed by this outmost trim loop should
+be clockwise, etc.
+
+
+\f3\%pfParaSurface::getClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfParaSurface\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfParaSurface::getClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking the
+virtual function \f3\%getType\fP on any instance of class
+\f3\%pfParaSurface\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use  the member
+function \f3\%isOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+
+
+\f3\%pfParaSurface::addTrimCurve\fP takes an
+input trim curve as specified by (\f3\%c\fP, \f3\%d\fP), and stick it to the end of
+the trim loop as indexed by \f3\%loopNum\fP. It is an error if the loop is
+already closed before adding this curve.
+
+\f3\%pfParaSurface::clearTessellation\fP removes all  the data resulted from previous tessellation. This allows this
+surface to be retessellated with a different tolerance. For each trim curve,
+the disCurve is deleted if the contCurve is not NULL. The xyzBoundary in its
+boundary structure (\f3\%pfBoundary\fP) is deleted. Also the tessellated triangles
+(\f3\%pfGeoSets\fP) are removed.
+
+\f3\%pfParaSurface::eval\fP evaluates the point, all
+the first and second order partial derivatives.
+
+\f3\%pfParaSurface::evalD\fP evaluates the directional
+derivatives along the direction which has the angle theta relative to u-axis.
+The deriatives are stored in \f2D\fP.
+
+\f3\%pfParaSurface::evalDD\fP evaluates the second
+order directional derivatives along the direction which has the angle theta
+relative to u-axis. The deriatives are stored in \f2DD\fP.
+
+\f3\%pfParaSurface::evalDu\fP evaluates the partial
+derivatives of the surface with respect to parameter u at (u,v). The result
+is stored in \f2Du\fP.
+
+\f3\%pfParaSurface:evalDuu\fP evaluates the second
+order partial derivatives of the surface with respect to parameter u at (u,v).
+The result is stored in \f2Duu\fP.
+
+\f3\%pfParaSurface::evalDuv\fP evaluates the second
+order mixed derivatives of the surface at (u,v). The result is stored in
+\f2Duv\fP.
+
+\f3\%pfParaSurface::evalDv\fP evaluates the partial
+derivatives of the surface with respect to parameter v at (u,v). The result is stored in \f2Dv\fP.
+
+\f3\%pfParaSurface::evalDvv\fP evaluates the second
+order partial derivatives of the surface with respect to parameter v at (u,v).
+The result is stored in \f2Dvv\fP.
+
+\f3\%pfParaSurface::evalNorm\fP evaluates the
+surface normal at (u, v). The result is stored in \f2norm\fP.
+
+\f3\%pfParaSurface::evalPt\fP evaluates the
+xyz in the object space at (u, v). The result is stored in \f2pnt\fP.
+
+\f3\%pfParaSurface::getBeginU\fP returns \f2beginU\fP.
+
+\f3\%pfParaSurface::getBeginV\fP returns \f2beginV\fP.
+
+\f3\%pfParaSurface::getEndU\fP returns \f2endU\fP.
+
+\f3\%pfParaSurface::getEndV\fP returns \f2endV\fP.
+
+\f3\%pfParaSurface::getHandednessHint\fP returns true if clockwise, false otherwise.
+
+\f3\%pfParaSurface::getSolidId\fP returns the \f2solidId\fP.
+
+\f3\%pfParaSurface::getSurfaceId\fP returns the \f2surfaceId\fP.
+
+\f3\%pfParaSurface::getTopo\fP returns the topology
+of the surface.
+
+\f3\%pfParaSurface::getTopoId\fP returns the \f2topoId\fP.
+
+\f3\%pfParaSurface::getTrimCurve\fP returns the
+trim curve indexed by \f2loopNum\fP and \f2curveNum\fP.
+
+\f3\%pfParaSurface::getTrimCurveCount\fP returns the number of trim curves of the loop \f2loopNum\fP.
+
+\f3\%pfParaSurface::getTrimLoopClosed\fP returns the closedness (\f2PFLOOP_OPEN\fP, \f2PFLOOP_CLOSED\fP, \f2PFLOOP_PERIODIC\fP, \f2PFLOOP_UNRESOLVED\fP) of the loop.
+
+\f3\%pfParaSurface::getTrimLoopCount\fP returns the number of trim loops.
+
+\f3\% pfParaSurface::insertTrimCurve\fP
+takes an input trim curve as specified by (\f2c\fP, \f2d\fP), and linearly
+searches all the trim curves in the loop (specified by \f2loopNum\fP) to find
+any existing trim curve whose end point matches one or both the input curve's end point.
+
+If no matches are found, it is appended to at the end of the loop.
+
+\f3\%pfParaSurface::setBeginU\fP sets \f2beginU\fP to be \f2u\fP, and updates \f2du\fP.
+
+\f3\%pfParaSurface::setBeginV\fP sets \f2beginV\fP to be \f2v\fP, and updates \f2dv\fP.
+
+\f3\%pfParaSurface::setEndU\fP sets \f2endU\fP to be \f2u\fP, and updates \f2du\fP.
+
+\f3\%pfParaSurface::setEndV\fP sets \f2endV\fP to be \f2v\fP, and updates \f2dv\fP.
+
+\f3\%pfParaSurface::setHandednessHint\fP set a
+handedness hint about the surface. False means counter-clockwise
+(right-handed).
+
+\f3\%pfParaSurface::solidId\fP sets solidId.
+
+\f3\%pfParaSurface::solidId\fP sets surfaceId.
+
+\f3\%pfParaSurface::solidId\fP sets topoId.
+
+\f3\%pfParaSurface::setTrimLoopClosed\fP set \f3\%trimLoopClosed\fP[\f2loopNum\fP] to be closed.
+
+\f3\%pfParaSurface::getGState\fP returns a pointer
+to the geostate used for tessellation of this surface.
+
+\f3\%pfParaSurface::setGState\fP sets the pointer for
+the geostate to be used during tessellation of this surface. Returns 1 if
+successful and -1 otherwise.
+
+.SH BUGS
+
+.SH SEE ALSO
+pfTopo,
+pfEdge,
+pfCurve2d,
+pfDisCurve2d,
+pfBoundary,
+pfGeode,
+pfRep,
+pfGeoState,
+pfGeoSet,
+pfdTessellateGeometry

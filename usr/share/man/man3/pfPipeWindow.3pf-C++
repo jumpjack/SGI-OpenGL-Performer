@@ -1,0 +1,1451 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfPipeWindow" "3pf"
+.SH NAME
+.upperok
+.B pfPipeWindow,
+.B pfInitGfx
+\- 
+Initialize and manipulate pfPipeWindows within a pfPipe
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfPipeVideoChannel*\ \ \ 'u
+#include <Performer/pf/pfPipeWindow.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfPipeWindow::pfPipeWindow\fP();
+.nf
+.fi
+.TP
+static pfType*
+\f3\%pfPipeWindow::getClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setAspect\fP(int\ x,
+'in +2
+'ll -2
+int\ y);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setConfigFunc\fP(pfPWinFuncType\ func);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setFBConfig\fP(XVisualInfo*\ vi);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setFBConfigAttrs\fP(int\ *attr);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setFBConfigData\fP(void\ *data);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setFBConfigId\fP(int\ id);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setFullScreen\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setGLCxt\fP(pfGLContext\ gc);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setIndex\fP(int\ index);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setMode\fP(int\ mode,
+'in +2
+'ll -2
+int\ val);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setName\fP(const\ char\ *name);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setOrigin\fP(int\ xo,
+'in +2
+'ll -2
+int\ yo);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setOriginSize\fP(int\ xo,
+'in +2
+'ll -2
+int\ yo,
+int\ xs,
+int\ ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setOverlayWin\fP(pfWindow\ *ow);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setScreen\fP(int\ screen);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setShare\fP(int\ mode);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setSize\fP(int\ xs,
+'in +2
+'ll -2
+int\ ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setStatsWin\fP(pfWindow\ *sw);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setWSConnectionName\fP(const\ char\ *name);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setWSDrawable\fP(pfWSConnection\ dsp,
+'in +2
+'ll -2
+pfWSDrawable\ gxw);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setWSWindow\fP(pfWSConnection\ dsp,
+'in +2
+'ll -2
+pfWSWindow\ wsw);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setWinList\fP(pfList\ *wlist);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setWinType\fP(uint\ type);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::getAspect\fP(int\ *x,
+'in +2
+'ll -2
+int\ *y);
+.in
+.ll
+.nf
+.fi
+.TP
+pfChannel*
+\f3\%pfPipeWindow::getChan\fP(int\ which);
+.nf
+.fi
+.TP
+int
+\f3\%pfPipeWindow::getChanIndex\fP(pfChannel\ *chan);
+.nf
+.fi
+.TP
+pfPWinFuncType
+\f3\%pfPipeWindow::getConfigFunc\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::getCurOriginSize\fP(int\ *xo,
+'in +2
+'ll -2
+int\ *yo,
+int\ *xs,
+int\ *ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::getCurScreenOriginSize\fP(int\ *xo,
+'in +2
+'ll -2
+int\ *yo,
+int\ *xs,
+int\ *ys);
+.in
+.ll
+.nf
+.fi
+.TP
+pfState*
+\f3\%pfPipeWindow::getCurState\fP(void);
+.nf
+.fi
+.TP
+pfWSDrawable
+\f3\%pfPipeWindow::getCurWSDrawable\fP(void);
+.nf
+.fi
+.TP
+XVisualInfo*
+\f3\%pfPipeWindow::getFBConfig\fP(void);
+.nf
+.fi
+.TP
+int*
+\f3\%pfPipeWindow::getFBConfigAttrs\fP(void);
+.nf
+.fi
+.TP
+void*
+\f3\%pfPipeWindow::getFBConfigData\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfPipeWindow::getFBConfigId\fP(void);
+.nf
+.fi
+.TP
+pfGLContext
+\f3\%pfPipeWindow::getGLCxt\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfPipeWindow::getIndex\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfPipeWindow::getMode\fP(int\ mode);
+.nf
+.fi
+.TP
+const char*
+\f3\%pfPipeWindow::getName\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfPipeWindow::getNumChans\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::getOrigin\fP(int\ *xo,
+'in +2
+'ll -2
+int\ *yo);
+.in
+.ll
+.nf
+.fi
+.TP
+pfWindow*
+\f3\%pfPipeWindow::getOverlayWin\fP(void);
+.nf
+.fi
+.TP
+pfPipe*
+\f3\%pfPipeWindow::getPipe\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfPipeWindow::getPipeIndex\fP(void);
+.nf
+.fi
+.TP
+pfPipeVideoChannel
+\f3\%pfPipeWindow::getPosPVChan\fP(int\ x,
+'in +2
+'ll -2
+int\ y);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfPipeWindow::getScreen\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::getScreenOrigin\fP(int\ *xo,
+'in +2
+'ll -2
+int\ *yo);
+.in
+.ll
+.nf
+.fi
+.TP
+pfWindow*
+\f3\%pfPipeWindow::getSelect\fP(void);
+.nf
+.fi
+.TP
+uint
+\f3\%pfPipeWindow::getShare\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::getSize\fP(int\ *xs,
+'in +2
+'ll -2
+int\ *ys);
+.in
+.ll
+.nf
+.fi
+.TP
+pfWindow*
+\f3\%pfPipeWindow::getStatsWin\fP(void);
+.nf
+.fi
+.TP
+const char *
+\f3\%pfPipeWindow::getWSConnectionName\fP(void);
+.nf
+.fi
+.TP
+pfWSDrawable
+\f3\%pfPipeWindow::getWSDrawable\fP(void);
+.nf
+.fi
+.TP
+Window
+\f3\%pfPipeWindow::getWSWindow\fP(void);
+.nf
+.fi
+.TP
+pfList*
+\f3\%pfPipeWindow::getWinList\fP(void);
+.nf
+.fi
+.TP
+uint
+\f3\%pfPipeWindow::getWinType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setPVChan\fP(int\ num,
+'in +2
+'ll -2
+pfPipeVideoChannel\ *pvchan);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::addPVChan\fP(pfPipeVideoChannel\ *pvchan);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::removePVChan\fP(pfPipeVideoChannel\ *pvchan);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::removePVChanIndex\fP(int\ num);
+.nf
+.fi
+.TP
+int
+\f3\%pfPipeWindow::getNumPVChans\fP(void);
+.nf
+.fi
+.TP
+pfPipeVideoChannel*
+\f3\%pfPipeWindow::getPVChan\fP(int\ num);
+.nf
+.fi
+.TP
+pfPipeVideoChannel*
+\f3\%pfPipeWindow::getPVChanId\fP(int\ num);
+.nf
+.fi
+.TP
+int
+\f3\%pfPipeWindow::getPVChanIndex\fP(pfPipeVideoChannel\ *pvchan);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::bindPVChans\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::unbindPVChans\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfPipeWindow::attach\fP(pfPipeWindow\ *pw);
+.nf
+.fi
+.TP
+int
+\f3\%pfPipeWindow::attachWin\fP(pfWindow\ *w);
+.nf
+.fi
+.TP
+pfFBConfig
+\f3\%pfPipeWindow::chooseFBConfig\fP(pfWSConnection\ dsp,
+'in +2
+'ll -2
+int\ screen,
+int\ *attr);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::close\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::closeGL\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::config\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfPipeWindow::isOpen\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfPipeWindow::isManaged\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfPipeWindow::mQuery\fP(int\ *which,
+'in +2
+'ll -2
+int\ *dst);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::open\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfPipeWindow::query\fP(int\ which,
+'in +2
+'ll -2
+int\ *dst);
+.in
+.ll
+.nf
+.fi
+.TP
+pfWindow*
+\f3\%pfPipeWindow::select\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::attachSwapGroup\fP(pfPipeWindow*\ pwin1);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::attachWinSwapGroup\fP(pfWindow*\ win);
+.nf
+.fi
+.TP
+int
+\f3\%pfPipeWindow::inSwapGroup\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::setSwapBarrier\fP(int\ barrier);
+.nf
+.fi
+.TP
+int
+\f3\%pfPipeWindow::getSwapBarrier\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::swapBuffers\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::addChan\fP(pfChannel\ *chan);
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::insertChan\fP(int\ where,
+'in +2
+'ll -2
+pfChannel\ *chan);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::moveChan\fP(int\ where,
+'in +2
+'ll -2
+pfChannel\ *chan);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPipeWindow::removeChan\fP(pfChannel\ *chan);
+.nf
+.fi
+.TP
+extern void
+\f3\%pfInitGfx\fP(void);
+.fi
+
+.Ex
+.nf
+
+/* pfPipeWindow-specific types */
+typedef void (*pfPWinFuncType)(pfPipeWindow *pw);
+
+/* X-Window system based Performer types */
+typedef Display         *pfWSConnection;
+typedef XVisualInfo     pfFBConfig;
+typedef Window          pfWSWindow;
+typedef Drawable        pfWSDrawable;
+
+typedef GLXFBConfigSGIX pfGLXFBConfig;
+typedef GLXContext      pfGLContext;
+.Ee
+.fi
+.na
+
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfPipeWindow\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfPipeWindow\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfPipeWindow\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH PARAMETERS
+.TP \w'pwin\ \ 'u
+\f2pwin\fP
+identifies a pfPipeWindow.
+.TP
+\f2dsp\fP
+identifies a pfWSConnection.
+.TP
+\f2wsw\fP
+identifies a pfWSWindow.
+.TP
+\f2gxw\fP
+identifies a pfWSDrawable.
+.TP
+\f2gc\fP
+identifies a pfGLContext.
+.SH DESCRIPTION
+
+OpenGL Performer programs render a pfChannel to a pfPipeWindow of the same
+parent pfPipe. Multiple pfPipeWindows can be open on a single pfPipe. A
+pfPipe and all of its windows have the same screen, or hardware graphics pipeline.
+By default, pfChannels are assigned to the first
+pfPipeWindow of a pfPipe.  pfChannels can be removed from the pfPipeWindow and
+assigned to other pfPipeWindows.
+pfPipeWindows can be opened/closed and created at any time.
+Refer to the \f3\%pfPipe\fP man page for more information on how pfPipeWindows
+fit into the hierarchy of pfPipes, pfPipeWindows, and pfChannels.
+
+pfPipeWindows are similar to pfWindows but are tracked/maintained by
+libpf and are needed by libpf to draw pfChannels.  Because of their
+similarity, many of the pfPipeWindow routines are identical to
+pfWindow routines except for the fact that the pfPWin<*> routines
+operate on a pfPipeWindow and the pfWin<*> routines operate on a
+pfWindow.  These corresponding routines are listed in the table below
+and their functionality is documented in the pfWindow man page.
+Routines documented here have special extended functionality for
+pfPipeWindows.
+
+.ne 34
+.TS
+center tab($);
+C | C
+L | L .
+pfPipeWindow routine$pfWindow routine
+_
+pfPWinAspect$pfWinAspect
+pfPWinFBConfig$pfWinFBConfig
+pfPWinFBConfigAttrs$pfWinFBConfigAttrs
+pfPWinFBConfigData$pfWinFBConfigData
+pfPWinFBConfigId$pfWinFBConfigId
+pfPWinFullScreen$pfWinFullScreen
+pfPWinGLCxt$pfWinGLCxt
+pfPWinIndex$pfWinIndex
+pfPWinMode$pfWinMode
+pfPWinName$pfWinName
+pfPWinOrigin$pfWinOrigin
+pfPWinOriginSize$pfWinOriginSize
+pfPWinOverlayWin$pfWinOverlayWin
+pfPWinScreen$pfWinScreen
+pfPWinShare$pfWinShare
+pfPWinSize$pfWinSize
+pfPWinStatsWin$pfWinStatsWin
+pfPWinWSConnectionName$pfWinWSConnectionName
+pfPWinWSDrawable$pfWinWSDrawable
+pfPWinWSWindow$pfWinWSWindow
+pfGetPWinAspect$pfGetWinAspect
+pfGetPWinCurOriginSize$pfGetWinCurOriginSize
+pfGetPWinCurScreenOriginSize$pfGetWinCurScreenOriginSize
+pfGetPWinCurState$pfGetWinCurState
+pfGetPWinCurWSDrawable$pfGetWinCurWSDrawable
+pfGetPWinFBConfig$pfGetWinFBConfig
+pfGetPWinFBConfigAttrs$pfGetWinFBConfigAttrs
+pfGetPWinFBConfigData$pfGetWinFBConfigData
+pfGetPWinFBConfigId$pfGetWinFBConfigId
+pfGetPWinGLCxt$pfGetWinGLCxt
+pfGetPWinIndex$pfGetWinIndex
+pfGetPWinList$pfGetWinList
+pfGetPWinMode$pfGetWinMode
+pfGetPWinName$pfGetWinName
+pfGetPWinOrigin$pfGetWinOrigin
+pfGetPWinOverlayWin$pfGetWinOverlayWin
+pfGetPWinScreen$pfGetWinScreen
+pfGetPWinSelect$pfGetWinSelect
+pfGetPWinShare$pfGetWinShare
+pfGetPWinSize$pfGetWinSize
+
+.TE
+
+.ne 16
+.TS
+center tab($);
+C | C
+L | L .
+pfPipeWindow routine$pfWindow routine
+_
+pfGetPWinStatsWin$pfGetWinStatsWin
+pfGetPWinType$pfGetWinType
+pfGetPWinWSConnectionName$pfGetWinWSConnectionName
+pfGetPWinWSDrawable$pfGetWinWSDrawable
+pfGetPWinWSWindow$pfGetWinWSWindow
+pfChoosePWinFBConfig$pfChooseWinFBConfig
+pfAttachPWin$pfAttachWin
+pfSelectPWin$pfSelectWin
+pfAttachPWinSwapGroup$pfAttachWinSwapGroup
+pfAttachPWinWinSwapGroup$pfAttachWinSwapGroup
+pfPWinInSwapGroup$pfWinInSwapGroup
+pfPWinSwapBarrier$pfWinSwapBarrier
+pfGetPWinSwapBarrier$pfGetWinSwapBarrier
+pfSwapPWinBuffers$pfSwapWinBuffers
+pfIsPWinOpen$pfIsWinOpen
+pfIsManagedPWin$pfIsManagedWin
+pfQueryPWin$pfQueryWin
+pfMQueryPWin$pfMQueryWin
+.TE
+
+\f3\%pfPipeWindow::new\fP
+creates and returns a handle to a pfPipeWindow on the screen managed by
+\f2pipe\fP.
+Like other pfUpdatables, pfPipeWindows are always allocated from shared
+memory.
+\f3\%new pfPipeWindow\fP creates and returns a handle to a pfPipeWindow.
+Like other pfUpdatables, pfPipeWindows are always allocated from
+shared memory and cannot be created statically, on the stack or in
+arrays.
+The pipe of a pfPipeWindow cannot be changed.
+\f3\%pfGetPWinPipe\fP returns a pointer to the pfPipe of \f2pwin\fP.
+Like other pfObjects, pfPipeWindows must be created in the application
+process.
+
+\f3\%pfPipeWindow::getClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfPipeWindow\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfPipeWindow::getClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking the
+virtual function \f3\%getType\fP on any instance of class
+\f3\%pfPipeWindow\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use  the member
+function \f3\%isOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+
+\f3\%pfWindow::setFBConfigId\fP allows you to directly set the
+OpenGL X visual id to be used in configuring the resulting OpenGL/X window.
+\f3\%pfWindow::getFBConfigId\fP will return the current
+OpenGL visual id of the window (or -1 if the id is not known).
+This routine is useful in multiprocess operation if you want
+to be able to directly specify the framebuffer configuration of an X window
+in the application process.
+See the \f3\%XVisualIDFromVisual(3X11)\fP and \f3\%XGetVisualInfo(3X11)\fP
+man pages for more information about X visuals.
+
+
+\f3\%pfPipeWindow::setscreen\fP will set the screen of
+the pfPipeWindow and on the parent pfPipe.
+Once set, the screen cannot be changed.  If the screen of the parent
+pfPipe had already been set when the pfPipeWindow was created, the
+pfPipeWindow will inherit that screen setting and will not accept another.
+The pfPipeWindow will direct all rendering comments to the hardware
+graphics pipeline specified by \f2screen\fP.  As with pfWindows, if a
+screen is never set, the default screen of the current window system
+connection will be set as the screen when the window is opened with
+\f3\%pfPipeWindow::open\fP.
+\f3\%pfPipeWindow::getScreen\fP will return the
+screen of the pfPipeWindow.  If the screen has not yet been set, (-1)
+will be returned.
+See the \f3\%pfGetCurWSConnection\fP man page for more information on the
+specification of a default screen.
+See the \f3\%pfPipe::setScreen\fP man page for
+special restrictions and proper specification of pfPipe and pfPipeWindow screens
+in multipipe configurations.
+
+\f3\%pfPipeWindow::setWSConnectionName\fP allows you to
+specify the exact window server and default screen for the successive opening
+of the window. This can be used for specifying remote displays or on
+machines running more than one window server.
+\f3\%pfPipeWindow::getWSConnectionName\fP will return
+the name specifying the current window server target.
+As with the setting of screens, a window server target specified on a pfPipe
+will take precedence over a target set on a pfPipeWindow. If a window server
+target is not specified for the parent pfPipe of a pfPipeWindow, the parent
+pfPipe will inherit the window setting.   Because of these restrictions,
+this routine must be called in the application process, before the first
+call to \f3\%pfFrame\fP.
+See the \f3\%pfPipe::setScreen\fP man page for
+special restrictions and proper specification of pfPipe and pfPipeWindow screens
+in multipipe configurations.
+
+\f3\%pfPipeWindow::getIndex\fP returns the
+index of the pfPipeWindow in the pfPipeWindow list of
+the parent pfPipe.
+
+pfChannels are assigned to a pfPipeWindow upon their creation.
+pfPipeWindows also have list-style API for adding, removing, inserting,
+and reordering pfChannels on a pfPipeWindow:
+\f3\%pfPipeWindow::addChan\fP will append \f2chan\fP as the last pfChannel of
+the pfPipeWindow and
+and returns the resulting index or (-1) if an error was encountered.
+\f3\%pfPipeWindow::insertChan\fP will insert \f2chan\fP as the \f2where\fPth pfChannel
+of the pfPipeWindow.
+\f3\%pfPipeWindow::moveChan\fP will move \f2chan\fP from its current position in
+the pfChannel list of the pfPipeWindow to position \f2where\fP.  If \f2chan\fP
+does not belong to the pfPipeWindow, no action is taken and an error flag
+of (-1) is returned; otherwise, \f2where\fP is returned.
+\f3\%pfPipeWindow::removeChan\fP will remove \f2chan\fP from the pfPipeWindow.
+If \f2chan\fP does not belong to the pfPipeWindow, no action is done and
+an error flag of (-1) is returned.  Otherwise, the previous index of
+\f2chan\fP is returned.
+\f3\%pfPipeWindow::getChan\fP returns a pointer to the \f2index\fPth pfChannel of
+the pfPipeWindow. \f3\%pfPipeWindow::getNumChans\fP returns the number of pfChannels attached
+to the pfPipeWindow.
+\f3\%pfPipeWindow::getChanIndex\fP returns the index of the \f2chan\fP
+in the channel list, or (-1) if the pfChannel is not attached to the pfPipeWindow.
+
+\f3\%pfPipeWindow::close\fP can be called from the application process
+to close a window.  However, if additional draw process work
+is needed to be done, a \f3\%pfPipeWindow::config\fP draw process callback should
+be used.
+
+\f3\%pfPipeWindow::config\fP, called from the application process,
+will trigger the configuration callback
+function to be called in the draw process for the current frame.
+If no user configuration callback function has been specified,
+a default configuration function will be called that will
+open and initialize the pfPipeWindow.
+\f3\%pfPipeWindow::setConfigFunc\fP, called from the application process,
+specifies a draw process callback function, \f2func\fP, to
+configure the pfPipeWindow.  The configure function can be used to make draw process
+calls to open, initialize, and close pfPipeWindows.
+In this window configuration callback function \f3\%pfPipeWindow::open\fP can
+be called on the pfPipeWindow, or an OpenGL window
+can be created and assigned to the pfPipeWindow.
+\f3\%pfGetPWinConfigFunc\fP returns the pointer to the user-specified
+window configuration callback function, or NULL of no such function has
+been set.  If the application is multiprocessed, the window is opened
+asynchronously in the DRAW process.  The draw process is activated by a call
+to \f3\%pfFrame\fP. This means that an immediate query of state from the APP process
+after an APP process call to \f3\%pfPipeWindow::open\fP or
+\f3\%pfPipeWindow::config\fP may not return valid results.
+
+\f3\%pfPipeWindow::open\fP will cause
+the pfPipeWindow to be opened and initialized via
+\f3\%pfInitGfx\fP. If called from the application process,
+the pfPipeWindow will be automatically opened in the draw process
+for the corresponding frame.  If called in the draw process,
+the pfPipeWindow will be opened automatically.
+Similarly, \f3\%pfPipeWindow::close\fP and \f3\%pfPipeWindow::closeGL\fP
+can be called from either the application process or the draw process and
+will cause the the pfPipeWindow or the graphics context, respectively,
+to be closed in the draw process for the given frame. If application specific work
+needs to be done in the draw process for manipulating pfPipeWindows,
+\f3\%pfPipeWindow::config\fP should be used.
+
+OpenGL Performer automatically calls \f3\%pfInitGfx\fP for windows that it creates
+and opens. For pfPipeWindows, \f3\%pfInitGfx\fP does the same operations as for
+pfWindows, and in addition, will
+apply a default material and a default MODULATE texture environment
+(\f3\%pfTexEnv::apply\fP), and enable backface culling
+(\f3\%pfCullFace\fP(\f3\%PFCF_BACK\fP)).
+
+\f3\%pfPipeWindow::setWinList\fP can be used to specify a pfList of pfWindows, \f2wlist\fP,
+that can draw into a single pfPipeWindow. This enables a pfPipeWindow to
+maintain a list of alternate framebuffer configurations for the base pfPipeWindow.
+A pfPipeWindow always maintains a default main graphics pfWindow and
+a pfWindow list.  Two of the windows in this list are
+so commonly needed that they have special names and can be
+created automatically for the user: OVERLAY and STATS.
+The user can also add his own pfWindows to the pfWindow list for additional
+configurations.  This list may only hold pfWindows, NOT pfPipeWindows.
+With window lists, we have an effective pfWindow
+hierarchy of: screen->pfPipe->pfPipeWindow[graphics, stats, overlay, ...]->pfChannel(s).
+See the \f3\%pfWinList\fP
+man page for more information on these alternate framebuffer
+configuration windows.
+
+\f3\%pfPipeWindow::setIndex\fP selects pfWindow \f2index\fP
+from the alternate configuration window list to be the current pfWindow the
+pfPipeWindow shall render to.
+All the pfChannels attached to the pfPipeWindow will automatically
+be drawn into this current pfWindow.  See \f3\%pfWindow::setIndex\fP
+for more details of this operation.
+\f3\%pfPipeWindow::getIndex\fP will return the current
+index of the pfPipeWindow.
+
+\f3\%pfPipeWindow::setWinType\fP
+sets the type of a pfPipeWindow where \f2type\fP is an or-ed
+bitmask that may contain the type constants listed below.
+\f3\%pfPipeWindow::getWinType\fP returns the type of a pfPipeWindow.
+A change in the type of a pfPipeWindow takes effect upon the call
+to \f3\%pfPipeWindow::open\fP.
+The type of an open pfPipeWindow cannot be changed.
+The pfWindow type attributes all start with \f3\%PFPWIN_TYPE_\fP and are:
+.RS
+.TP
+\f3\%PFPWIN_TYPE_X\fP
+has identical characteristics to the \f3\%PFWIN_TYPE_X\fP specification for
+pfWindows.  See the \f3\%pfWindow::setType\fP man
+page for more information.
+.TP
+\f3\%PFPWIN_TYPE_SHARE\fP
+Specifies that this window should be automatically attached to the
+first pfPipeWindow on the parent pfPipe.  See the
+\f3\%pfWindow::attach\fP man page for more details.
+.TP
+\f3\%PFPWIN_TYPE_STATS\fP
+has identical characteristics to the \f3\%PFWIN_TYPE_STATS\fP specification for
+pfWindows.  See the \f3\%pfWindow::setType\fP man
+page for more information.
+.TP
+\f3\%PFPWIN_TYPE_PBUFFER\fP
+The window drawable will be created in a pbuffer.  For this, you must
+also specify an GLXFBConfigSGIX with
+\f3\%pfPipeWindow::setFBConfig\fP before
+the window is opened.
+.TP
+\f3\%PFPWIN_TYPE_NOXEVENTS\fP
+OpenGL Performer will not track X configuration events (resizing,
+repositioning, etc.) on this window.  This can save a little bit
+of system overhead so for a deployed, static, real-time flight
+simulator in "training" mode where every little bit counts, use
+this.  In development mode, or for interactive applications, you
+probably want to leave this off.
+.TP
+\f3\%PFPWIN_TYPE_UNMANAGED\fP
+OpenGL Performer will not do automatic X window management on this window.
+This includes size and position tracking, resizing of alternate configuration
+windows, and swapbuffers. OpenGL Performer will still make the graphics
+context of this window current if it is open for a pfPipe to render to and
+has attached pfChannels. pfPipeWindows with drawables that are of type
+GLXPbufferSGIX or Pixmap are automatically made unmanaged.
+.RE
+
+\f3\%pfPipeWindow::getOrigin\fP returns
+the cached parent relative origin of the pfWindow, if open,
+from the last time the window size was set or an X configuration event
+was detected.
+Otherwise it returns the origin and size set
+by \f3\%pfPipeWindow::setOrigin\fP.
+
+\f3\%pfPipeWindow::getSize\fP returns
+the cached size of the pfWindow, if open,
+from the last time the window size was set or an X configuration event
+was detected. Otherwise it returns the size set
+by \f3\%pfPipeWindow::setSize\fP.
+
+\f3\%pfPipeWindow::getScreenOrigin\fP returns
+the cached screen relative origin of the pfWindow, if open,
+from the last time the \f2pfPipeWindow\fP size was set or an X
+configuration event was detected.
+Otherwise it returns the origin and size set
+by \f3\%pfPipeWindow::setOrigin\fP.
+
+
+\f3\%pfPipeWindow::setPVChan\fP sets pfPipeVideoChannel
+\f2pvchan\fP for the pfPipeWindow on which it is invoked
+based on the index \f2num\fP.
+\f3\%pfPipeWindow::getPVChan\fP performs the opposite
+task, returning a pointer to the \f2num\fP'th pfPipeVideoChannel of the
+pfPipeWindow.
+The total number of pfPipeVideoChannels associated with the pfPipeWindow
+is returned by \f3\%pfPipeWindow::getNumPVChans\fP.
+
+\f3\%pfPipeWindow::addPVChan\fP adds the
+pfPipeVideoChannel \f2pvchan\fP to a pfPipeWindow and returns the
+resulting index or (-1) if an error was encountered. If \f2pvchan\fP
+has not already been assigned a hardware video channel, then the
+next active hardware video channel after the previous pfPipeVideoChannel
+on the pfPipeWindow will be assigned to the new pfPipeVideoChannel.
+This assignment can be changed with
+\f3\%pfPipeVideoChannel::setId\fP.
+pfPipeWindows start out with an initial pfPipeVideoChannel that will
+reference the first active hardware video channel.
+
+\f3\%pfPipeWindow::removePVChan\fP removes
+the pfPipeVideoChannel  \f2pvchan\fP from a pfPipeWindow using the
+pfPipeVideoChannel's pointer as search through the list, while
+\f3\%pfPipeWindow::removePVChanIndex\fP
+is used to remove the pfPipeVideoChannel indexed by \f2num\fP from
+the pfPipeWindow's pfPipeVideoChannel list.
+
+The index value can be obtained from
+\f3\%pfPipeWindow::getPVChanIndex\fP which
+returns the index of pfPipeVideoChannel \f2pvchan\fP.
+The opposite action is provided by
+\f3\%pfPipeWindow::getPVChanId\fP which accepts
+the argument \f2num\fP and returns the pointer to the \f2num\fP'th
+pfPipeVideoChannel of the indicated pfPipeWindow.
+
+All of the pfPipeVideoChannels associated with a pfPipeWindow can
+be bound with
+\f3\%pfPipeWindow::bindPVChans\fP
+and unbound with
+\f3\%pfPipeWindow::unbindPVChans\fP.
+
+\f3\%pfPipeWindow::getPosPVChan\fP
+returns the pointer to the pfPipeVideoChannel on
+the pfPipeWindow
+that contains the screen relative position \f2x\fP, \f2y\fPx.
+This can be useful for getting the pfPipeVideoChannel that
+contains the mouse.
+
+\f3\%pfPipeWindow::attach\fP will add the windows
+of the share group of \f2pwin1\fP to that of \f2pwin0\fP.
+\f3\%pfPipeWindow::attachWin\fP will place the
+pfWindow \f2win\fP in the share group of the pfPipeWindow.
+pfPipeWindow share groups can contain pfWindow so long as the primary group window is
+a pfPipeWindow.  This is useful if you want to have a process sproced
+off the DRAW process with a pfWindow and graphics context for creating
+OpenGL display lists and textures shared with the pfPipeWindow of the
+main drawing process.
+
+\f3\%pfPipeWindow::attachSwapGroup\fP will add the windows
+of the swap group of \f2pwin1\fP to that of \f2pwin0\fP.
+\f3\%pfPipeWindow::attachWinSwapGroup\fP will place the
+pfWindow \f2win\fP in the swap group of the pfPipeWindow.
+pfPipeWindow swap groups can contain pfWindow so long as the primary group window is
+a pfPipeWindow.  The swap group API is only supported under OpenGL operation.
+OpenGL programs can use the \f3\%PFCHAN_SWAPBUFFERS_HW\fP share token
+with pfChannel share groups to easily and automatically create window swap groups.
+
+.SH EXAMPLES
+
+The following is an example of basic pfPipeWindow creation:
+.Ex
+.nf
+
+{ /* in the application process after pfConfig() */
+	pfPipeWindow *pw;
+	pw = new pfPipeWindow(pfGetPipe(0));
+	pw->setName("PipeWin");
+	pw->setOriginSize(0, 0, 500, 500);
+	pw->setWinType(PFPWIN_TYPE_X);
+	pw->open();
+	/* set off the draw process to open window */
+	pfFrame();
+}
+.Ee
+.fi
+.na
+
+
+If special draw process operations are to be done with the
+opening of the window, a pfConfigPWin callback function
+should be used.
+.Ex
+.nf
+
+{
+	/* in the application process pfPipeWindow init callback */
+	pw->setConfigFunc(OpenPipeWin);
+	/* trigger the draw process to call the config callback
+	 * for this frame
+	 */
+	pw->config();
+}
+/* in the draw process pfPipeWindow init callback */
+void OpenPipeWin(pfPipeWindow *pw)
+{
+	pw->open();
+	/* do other application specific draw process work,
+	 * such as downloading scene textures, displaying
+	 * welcome messages, etc.
+	 */
+}
+.Ee
+.fi
+.na
+
+
+The following is an example that shows the creation of multiple
+pfPipeWindows for a single pfPipe and the assignment of pfChannels
+to the different windows:
+.Ex
+.nf
+
+{
+    pfChannel *chan[MAX_CHANS];
+    pfPipeWindow *pwin[MAX_PWINS];
+    pfPipe *p = pfGetPipe(0);
+
+    for (int loop=0; loop < NumWins; loop++)
+    {
+        pfPipeWindow *pw;
+        char str[PF_MAXSTRING];
+        pwin[loop] = new pfPipeWindow(p);
+        sprintf(str, "OpenGL Performer - Win %d", loop);
+        pwin[loop]->setName(str);
+        pwin[loop]->setOriginSize((loop&0x1)*315, ((loop&0x2)>>1)*340, 300, 300);
+	pwin[loop]->setConfigFunc(OpenPipeWin);
+        pwin[loop]->config();
+    }
+
+    /* Create and configure a pfChannel for each pfPipeWindow. */
+    for (int loop=0; loop < NumWins; loop++)
+    {
+        chan[loop] = new pfChannel(p);
+        pwin[loop]->addChan(chan[loop]);
+    }
+
+    /* set off the draw process */
+    pfFrame();
+}
+.Ee
+.fi
+.na
+
+
+\f3\%pfOpenPWin\fP and \f3\%pfClosePWin\fP can both be called from the
+application process, or from the draw process.
+The following example demonstrates using \f3\%pfConfigPWin\fP to
+close a pfPipeWindow:
+.Ex
+.nf
+
+{
+    /* in the application process specify a close config func */
+    pfPWinConfigFunc(pw,ClosePipeWin);
+    pfConfigPWin(pw);
+
+}
+
+/* in the draw process pfPipeWindow init callback */
+void ClosePipeWin(pfPipeWindow *pw)
+{
+    pfClosePWin(pw);
+    /* do other application specific draw process calls */
+}
+.Ee
+.fi
+.na
+
+
+The following example demonstrates using \f3\%pfConfigPWin\fP to
+close a pfPipeWindow:
+.Ex
+.nf
+
+{
+    /* in the application process specify a close config func */
+    pw->setConfigFunc(ClosePipeWin);
+    pw->config();
+
+}
+
+/* in the draw process pfPipeWindow init callback */
+void ClosePipeWin(pfPipeWindow *pw)
+{
+    pw->close();
+    /* do other application specific draw process calls */
+}
+.Ee
+.fi
+.na
+
+.SH NOTES
+
+pfPipeWindows handle the multiprocessing details of OpenGL Performer applications
+for pfWindows. pfPipeWindows must be created in the application process.
+However, with some minor exceptions, pfPipeWindows may be configured, opened,
+closed, and edited in either the  application process or draw process.
+Typically, a pfPipeWindow is created and configured in the application process.
+Custom graphics state is initialized in a
+\f3\%pfPipeWindow::setConfigFunc\fP
+callback function.
+The pfPipeWindow of a channel or a channel's position in a pfPipeWindow list
+may only be modified in the application process.
+The specification of the current drawing window with
+\f3\%pfPipeWindow::select\fP
+must be done in the drawing process.
+Explicit specification of the pfGLContext or pfFBConfig
+must be done in the drawing process.
+pfPipeWindow queries are also best done in the draw process as the query
+may have to access the graphics context to provide the requested information.
+
+The following table shows from which process pfPipeWindow routines may
+be called.
+.ne 34
+.TS
+center tab($);
+C | C | C
+L | L | L.
+pfPipeWindow routine$Application Process$Draw Process
+_
+pfNewPWin$Yes$No
+pfPWinAspect$Yes$Yes
+pfPWinConfigFunc$Yes$No
+pfPWinFBConfig$Yes$No
+pfPWinFBConfigAttrs$Yes$Yes
+pfPWinFBConfigData$No$Yes
+pfPWinFBConfigId$Yes$Yes
+pfPWinFullScreen$Yes$Yes
+pfPWinGLCxt$No$Yes
+pfPWinIndex$Yes$Yes
+pfPWinList$Yes$Yes
+pfPWinMode$Yes$Yes
+pfPWinName$Yes$Yes
+pfPWinOrigin$Yes$Yes
+pfPWinOriginSize$Yes$Yes
+pfPWinOverlayWin$Yes$Yes
+pfPWinScreen$Yes$Yes
+pfPWinShare$Yes$Yes
+pfPWinSize$Yes$Yes
+pfPWinStatsWin$Yes$Yes
+pfPWinType$Yes$Yes
+pfPWinWSConnectionName$Yes$No
+pfPWinWSDrawable$Yes$Yes
+pfPWinWSWindow$Yes$Yes
+.TE
+
+.ne 16
+.TS
+center tab($);
+C | C | C
+L | L | L.
+pfPipeWindow routine$Application Process$Draw Process
+_
+pfAttachPWin$Yes$Yes
+pfPWinAddPVChan$Yes$Yes
+pfClosePWin$Yes$Yes
+pfClosePWinGL$Yes$Yes
+pfConfigPWin$Yes$Yes
+pfOpenPWin$Yes$Yes
+pfIsPWinOpen$Yes$Yes
+pfMQueryPWin$No$Yes
+pfQueryPWin$No$Yes
+pfChoosePWinFBConfig$No$Yes
+pfSelectPWin$No$Yes
+pfAttachPWinSwapGroup$Yes$Yes
+pfPWinSwapBarrier$Yes$Yes
+pfSwapPWinBuffers$No$Yes
+pfGetNumChans$Yes$Yes
+pfAddChan$Yes$No
+pfGetChan$Yes$Yes
+pfInsertChan$Yes$No
+pfMoveChan$Yes$No
+pfRemoveChan$Yes$No
+.TE
+
+Note that whenever any pfObjects are given to a pfPipeWindow,
+such as \f3\%pfPipeWindow::setWinList\fP,
+the data must be valid for access by the graphics process.
+This data, such as pfLists and pfWindows, should always be allocated
+from shared memory.
+Structures provided by X, such as that returned by
+\f3\%pfPipeWindow::chooseFBConfig\fP, or
+\f3\%pfChooseFBConfig\fP, will not have been allocated in shared memory.
+Therefore, those routines must be called from the draw process.
+Under OpenGL operation, \f3\%pfWindow::setFBConfigId\fP
+can be used to set the framebuffer configuration of an X window in the
+application process.
+
+pfPipeWindows support windows in the multiprocessed libpf
+environment and are the glue between pfChannels and pfPipes.
+There are times when you might want to use pfWindows, instead of pfPipeWindows,
+even in a libpf application.  For example, popping up a simple dialog
+window in the draw process should use pfWindows and not pfPipeWindows.
+Additionally, if you want to maintain alternate windows with different
+visual (framebuffer) configurations for your pfPipeWindow, you use
+pfWindows that are alternate framebuffer configurations for the
+base pfPipeWindow.
+The PFWIN_STATS_WIN, PFWIN_OVERLAY_WIN, and other pfPWinList windows
+must themselves be pfWindows and not pfPipeWindows.
+See the pfPWinList routine below and the pfWindow man page
+for more information.
+
+\f3\%X Window origin and size\fP:
+There are some subtle issues in the management of origin and size of X
+windows.It can be very expensive to immediately obtain the
+current screen relative origin of a window, particularly if the
+window is in a hierarchy.  pfPipeWindows have the size and position
+of the window tracked by the application process. However, it is still
+recommended that user code should not rely on knowning the up to date screen
+relative origin but should be window-coordinate relative to be
+efficient and reliable.
+
+
+\f3\%Gang Swap\fP
+Swap groups can contain windows from separate pfPipes rendering to different
+graphics pipelines and force that their double-buffering is synchronized so that
+they are guaranteed to always be displaying the same frame and have their
+hardware swapbuffers happen simultaneously. This is often referred to as Gang Swap.
+For this to work, you must first have the graphics pipelines genlocked.
+See the \f3\%genlock(7)\fP man page for more informations.
+Next, you must connect the proper cable between the SwapReady connectors
+on the graphics pipelines.  On the InfiniteReality this is a simple
+BNC cable of any Ohms.
+
+.SH BUGS
+
+
+pfPipeWindows cannot be deleted.
+
+Detach from share groups and swap groups is not supported.
+
+.SH SEE ALSO
+pfChannel,
+pfPipe,
+pfWindow,
+pfGetCurWSConnection,
+genlock,
+XGetVisualInfo,
+XVisualIDFromVisual

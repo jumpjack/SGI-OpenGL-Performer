@@ -1,0 +1,261 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfVec2" "3pf"
+.SH NAME
+.upperok
+.B pfAddScaledVec2,
+.B pfAddVec2,
+.B pfAlmostEqualVec2,
+.B pfCombineVec2,
+.B pfCopyVec2,
+.B pfDistancePt2,
+.B pfDotVec2,
+.B pfEqualVec2,
+.B pfLengthVec2,
+.B pfNegateVec2,
+.B pfNormalizeVec2,
+.B pfScaleVec2,
+.B pfSetVec2,
+.B pfSqrDistancePt2,
+.B pfSubVec2
+\- 
+Set and operate on 2-component vectors
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'float\ \ \ 'u
+#include <Performer/pr.h>
+.nf
+.fi
+.TP
+#include <Performer/prmath.h>
+.nf
+.fi
+.TP
+void
+\f3\%pfAddScaledVec2\fP(pfVec2\ dst,
+'in +2
+'ll -2
+const\ pfVec2\ v1,
+float\ s,
+const\ pfVec2\ v2);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfAddVec2\fP(pfVec2\ dst,
+'in +2
+'ll -2
+const\ pfVec2\ v1,
+const\ pfVec2\ v2);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfAlmostEqualVec2\fP(const\ pfVec2\ v1,
+'in +2
+'ll -2
+const\ pfVec2\ v2,
+float\ tol);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCombineVec2\fP(pfVec2\ dst,
+'in +2
+'ll -2
+float\ s1,
+const\ pfVec2\ v1,
+float\ s2,
+const\ pfVec2\ v2);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCopyVec2\fP(pfVec2\ dst,
+'in +2
+'ll -2
+const\ pfVec2\ v);
+.in
+.ll
+.nf
+.fi
+.TP
+float
+\f3\%pfDistancePt2\fP(const\ pfVec2\ pt1,
+'in +2
+'ll -2
+const\ pfVec2\ pt2);
+.in
+.ll
+.nf
+.fi
+.TP
+float
+\f3\%pfDotVec2\fP(const\ pfVec2\ v1,
+'in +2
+'ll -2
+const\ pfVec2\ v2);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfEqualVec2\fP(const\ pfVec2\ v1,
+'in +2
+'ll -2
+const\ pfVec2\ v2);
+.in
+.ll
+.nf
+.fi
+.TP
+float
+\f3\%pfLengthVec2\fP(const\ pfVec2\ v);
+.nf
+.fi
+.TP
+void
+\f3\%pfNegateVec2\fP(pfVec2\ dst,
+'in +2
+'ll -2
+const\ pfVec2\ v);
+.in
+.ll
+.nf
+.fi
+.TP
+float
+\f3\%pfNormalizeVec2\fP(pfVec2\ v);
+.nf
+.fi
+.TP
+void
+\f3\%pfScaleVec2\fP(pfVec2\ dst,
+'in +2
+'ll -2
+float\ s,
+const\ pfVec2\ v);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSetVec2\fP(pfVec2\ dst,
+'in +2
+'ll -2
+float\ x,
+float\ y);
+.in
+.ll
+.nf
+.fi
+.TP
+float
+\f3\%pfSqrDistancePt2\fP(const\ pfVec2\ pt1,
+'in +2
+'ll -2
+const\ pfVec2\ pt2);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSubVec2\fP(pfVec2\ dst,
+'in +2
+'ll -2
+const\ pfVec2\ v1,
+const\ pfVec2\ v2);
+.in
+.ll
+.fi
+
+.Ex
+.nf
+
+typedef float pfVec2[2];
+.Ee
+.fi
+.na
+
+.SH DESCRIPTION
+
+Math functions for 2-component vectors.  Most of these routines have
+macro equivalents.
+
+
+\f3\%pfSetVec2\fP(dst, x, y): \f2dst\fP[0] = \f2x\fP, \f2dst\fP[1] = \f2y\fP.
+Macro equivalent is  \f3\%PFSET_VEC2\fP.
+
+\f3\%pfCopyVec2\fP(dst, v): \f2dst\fP = \f2v\fP.
+Macro equivalent is  \f3\%PFCOPY_VEC2\fP.
+
+\f3\%pfNegateVec2\fP(dst, v): \f2dst\fP = -\f2v\fP.
+Macro equivalent is  \f3\%PFNEGATE_VEC2\fP.
+
+\f3\%pfAddVec2\fP(dst, v1, v2): \f2dst\fP = \f2v1\fP + \f2v2\fP.  Sets \f2dst\fP to
+the sum of vectors \f2v1\fP and \f2v2\fP.  Macro equivalent is \f3\%PFADD_VEC2\fP.
+
+\f3\%pfSubVec2\fP(dst, v1, v2): \f2dst\fP = \f2v1\fP - \f2v2\fP.  Sets \f2dst\fP to
+the difference of \f2v1\fP and \f2v2\fP.  Macro equivalent is
+\f3\%PFSUB_VEC2\fP.
+
+\f3\%pfAddScaledVec2\fP(dst, v1, s, v2): \f2dst\fP = \f2v1\fP + \f2s\fP *
+\f2v2\fP.  Sets \f2dst\fP to the vector \f2v1\fP plus the vector \f2v2\fP
+scaled by \f2s\fP.  Macro equivalent is  \f3\%PFADD_SCALED_VEC2\fP.
+
+\f3\%pfScaleVec2\fP(dst, s, v): \f2dst\fP = \f2s\fP * \f2v1\fP.  Sets \f2dst\fP to
+the vector \f2v\fP scaled by \f2s\fP.  Macro equivalent is  \f3\%PFSCALE_VEC2\fP.
+
+\f3\%pfCombineVec2\fP(dst, s1, v1, s2, v2): \f2dst\fP = \f2s1\fP * \f2v1\fP +
+\f2s2\fP * \f2v2\fP.  Sets \f2dst\fP to be the linear combination of \f2v1\fP
+and \f2v2\fP with scales \f2s1\fP and \f2s2\fP, respectively.  Macro
+equivalent: \f3\%PFCOMBINE_VEC2\fP.
+
+\f3\%pfNormalizeVec2\fP(v):  \f2v\fP = \f2v\fP / length(\f2v\fP).  Normalizes the
+vector \f2v\fP to have unit length and returns the original length of the
+vector.
+
+\f3\%pfDotVec2\fP(v1, v2) = \f2v1\fP dot \f2v2\fP = \f2v1\fP[0] * \f2v2\fP[0] +
+\f2v1\fP[1] * \f2v2\fP[1] .  Returns dot product of the vectors \f2v1\fP and
+\f2v2\fP.  Macro equivalent is  \f3\%PFDOT_VEC2\fP.
+
+\f3\%pfLengthVec2\fP(v) = |v| = sqrt(\f2v\fP dot \f2v\fP).  Returns length of
+the vector \f2v\fP.  Macro equivalent is  \f3\%PFLENGTH_VEC2\fP.
+
+\f3\%pfSqrDistancePt2\fP(v1, v2) = (\f2v1\fP - \f2v2\fP) dot (\f2v1\fP -
+\f2v2\fP).  Returns square of distance between two points \f2v1\fP and
+\f2v2\fP.  Macro equivalent is  \f3\%PFSQR_DISTANCE_PT2\fP.
+
+\f3\%pfDistancePt2\fP(v1, v2) = sqrt((\f2v1\fP - \f2v2\fP) dot (\f2v1\fP -
+\f2v2\fP)).  Returns distance between two points \f2v1\fP and \f2v2\fP.
+Macro equivalent is  \f3\%PFDISTANCE_PT2\fP.
+
+\f3\%pfEqualVec2\fP(v1, v2) = (\f2v1\fP == \f2v2\fP).  Tests for strict
+component-wise equality of two vectors \f2v1\fP and \f2v2\fP and returns
+FALSE or TRUE.  Macro equivalent is  \f3\%PFEQUAL_VEC2\fP.
+
+\f3\%pfAlmostEqualVec2\fP(v1, v2, tol).  Tests for approximate
+component-wise equality of two vectors \f2v1\fP and \f2v2\fP.  It returns
+FALSE or TRUE depending on whether the absolute value of the difference
+between each pair of components is less than the tolerance \f2tol\fP.
+Macro equivalent is  \f3\%PFALMOST_EQUAL_VEC2\fP.
+
+Routines can accept the same vector as source, destination, or as a
+repeated operand.
+
+.SH SEE ALSO
+pfMatrix,
+pfVec3,
+pfVec4

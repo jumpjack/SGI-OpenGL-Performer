@@ -1,0 +1,435 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfIBRtexture" "3pf"
+.SH NAME
+.upperok
+.B pfNewIBRtexture,
+.B pfGetIBRtextureClassType,
+.B pfIBRtextureLoadIBRTexture,
+.B pfIBRtextureIBRTexture,
+.B pfGetIBRtextureIBRTextures,
+.B pfGetIBRtextureNumIBRTextures,
+.B pfGetIBRtextureDefaultTexture,
+.B pfIBRtextureFlags,
+.B pfGetIBRtextureFlags,
+.B pfIBRtextureIBRdirections,
+.B pfGetIBRtextureIBRdirections,
+.B pfIBRtextureDirection,
+.B pfGetIBRtextureDirection
+\- 
+A class used to store a set of images, views of a object.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfIBRtexture*\ \ \ 'u
+#include <Performer/pf.h>
+.nf
+.fi
+.TP
+pfIBRtexture*
+\f3\%pfNewIBRtexture\fP(void\ *arena);
+.nf
+.fi
+.TP
+pfType*
+\f3\%pfGetIBRtextureClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfIBRtextureLoadIBRTexture\fP(pfIBRtexture*\ ibrtexture,
+'in +2
+'ll -2
+char\ *format,
+int\ num,
+int\ step);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfIBRtextureIBRTexture\fP(pfIBRtexture*\ ibrtexture,
+'in +2
+'ll -2
+pfTexture\ **textures,
+int\ numTex);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetIBRtextureIBRTextures\fP(pfIBRtexture*\ ibrtexture,
+'in +2
+'ll -2
+pfTexture\ ***textures,
+int\ *numTex);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetIBRtextureNumIBRTextures\fP(pfIBRtexture*\ _ibrtexture);
+.nf
+.fi
+.TP
+pfTexture*
+\f3\%pfGetIBRtextureDefaultTexture\fP(pfIBRtexture*\ ibrtexture);
+.nf
+.fi
+.TP
+void
+\f3\%pfIBRtextureFlags\fP(pfIBRtexture*\ ibrtexture,
+'in +2
+'ll -2
+int\ which,
+int\ value);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetIBRtextureFlags\fP(const\ pfIBRtexture*\ ibrtexture,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfIBRtextureIBRdirections\fP(pfIBRtexture*\ ibrtexture,
+'in +2
+'ll -2
+pfVec3\ *directions,
+int\ numDirs);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetIBRtextureIBRdirections\fP(pfIBRtexture*\ ibrtexture,
+'in +2
+'ll -2
+pfVec3\ **directions,
+int\ *numDirs);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfIBRtextureDirection\fP(pfIBRtexture*\ ibrtexture,
+'in +2
+'ll -2
+float\ dir);
+.in
+.ll
+.nf
+.fi
+.TP
+float
+\f3\%pfGetIBRtextureDirection\fP(const\ pfIBRtexture*\ ibrtexture);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfIBRtexture\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfIBRtexture\fP.
+Casting an object of class \f3\%pfIBRtexture\fP
+to an object of class \f3\%pfObject\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfIBRtexture\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH DESCRIPTION
+
+A pfIBRtexture stores a set of images of a complex object as viewed
+from different directions.
+The directions are specified using
+\f3\%pfIBRtextureIBRdirections\fP.
+Internally, pfIBRtexture uses pfDirData to store the views. pfDirData
+determines the type of view distribution.
+It could be a set of views around the object, all perpendicular to the
+vertical axis.
+Or the views can be a set of rings and each ring contains an array of
+evenly spaced views that have the same angle from the horizontal plane.
+Otherwise, the views are assumed to be uniformly or randomly distributed
+around the sphere of directions.
+The directions have to be specified before the images are set.
+
+Once the directions are specified the images are set using
+\f3\%pfIBRtextureIBRtextures\fP.
+The parameters are an array of pointer to the textures containing the views
+and the number of the textures in this array.
+
+If views are organized in rings
+the images can be loaded directly from a set of files using
+\f3\%pfIBRtextureLoadIBRtexture\fP without
+the need to specify the directions first.
+The parameter \f2format\fP specifies the path in which the images are stored
+as well as how they are indexed, for example, "images/view%03d.rgb".
+The other two parameters specify the number of images and the
+increment between two loaded images (this is useful when the texture
+memory is limited, by specifying \f2step\fP=2 every second image is
+skipped).
+
+If the flag PFIBR_3D_VIEWS is not set function
+\f3\%pfIBRtextureLoadIBRtexture\fP
+sets one ring with specified number of textures and a horizontal angle of 0.
+If the flag PFIBR_3D_VIEWS is set the class checks whether a file 'info'
+is present in the image directory. If it is the information about rings
+is loaded from that file. It contain two values at each line - the horizontal
+angle and the number of texture at each ring.
+If the file is not present in the image directory
+the directions have to be specified before the images are loaded
+by calling
+\f3\%pfIBRtextureIBRdirections\fP.
+Rings are indexed from 0 and should be ordered by the horizontal angle,
+with the lowest angle at index 0.
+Each ring can have different number of textures associated with it.
+
+When rings of views are used the image files read by function
+\f3\%pfIBRtextureLoadIBRtexture\fP
+should be indexed by the ring index and the index of the image in a given ring.
+The format string should be set appropriately, e.g.
+"images/view%02d_%03d.rgb". In case the textures are specified by the user
+using \f3\%pfIBRtextureIBRtextures\fP
+the texture pointers are all stored in a single array, starting with
+textures of the first ring, followed by textures of the second ring, and so
+on.
+
+It is assumed that the views in each ring are uniformly spaced and
+they are ordered clockwise with respect to the vertical axis. If the
+views are ordered in the opposite direction, set the direction to -1
+by \f3\%pfIBRtextureDirection\fP.
+
+
+At present, pfIBRtexture is used only by pfIBRnode. It provides a draw
+function for pfGeoSets that belong to the pfIBRnode, but the draw process
+is transparent to the user.
+The user can control it by setting flags
+using the function
+\f3\%pfIBRtextureFlags\fP.
+If the flag PFIBR_NEAREST is set the closest view is selected and applied
+as a texture of the pfGeoSet. This approach
+is fast on all platforms, but it results in visible jumps when the
+texture is changed.
+
+Thus by default the flag PFIBR_NEAREST is not set and two to four
+close views are blended together, based on the distribution of the view.
+In case of one ring of views, two views are blended, in case of several
+rings of views four views are blended and in case of uniform or random
+distribution of views 3 views are blended together.
+
+If the graphics hardware supports register combiners
+flags PFIBR_USE_REG_COMBINERS
+and PFIBR_USE_2D_TEXTURES are automatically set by the class constructor
+and the blending of textures can be done in one pass.
+
+On IRIX, by default the flag PFIBR_USE_2D_TEXTURES is not set
+and a 3D texture is used
+for fast blending between two closest views.
+To avoid flickering when the object is viewed from
+a distance additional 3D textures are used to store additional mipmap levels
+This feature is available on machines with multisampling only (IR).
+To disable the mipmapping, set flag PFIBR_MIPMAP_3DTEXTURES to zero.
+In case of several rings, the nearest ring is selected and the views
+inside this ring are blended using the 3D texture.
+3D texture is not compatible with other distributions of the views so make
+sure that in that case you set flag PFIBR_USE_2D_TEXTURES.
+
+Flag PFIBR_USE_PROXY is used when the views are mapped on an approximation
+of the complex object (a proxy) and different version of the draw functions
+have to be applied. You can read more about proxies in
+the man page for pfIBRnode.
+
+See pfIBRnode man page and program sample/pguide/C++/IBRnode
+for more details of how to associate
+a pfIBRtexture with a pfIBRnode.
+See also man page for makeIBRimages, a tool for generating views
+of a specified object.
+
+LIMITATIONS
+
+When the flag PFIBR_3D_VIEWS is set 3D textures should not be used. This
+mode is not implemented.
+
+
+.SH NOTES
+
+
+When using pfIBRnodes and pfIBRtextures in perfly, you need an
+alpha buffer. If the pfIBRnode is rendered as an opaque rectangle try
+command line parameter -9 in which case perfly requests a visual with alpha
+buffer.
+
+.SH SEE ALSO
+pfObject,
+pfDirData,
+pfIBRnode,
+makeIBRimages

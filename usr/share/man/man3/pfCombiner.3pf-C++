@@ -1,0 +1,425 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfCombiner" "3pf"
+.SH NAME
+.upperok
+.B pfCombiner
+\- 
+Encapsulation of \f3\%NV_register_combiners\fP OpenGL extension.
+
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType\ *\ \ \ 'u
+#include <Performer/pr/pfCombiner.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfCombiner::pfCombiner\fP();
+.nf
+.fi
+.TP
+static pfType *
+\f3\%pfCombiner::getClassType\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfCombiner::apply\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfCombiner::setGeneralInput\fP(GLenum\ stage,
+'in +2
+'ll -2
+GLenum\ portion,
+GLenum\ variable,
+GLenum\ input,
+GLenum\ mapping,
+GLenum\ componentUsage);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCombiner::setGeneralOutput\fP(GLenum\ stage,
+'in +2
+'ll -2
+GLenum\ portion,
+GLenum\ abOutput,
+GLenum\ cdOutput,
+GLenum\ sumOutput,
+GLenum\ scale,
+GLenum\ bias,
+GLboolean\ abDotProduct,
+GLboolean\ cdDotProduct,
+GLboolean\ muxSum);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCombiner::setFinalInput\fP(GLenum\ variable,
+'in +2
+'ll -2
+GLenum\ input,
+GLenum\ mapping,
+GLenum\ componentUsage);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCombiner::setGeneralOutput\fP(GLenum\ stage,
+'in +2
+'ll -2
+GLenum\ portion,
+GLenum\ componentUsage);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfCombiner::getMaxGeneralCombiners\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfCombiner::setActiveCombiners\fP(int\ count);
+.nf
+.fi
+.TP
+void
+\f3\%pfCombiner::setActiveConstColors\fP(int\ count);
+.nf
+.fi
+.TP
+void
+\f3\%pfCombiner::setConstantColor0\fP(const\ pfVec4\ color);
+.nf
+.fi
+.TP
+void
+\f3\%pfCombiner::setConstantColor1\fP(const\ pfVec4\ color);
+.nf
+.fi
+.TP
+virtual int
+\f3\%pfCombiner::print\fP(uint\ _travMode,
+'in +2
+'ll -2
+uint\ _verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfCombiner\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfCombiner\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+void\ *arena);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfCombiner\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+A \f3\%pfCombiner\fP is an encapsulation of the state of all modes related to
+the \f3\%NV_register_combiners\fP OpenGL extension.  A \f3\%pfCombiner\fP can be used
+within a \f3\%pfGeoState\fP by setting the \f3\%PFSTATE_COMBINER\fP attribute and the
+and the \f3\%PFEN_COMBINER\fP state.
+
+The function \f3\%pfCombiner::getClassType\fP returns the \f3\%pfType\fP pointer for
+the class \f3\%pfCombiner\fP.
+
+The number of active register combiners can be set with the function
+\f3\%pfCombiner::setActiveCombiners\fP.  The maximum number of available
+general combiners can be queried with the function
+\f3\%pfCombiner::getMaxGeneralCombiners\fP.
+
+The parameter \f2stage\fP for \f3\%pfCombiner::setGeneralInput\fP and
+\f3\%pfCombiner::setGeneralOutput\fP can take on any of the following values:
+.RS
+\f3\%GL_COMBINER0_NV\fP
+.br
+\f3\%GL_COMBINER1_NV\fP
+.br
+\f3\%GL_COMBINER2_NV\fP
+.br
+\f3\%GL_COMBINER3_NV\fP
+.br
+\f3\%GL_COMBINER4_NV\fP
+.br
+\f3\%GL_COMBINER5_NV\fP
+.br
+\f3\%GL_COMBINER6_NV\fP
+.br
+\f3\%GL_COMBINER7_NV\fP
+.RE
+
+The parameter \f2variable\fP in \f3\%pfCombiner::setGeneralInput\fP and
+\f3\%pfCombiner::setFinalInput\fP can take on any of the following values:
+.RS
+\f3\%GL_VARIABLE_A_NV\fP
+.br
+\f3\%GL_VARIABLE_B_NV\fP
+.br
+\f3\%GL_VARIABLE_C_NV\fP
+.br
+\f3\%GL_VARIABLE_D_NV\fP
+.br
+\f3\%GL_VARIABLE_E_NV\fP (applicable only to \f3\%pfCombiner::setFinalInput\fP)
+.br
+\f3\%GL_VARIABLE_F_NV\fP (applicable only to \f3\%pfCombiner::setFinalInput\fP)
+.br
+\f3\%GL_VARIABLE_G_NV\fP (applicable only to \f3\%pfCombiner::setFinalInput\fP)
+.RE
+
+The parameter \f2input\fP for \f3\%pfCombiner::setGeneralInput\fP and
+\f3\%pfCombiner::setFinalInput\fP can take on any of the following values:
+.RS
+\f3\%GL_ZERO\fP
+.br
+\f3\%GL_CONSTANT_COLOR0_NV\fP
+.br
+\f3\%GL_CONSTANT_COLOR1_NV\fP
+.br
+\f3\%GL_FOG\fP
+.br
+\f3\%GL_PRIMARY_COLOR_NV\fP
+.br
+\f3\%GL_SECONDARY_COLOR_NV\fP
+.br
+\f3\%GL_SPARE0_NV\fP
+.br
+\f3\%GL_SPARE1_NV\fP
+.br
+\f3\%GL_TEXTURE0_ARB\fP
+.br
+\f3\%GL_TEXTURE1_ARB\fP
+.br
+\f3\%GL_E_TIMES_F_NV\fP (applicable only to \f3\%pfCombiner::setFinalInput\fP)
+.br
+\f3\%GL_SPARE0_PLUS_SECONDARY_COLOR_NV\fP (applicable only to \f3\%pfCombiner::setFinalInput\fP)
+.RE
+
+The parameter \f2mapping\fP to \f3\%pfCombiner::setGeneralInput\fP and
+\f3\%pfCombiner::setFinalInput\fP can take on any of the following values:
+.RS
+\f3\%GL_UNSIGNED_IDENTITY_NV\fP
+.br
+\f3\%GL_UNSIGNED_INVERT_NV\fP
+.br
+\f3\%GL_EXPAND_NORMAL_NV\fP
+.br
+\f3\%GL_EXPAND_NEGATE_NV\fP
+.br
+\f3\%GL_HALF_BIAS_NORMAL_NV\fP
+.br
+\f3\%GL_HALF_BIAS_NEGATE_NV\fP
+.br
+\f3\%GL_SIGNED_IDENTITY_NV\fP
+.br
+\f3\%GL_SIGNED_NEGATE_NV\fP
+.RE
+
+The \f2scale\fP parameter of \f3\%LcpfGeneralOutputCombinerpfCombiner::setGeneralOutput\fP can take any of
+the following values:
+.RS
+\f3\%GL_NONE\fP
+.br
+\f3\%GL_SCALE_BY_TWO_NV\fP
+.br
+\f3\%GL_SCALE_BY_FOUR_NV\fP
+.br
+\f3\%GL_SCALE_BY_ONE_HALF_NV\fP
+.RE
+
+The \f2bias\fP parameter of \f3\%pfCombiner::setGeneralOutput\fP can take the
+following values:
+.RS
+\f3\%GL_NONE\fP
+.br
+\f3\%GL_BIAS_BY_NEGATIVE_ONE_HALF_NV\fP
+.RE
+
+Accepted by the \f2abOutput\fP, \f2cdOutput\fP, and \f2sumOutput\fP parameter
+of \f3\%pfCombiner::setGeneralOutput\fP are the following values:
+.RS
+\f3\%GL_DISCARD_NV\fP
+.br
+\f3\%GL_PRIMARY_COLOR_NV\fP
+.br
+\f3\%GL_SECONDARY_COLOR_NV\fP
+.br
+\f3\%GL_SPARE0_NV\fP
+.br
+\f3\%GL_SPARE1_NV\fP
+.br
+\f3\%GL_TEXTURE0_ARB\fP
+.br
+\f3\%GL_TEXTURE1_ARB\fP
+.RE
+
+.SH SEE ALSO
+pfGeoState

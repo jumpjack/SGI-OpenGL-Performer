@@ -1,0 +1,573 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfSwitch" "3pf"
+.SH NAME
+.upperok
+.B pfNewSwitch,
+.B pfGetSwitchClassType,
+.B pfSwitchVal,
+.B pfGetSwitchVal,
+.B pfSwitchValFlux,
+.B pfGetSwitchValFlux
+\- 
+Create, modify, and query a switch node.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfSwitch\ *\ \ \ 'u
+#include <Performer/pf.h>
+.nf
+.fi
+.TP
+pfSwitch *
+\f3\%pfNewSwitch\fP(void);
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfGetSwitchClassType\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfSwitchVal\fP(pfSwitch\ *sw,
+'in +2
+'ll -2
+float\ val);
+.in
+.ll
+.nf
+.fi
+.TP
+float
+\f3\%pfGetSwitchVal\fP(const\ pfSwitch\ *sw);
+.nf
+.fi
+.TP
+int
+\f3\%pfSwitchValFlux\fP(pfSwitch\ *sw,
+'in +2
+'ll -2
+pfFlux\ *flux);
+.in
+.ll
+.nf
+.fi
+.TP
+pfFlux *
+\f3\%pfGetSwitchValFlux\fP(const\ pfSwitch\ *sw);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfSwitch\fP is
+derived from the parent class \f3\%pfGroup\fP,
+so each of these member functions of
+class \f3\%pfGroup\fP
+are also directly usable with objects
+of class \f3\%pfSwitch\fP.
+Casting an object of class \f3\%pfSwitch\fP
+to an object of class \f3\%pfGroup\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfGroup\fP.
+
+.PD 0
+.TP \w'pfNode\ *\ \ \ 'u
+int
+\f3\%pfAddChild\fP(pfGroup\ *group,
+'in +2
+'ll -2
+pfNode\ *child);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfInsertChild\fP(pfGroup\ *group,
+'in +2
+'ll -2
+int\ index,
+pfNode\ *child);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfReplaceChild\fP(pfGroup\ *group,
+'in +2
+'ll -2
+pfNode\ *old,
+pfNode\ *new);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfRemoveChild\fP(pfGroup\ *group,
+'in +2
+'ll -2
+pfNode*\ child);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfSearchChild\fP(pfGroup\ *group,
+'in +2
+'ll -2
+pfNode*\ child);
+.in
+.ll
+.PD 0
+.TP
+pfNode *
+\f3\%pfGetChild\fP(const\ pfGroup\ *group,
+'in +2
+'ll -2
+int\ index);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNumChildren\fP(const\ pfGroup\ *group);
+.PD 0
+.TP
+int
+\f3\%pfBufferAddChild\fP(pfGroup\ *group,
+'in +2
+'ll -2
+pfNode\ *child);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfBufferRemoveChild\fP(pfGroup\ *group,
+'in +2
+'ll -2
+pfNode\ *child);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfGroup\fP is itself derived from
+the parent class \f3\%pfNode\fP, objects
+of class \f3\%pfSwitch\fP can also be used
+with these functions designed for
+objects of class \f3\%pfNode\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfGroup *
+\f3\%pfGetParent\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNumParents\fP(const\ pfNode\ *node);
+.PD 0
+.TP
+void
+\f3\%pfNodeBSphere\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSphere\ *bsph,
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNodeBSphere\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSphere\ *bsph);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfClone\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfBufferClone\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode,
+pfBuffer\ *buf);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfFlatten\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNodeName\fP(pfNode\ *node,
+'in +2
+'ll -2
+const\ char\ *name);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetNodeName\fP(const\ pfNode\ *node);
+.PD 0
+.TP
+pfNode*
+\f3\%pfFindNode\fP(pfNode\ *node,
+'in +2
+'ll -2
+const\ char\ *pathName,
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfLookupNode\fP(const\ char\ *name,
+'in +2
+'ll -2
+pfType*\ type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNodeIsectSegs\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSegSet\ *segSet,
+pfHit\ **hits[]);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravMask\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ which,
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.PD 0
+.TP
+uint
+\f3\%pfGetNodeTravMask\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravFuncs\fP(pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+pfNodeTravFuncType\ pre,
+pfNodeTravFuncType\ post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetNodeTravFuncs\fP(const\ pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+pfNodeTravFuncType\ *pre,
+pfNodeTravFuncType\ *post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravData\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ which,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetNodeTravData\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravMode\fP(pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNodeTravMode\fP(const\ pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+int\ mode);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfNode\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfSwitch\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfSwitch\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH PARAMETERS
+.TP \w'sw\ \ 'u
+\f2sw\fP
+identifies a pfSwitch.
+.SH DESCRIPTION
+
+A pfSwitch is an interior node in the OpenGL Performer node hierarchy
+that selects one, all, or none of its children.  It is derived from
+pfGroup so it can use pfGroup API to manipulate its child list.
+
+\f3\%pfNewSwitch\fP creates and returns a handle to a pfSwitch.  Like
+other pfNodes, pfSwitches are always allocated from shared
+memory and can be deleted using \f3\%pfDelete\fP.
+
+\f3\%pfGetSwitchClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfSwitch\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfGetSwitchClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking \f3\%pfGetType\fP on any instance of class
+\f3\%pfSwitch\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use \f3\%pfIsOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+\f3\%pfSwitchVal\fP sets the switch value of
+\f2sw\fP to \f2val\fP.  \f2val\fP may
+be a float ranging from 0 to N-1 with N being the number of children
+of \f2sw\fP or it may be a symbolic token: \f3\%PFSWITCH_ON\fP or
+\f3\%PFSWITCH_OFF\fP in which case all children or no children are
+selected.  \f3\%pfSwitch\fP uses the integer portion
+of \f2val\fP. \f3\%pfGetSwitchVal\fP returns the current switch value.
+
+The validity of the switch value delayed until the switch is actually
+evaluated (usually by a traversal such as CULL). For example, it is legal
+to set a switch value of 2
+on a pfSwitch node with no children, provided at least 2 children are
+added before the pfSwitch is evaluated.
+
+\f3\%pfSwitchValFlux\fP and
+\f3\%pfGetSwitchValFlux\fP set and get a pfFlux
+to be used for controling a pfSwitch.  This is an alternate method of
+contoling a pfSwitch.  If the value flux of a pfSwitch is \f3\%NULL\fP,
+the switch will be contorlled by the value set with
+\f3\%pfSwitchVal\fP.  A value flux should contain
+a single float.  The integer portion of the float will be used to select
+the switch setting.
+
+Calling \f3\%pfSwitchVal\fP on a pfSwitch with a
+non \f3\%NULL\fP value flux will set the value flux.
+Calling \f3\%pfGetSwitchVal\fP on a pfSwitch with a
+non \f3\%NULL\fP value flux will return the current data of the value flux.
+
+.SH NOTES
+
+\f3\%PF_ON\fP and \f3\%PF_OFF\fP tokens will NOT work with \f3\%pfSwitchVal\fP.
+.SH SEE ALSO
+pfGroup,
+pfLookupNode,
+pfNode,
+pfScene,
+pfDelete

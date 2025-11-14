@@ -1,0 +1,463 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfRotorWash" "3pf"
+.SH NAME
+.upperok
+.B pfNewRotorWash,
+.B pfGetRotorWashClassType,
+.B pfGetRotorWashNode,
+.B pfGetRotorWashTexture,
+.B pfRotorWashTextures,
+.B pfRotorWashColor,
+.B pfRotorWashRadii,
+.B pfRotorWashAlpha,
+.B pfRotorWashDisplacement,
+.B pfRotorWashSubdivisionLevel,
+.B pfRotorWashMaxTriangles,
+.B pfRotorWashHighlight,
+.B pfRotorWashUnhighlight,
+.B pfRotorWashCompute
+\- 
+Create dynamic rotor wash graph
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfRotorWash*\ \ \ 'u
+#include <Performer/pf.h>
+.nf
+.fi
+.TP
+pfRotorWash*
+\f3\%pfNewRotorWash\fP(int\ mesh_rings,
+'in +2
+'ll -2
+int\ mesh_spokes,
+void\ *arena);
+.in
+.ll
+.nf
+.fi
+.TP
+pfType*
+\f3\%pfGetRotorWashClassType\fP(void);
+.nf
+.fi
+.TP
+pfNode*
+\f3\%pfGetRotorWashNode\fP(pfRotorWash*\ rotorwash);
+.nf
+.fi
+.TP
+pfTexture*
+\f3\%pfGetRotorWashTexture\fP(pfRotorWash*\ rotorwash,
+'in +2
+'ll -2
+pfGeoState\ *gstate,
+int\ frame);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfRotorWashTextures\fP(pfGeoState\ **geostates,
+'in +2
+'ll -2
+int\ num,
+char\ *name,
+int\ numtex);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfRotorWashColor\fP(pfRotorWash*\ rotorwash,
+'in +2
+'ll -2
+pfGeoState\ *geostate,
+float\ red,
+float\ green,
+float\ blue,
+float\ alpha);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfRotorWashRadii\fP(pfRotorWash*\ rotorwash,
+'in +2
+'ll -2
+float\ in_1,
+float\ in_2,
+float\ out_1,
+float\ out_2);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfRotorWashAlpha\fP(pfRotorWash*\ rotorwash,
+'in +2
+'ll -2
+float\ a_inner,
+float\ a_outer);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfRotorWashDisplacement\fP(pfRotorWash*\ rotorwash,
+'in +2
+'ll -2
+float\ value);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfRotorWashSubdivisionLevel\fP(pfRotorWash*\ rotorwash,
+'in +2
+'ll -2
+int\ level);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfRotorWashMaxTriangles\fP(pfRotorWash*\ rotorwash,
+'in +2
+'ll -2
+int\ maxTris);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfRotorWashHighlight\fP(pfRotorWash*\ rotorwash,
+'in +2
+'ll -2
+float\ red,
+float\ green,
+float\ blue);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfRotorWashUnhighlight\fP(pfRotorWash*\ rotorwash);
+.nf
+.fi
+.TP
+void
+\f3\%pfRotorWashCompute\fP(pfRotorWash*\ rotorwash,
+'in +2
+'ll -2
+pfNode\ *terrain,
+float\ x,
+float\ y,
+float\ phase);
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfRotorWash\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfRotorWash\fP.
+Casting an object of class \f3\%pfRotorWash\fP
+to an object of class \f3\%pfObject\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfRotorWash\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH DESCRIPTION
+
+A pfRotorwash is a high level OpenGL Performer class, it is derived from
+a pfObject
+for memory allocation purposes. A pfRotorwash is used to create a graph
+including geometry and pfState which represents the visual downwash effect
+on terrain or water. The geometry changes dynamically with the
+scene and position from which it is generated. The \f3\%pfNewRotorWash\fP function
+has an argument
+to specify the number of radial subdivisions or spokes in the circular
+rotor wash pattern. A sensible value would be something like 12 or less.
+More are possible but the computational overhead increases with the number
+and the complexity of the terrain for which the wash must be computed.
+The rings argument is not currently supported but is provided for possible
+future use.
+.br
+
+Once created the pfRotorWash can be querried for the pfNode it will use
+as the root of it's graph using the \f3\%pfRotorWashGetNode\fP function, the same node is
+also returned by the constructor. This pfNode must then be added to
+the scene graph to display the visual results of the calculation.
+Whenever the application wants a new mesh calculated or the texture
+coordinates animated it should call
+the \f3\%pfRotorWashCompute\fP function providing,
+as arguments, the position of the rotorwash,
+the pfNode containing the graph to be traversed for the creation of the
+geometry and the phase for animation of texture images and coordinates.
+The geometry is processed and should be used entirely in object space.
+Transformation nodes are not supported at this time due to the
+computational cost of this feature. All pfSequence and pfLOD children
+will contribute triangles to the final mesh, currently there is no
+discrimination of children for these types of nodes. This means that
+the pfNode obtained from the pfRotorWash must be added below the same
+transformation as the leaf geometry it uses to generate it's mesh.
+.br
+
+\f3\%pfRotorWashDisplacement\fP In order to prevent zfighting artifacts the application may set a
+displacement value for the pfRotorWash geometry above the terrain it
+rests upon. Displacement is along the Z axis.
+.br
+
+\f3\%pfRotorWashRadii\fP is provided to specify the radii of
+the rotor wash.
+\f3\%pfRotorWashAlpha\fP specifies two transparency levels for the
+rotorwash effect.
+The effect is bound by two concentric circles at radii \f2in_1\fP and \f2out_2\fP.
+The transparency of the rotorwash is controlled by four concentric circles at radii
+\f2in_1\fP, \f2in_2\fP, \f2out_1\fP and \f2out_2\fP.
+The transparency of the effect is zero at radius \f2in_1\fP and \f2out_2\fP.
+It is \f2a_inner\fP at radius \f2in_2\fP and \f2a_outer\fP at radius \f2out_1\fP.
+The per vertex alpha values of the geometry created by the
+pfRotorWash
+are based on the vertex distance in the x-y plane from the center of the
+pfRotorWash position.
+The transparency level between the above radii is piecewise linearly
+interpolated between the four alpha values.
+
+\f3\%pfRotorWashSubdivisionLevel\fP
+controls the way scene geometry is subdivided. Each scene primitive
+within the rotor wash radius \f2out_2\fP is subdivided along rotorwash
+spokes and a set of rotor wash triangles is generated. If the underlying
+primitives are large these triangles span all concentric circles and the
+alpha values specified at the triangle vertices do not interpolate correctly
+across the circles. Thus the triangles are further subdivided along the
+boundaries of circles specified by rotor wash radii.
+The subdivision can result in too many  triangles, slowing down the draw
+process.
+You can set the subdivision level to values between
+0 and 4 to control how many circles are used to subdivide the triangles.
+If the value is set to 0, no circle is used. If it is set to 1, the circle at
+radius \f2out_1\fP is used. If it is set to 2, the circles at radii \f2out_1\fP
+and \f2out_2\fP are used. If it is set to 3, the circles at radii \f2out_1\fP,
+\f2out_2\fP, and \f2in_2\fP are used. If it is set to 4, all four circles ar used.
+The default value is 4, but 2 is often sufficient.
+
+You can see subdivided triangles in the rotor wash demo program
+in /usr/share/Performer/src/sample/C++/rotorwash/. Press key 'w' to display
+the rotor wash wireframe and then press keys '0' to '4' to change the
+subdivision level.
+
+If the number of rotor wash triangles hits a predefined number no
+additional triangles are subdivided. This may result in artifacts in
+some spokes of the rotor wash over large scene primitives - suddenly
+some parts of the rotor wash become too large. If that happens
+try to increase the maximum number of triangles using
+\f3\%pfRotorWashMaxTriangles\fP.
+The default value is 3000 and you can increase it to up to 10,000 triangles.
+
+
+\f3\%pfRotorWashColor\fP specifies the color that is
+used to modulate the alpha value
+for the inner and outer radii methods.
+.br
+
+\f3\%pfRotorWashTextures\fP
+The pfRotorWash also supports a general means of associating different
+types of wash with different types of scene data. This is done when
+specifying the texture animation images to be used by the pfRotorWash.
+Many textures may be used by a pfRotorWash, each set of textures is
+associated with a list of pfGeoStates. If \f2geostates\fP is set to
+\f3\%NULL\fP, then a wildcard texture animation will be
+used when no other explicit texture set is specified for geostate
+encountered during the compute traversal. The \f2name\fP
+and \f2number\fP are used to load a group of textures which will be
+animated in sequence based on the value of phase.
+The \f2name\fP for the image file loader is formulated based on the following
+code fragment:
+sprintf(name_used, "%s0%d", name_supplied, number) for values less
+then 10 and sprintf(name_used, "%s%d", name_supplied, number) for
+values greater than 10.
+If \f2name\fP is set to \f3\%NULL\fP a default texture animation will be used
+for the given list of geosets. The user can change the color of the
+amination for the given geosets by caling
+\f3\%pfRotorWashColor\fP with one of the geosets
+from the list.
+.br
+
+\f3\%pfRotorWashHighlight\fP Highlighting
+is supported by pfRotorWash, when activated
+the mesh will be drawn in wireframe in the color supplied as the
+red, green and blue color component arguments.
+.SH SEE ALSO
+pfObject,
+pfNode

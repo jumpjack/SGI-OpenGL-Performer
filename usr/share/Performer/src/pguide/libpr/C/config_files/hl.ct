@@ -1,0 +1,35 @@
+ct_version1.0
+#
+# Clip texture configuration file for 8K x 8K clip texture
+#
+# setenv DATAFILES <directory data is in>
+#
+ext_format PFTEX_PACK_8 # 8 bits Red, Green and Blue
+int_format PFTEX_RGB_8
+img_format PFTEX_RGB
+virt_size 8192	8192 1
+clip_size 512 
+invalid_border 32 # to get rid of edges
+icache_base $(PF_ICACHE_FILES)
+tile_base $(PFCLIPDATA)
+# NOTE: no tile_format or icache_format entries
+
+icache_files 
+
+hl.8192.ic
+hl.4096.ic
+hl.2048.ic
+hl.1024.ic
+
+tile_files
+
+hl.512.r000.c000.raw888
+hl.256.r000.c000.raw888
+hl.128.r000.c000.raw888
+hl.64.r000.c000.raw888
+hl.32.r000.c000.raw888
+hl.16.r000.c000.raw888
+hl.8.r000.c000.raw888
+hl.4.r000.c000.raw888
+hl.2.r000.c000.raw888
+hl.1.r000.c000.raw888

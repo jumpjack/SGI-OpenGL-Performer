@@ -1,0 +1,1148 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "Performer" "3pf"
+.SH NAME
+.upperok
+.B Performer
+\- 
+Overview of OpenGL Performer and summary of the C++ Language Bindings:
+libpr,
+libpf,
+libpfdu,
+libpfdb,
+libpfui,
+libpfx,
+and
+libpfutil.
+.SH DESCRIPTION
+.if \nP=1 .af % i
+
+
+Welcome to the OpenGL Performer application development environment.
+
+OpenGL Performer is a powerful and comprehensive programming
+interface for developers creating real-time visual simulation and
+other performance-oriented 3D graphics applications.  It simplifies
+development of complex applications used for visual simulation,
+simulation-based design, virtual reality, interactive entertainment,
+broadcast video, architectural walk-through, and computer aided
+design.
+
+OpenGL Performer is built atop the industry standard OpenGL
+graphics library, includes both ANSI C and C++ bindings, and is
+available for both the IRIX operating system, GNU/Linux and Microsoft Windows NT 4.0, 2000 and XP.  It forms
+the foundation of a powerful suite of tools and features for creating
+real-time visual simulation applications on IRIX, Linux & MS Windows NT systems.
+OpenGL Performer 3.0 supports all SGI systems running IRIX 6.5
+or later, as well as IA32-based systems with Linux or Microsoft
+Windows NT 4.0, 2000 or XP.
+
+OpenGL Performer is an integral part of the InfiniteReality, VPRO,
+Impact, and O2 visual simulation solutions and in particular,
+provides interfaces to the advanced features of InfiniteReality class
+graphics.  OpenGL Performer is compatible with all SGI graphics
+platforms running IRIX, Linux or MS Windows, and attains maximum performance on
+each.  OpenGL Performer is the flexible, intuitive, toolkit-based
+solution for developers who want to optimize performance on SGI
+systems.
+
+.SS Take a Test Drive
+
+If you are new to OpenGL Performer, the best way to start learning
+about it is to go for a test drive.  The Performer-based sample
+application \f3\%perfly\fP is installed in the \f2/usr/sbin\fP directory on
+IRIX, in \f2/usr/X11R6/bin\fP on Linux and in \f2PFROOT/Bin\fP on Microsoft
+Windows. To start \f3\%perfly\fP, all that you need to do is type
+.Ex
+.nf
+
+perfly esprit.flt
+.Ee
+.fi
+.na
+
+Type "man pfiXformer" for details on how to drive, fly, or tumble;
+and rerun \f3\%perfly\fP with the command line option "-help" for a full
+list of features. Type "?" while running \f3\%perfly\fP to print a list
+of keyboard command sequences to the shell window.  The source code
+for this program is in \f2/usr/share/Performer/src/sample/C/perfly\fP.
+
+.SS Handy Environment Variables to Remember
+
+There are a few OpenGL Performer environment variables that can
+improve your quality of life.
+
+.RS
+.TP
+\f3\%PFPATH\fP
+A colon separated list of directories in which to find Performer
+data files:
+.:/usr/share/Performer/data/:/usr/share/Performer/data/town/:\
+/usr/share/Performer/data/asddata/
+.TP
+\f3\%PFLD_LIBRARY_PATH\fP and \f3\%PFLD_LIBRARY{N32,64}_PATH\fP
+A colon separated list of additional directories in which
+to find database loaders.
+These directories are searched before \f3\%LD_LIBRARY_PATH\fP.
+.TP
+\f3\%PFNFYLEVEL\fP
+The maximum allowed of OpenGL Performer print message.
+1-FATAL, 2-WARN, 3-NOTICE, 4-INFO, 5-DEBUG, 6-FP_DEBUG,
+7-INTERNAL_DEBUG.
+.TP
+\f3\%PFROOT\fP
+Specifies an alternate installation 'root' for Performer files, to
+allow multiple versions of Performer to be installed on the same
+system.  Use this any time you install Performer to a location other
+than the root (/).
+.TP
+\f3\%PFSHAREDSIZE\fP
+The size (in bytes) of the shared memory arena to create. This size will
+override any size specified with the \f3\%pfSharedArenaSize\fP function.
+.TP
+\f3\%PFSHAREDBASE\fP
+The address at which to place the shared memory arena. The address specified
+with this environment variable will override the address specified with
+\f3\%pfSharedArenaBase\fP.
+.TP
+\f3\%_PF_FORCE_MULTIPROCESS\fP
+The value of this environment variable (interpreted as an integer) overrides
+the parameter setting of the call to \f3\%pfMultiprocess\fP. This is useful for
+changing the multi-processing mode of an executable without a recompile.
+See man pfMultiprocess for details about parameter values.
+.TP
+\f3\%PF_LPOINT_BOARD\fP
+Pretend there is a calligraphic light point board for
+calligraphic debugging.
+.TP
+\f3\%PFXDEBUG\fP
+Turns on X Synchr onization for debugging. Very slow,
+but helpful if you are exiting with X Errors.
+Setenv PFXDEBUG 1, dbx the program, breakpoint in exit,  run,
+look at stack trace when stopped.
+.TP
+\f3\%PFMACHTYPE\fP
+Force the gfx machine type to be the give token for debugging.
+Uses the values from /usr/include/sys/invent.h.  (IRIX only)
+.TP
+\f3\%PFASDLODSIZE\fP
+Set the number of LODs to be constructed in pfASD using routines in
+pfdBuildASD.c. In general, a value less than 8 runs a lot faster and
+uses much less space than any value beyond 8.
+.TP
+\f3\%PFTMPDIR\fP
+sets the temporary directory location.
+.TP
+\f3\%PFMEMDEBUG\fP
+This variable sets up the trace on pfMemory usage.
+.TP
+\f3\%PFVIDEORATE\fP
+Allows the video rate calculation logic to be overridden with
+a user-specified value.  Use with caution.
+.TP
+\f3\%PFARENADEBUG\fP
+This variable sets up tracing on shared arena creation & usage.  Set to
+1 for basic output, 2 for exhaustive output.  (Linux only).
+.TP
+\f3\%PFCULLSPINCOUNT\fP
+If DRAW has finished previous frame, wait for DRAW to grab
+most recent buffer before updating it. This avoids hairy edge
+problems when the CULL is short and the DRAW wakes up just
+after the CULL has finished a new buffer.
+.TP
+\f3\%PF_NO_FATAL_MESSAGEBOX\fP
+On the Windows operating system, the default behavior of pfNotify
+when displaying a fatal error is to pop up an error message box. If
+this variable is set, the message box will not be displayed.
+.TP
+\f3\%__PFTYPEMAGIC\fP
+Allows changing the value used to detect a pfType header.  Under typical
+operation, this should not be changed.  This should be set to a
+hexadecimal string (e.g., 0xa25d2830b) if pfMemory::getMemory errors
+are occuring.
+.TP
+\f3\%PF_MAX_ANISOTROPY\fP
+an anisotropic filter of the value specified by PF_MAX_ANISOTROPY will
+be applied to pfTextures that do not set the degree of anisotropy.  This
+is only valid for graphics hardware that support anisotropic texture
+filtering.
+.TP
+\f3\%PF_ENABLE_MULTISAMPLE_VISUAL\fP
+On Irix, Performer will try to ask for a multisample visual by default.
+On the commodity graphics cards that are often used under Linux, a
+multisample visual, if available, will cause a significant performance
+penalty.  Therefore, under Linux, Performer does not ask for a multisample
+visual by default.  If this environment variable is set under Linux,
+Performer will ask for a multisample visual.
+.TP
+\f3\%_PF_NODE_FIND_REQUIRES_EXACT_TYPE\fP
+This environment variable can be used to revert the behavior of
+pfNode::find (also called from within pfNodeLookup) to what it was
+before being fixed for pf3.0.1.
+The old behavior would carry out an exact type comparison (pfIsExactType)
+instead of using pfIsOfType as suggested by the manpages.
+.TP
+\f3\%PF_FORCE_GUI_REDRAW\fP
+This environment variable forces redraw of the gui created using libpfutil,
+used in perfly, for example. The gui disappears under windows on some
+graphics hardware and setting this environment variable fixes the problem.
+.TP
+\f3\%PF_USE_VERTEX_BUFFER_OBJECTS\fP
+By default pfGeoArrays try to use vertex buffer objects. By setting this
+environment variable to 0, Performer tries to use ATI's vertex array objects,
+if possible.
+.TP
+\f3\%PF_MATERIAL_COLOR_COMPARE\fP
+When pfGeoStates are optimized for single global gstate pfMaterials of
+all pfGeoStates are compared and collapsed into fewer pfMaterials, if
+possible. In Performer 3.0 and older, it was assumed that colors are used
+to change material diffuse and ambient color when color material is on.
+Thus those colors were ignored when comparing materials.
+Starting with Performer 3.1 all colors are used to compare pfMaterials
+because on newer hardware
+it is not advantageous to use color material mode. You can enable the old
+approach by setting this environment variable to 0.
+.TP
+\f3\%_PF_KILL_XINPUT_PROC_ON_EXIT\fP
+This environment variable can be set in order to override the default
+mechanism used by Performer for terminating the X-input-collection
+process fork'ed off by libpfutil, on exiting.
+The default behavior is to use signalling (ie the X-input process is notified
+of the death of its parent process and itself exits);
+However, this can cause system-hangs on RH9 SMP kernels, so an alternative
+method has been implemented, which consists in explicitely kill-ing the
+input process from the APP process prior to exit-ing.
+On SMP Linux kernels with version 2.4.20 or greater, this alternative
+method is selected by default.
+Note that this env variable can be set to 0 in order to force the
+signalling method, or set to 1 in order to force the explicit-kill
+method on any IRIX or Linux system.
+This environment variable has no effect on WIN32.
+.TP
+\f3\%PF_CATCH_SIGINT_AND_EXIT\fP
+This environment variable can be set in order to instruct Performer
+to intercept the SIGINT signal (received when user presses <ctrl>C
+on the shell) and to exit cleanly by calling pfExit. This prevents
+system freezes on Linux RH9 SMP kernels.
+By default, SIGINT will be intercepted on SMP Linux kernels with
+version 2.4.20 or greater. Setting this environment variable to
+0 or 1 will override the default behavior on any IRIX and Linux
+systems. This environment variable has no effect on WIN32.
+.TP
+\f3\%PF_LOADER_FORCE_TESS\fP
+This environment variable, when set, informs the pfb and csb loaders
+to tessellate the incoming geometry. When doing so it will use
+the default value for tessellating surfaces (0.0001) unless specified
+otherwise via the PF_DEFAULT_TESS_VALUE environment variable.
+
+In addition, one can use the ctol and ttol pseudo-loaders to gain
+finer control over the tessellation parameters and also control whether
+or not existing geometry should be retesssellated at load time. For more
+information consult the Programming Guide.
+.TP
+\f3\%PF_NO_UNCOMPRESSED_TEXTURE\fP
+By default, the graphics driver on Onyx 4 keeps both compressed and
+uncompressed copy of each texture. This requires addressing of more
+memory and it is easy to run out of address space in a 32-bit multi-pipe
+application. The driver can be forced not to keep the uncompressed copy
+of each texture and Performer does that.
+
+On the other hand, not having the uncompressed copy may cause problems
+when getImage is called. Thus the user can request the allocation of
+memory for an uncompressed version of each texture by setting the environment
+variable PF_NO_UNCOMPRESSED_TEXTURE to 0.
+.TP
+\f3\%PF_BILLBOARD_DISABLE_ISECT\fP
+Intersection testing with pfBillboard objects has been enabled.
+Setting this flag to 1 reverts to the previous behavior, where
+Intersections are only tested against the bounding volume for
+a pfBillboard.
+.TP
+\f3\%PF_EVENT_FILE\fP
+Setting this environment variable to a filename will enable event
+collection. Results are written to the file upon exiting the application.
+See evanalyzer(1) for more information.
+.TP
+\f3\%PF_SYNC_TO_VBLANK\fP
+If this environment variable is unset, or if it is set to "1", Performer
+will set the environment variable \f3\%__GL_SYNC_TO_VBLANK\fP to "1" (and
+print a debug message) in function pfInit.
+On some systems (SGI Onyx4, SGI Prism, and on NVIDIA based PCs) this has
+the effect of forcing swapbuffer calls to synchronize to the vertical
+refresh rate of the monitor. Explicitely set \f3\%PF_SYNC_TO_VBLANK\fP to "0"
+if you want Performer to leave \f3\%__GL_SYNC_TO_VBLANK\fP untouched.
+.RE
+
+
+.SS OpenGL Performer Overview
+
+OpenGL Performer consists of two combined libraries, \f3\%libpf\fP and
+\f3\%libpr\fP, and five associated libraries, \f3\%libpfdu\fP, \f3\%libpfdb\fP,
+\f3\%libpfui\fP, \f3\%libpfx\fP, and \f3\%libpfutil\fP.
+
+The basis of OpenGL Performer is the performance rendering library
+referred to as \f3\%libpr\fP, a low level library providing high speed
+rendering functions based on \f3\%pfGeoSets\fP, efficient graphics state
+control using \f3\%pfGeoStates\fP, and other application-neutral
+functions.  Layered above \f3\%libpr\fP is \f3\%libpf\fP, a real-time visual
+simulation environment providing a high-performance multi-processing
+database rendering system that takes best advantage of SGI symmetric
+multiprocessing CPU hardware.  The database utility library
+\f3\%libpfdu\fP provides powerful functions for defining both geometric
+and appearance attributes of three dimensional objects, encourages
+sharing of state and materials, and generates efficient triangle
+strips from independent polygonal input.  The database library
+\f3\%libpfdb\fP uses the facilities of \f3\%libpfdu\fP, \f3\%libpf\fP, and
+\f3\%libpr\fP to import database files in many popular industry standard
+database formats.  These loaders also serve as a guide to developers
+creating new database importers.  \f3\%libpfui\fP contains the user
+interface, and input management facilities common to many interactive
+applications.  The viewer class library \f3\%libpfx\fP provides an
+easy-to-use interface for creating basic OpenGL Performer
+applications.  Completing the suite of libraries is \f3\%libpfutil\fP,
+the OpenGL Performer utility library. It provides a collection of
+important convenience routines implementing such diverse tasks as
+smoke effects, MultiChannel Option support, graphical user interface
+tools, input event collection and handling, and various traversal
+functions.
+
+
+\f3\%Program Structure\fP
+
+Most OpenGL Performer application programs have a common general
+structure. The following steps are typically involved in preparing
+for a real-time simulation:
+
+.RS
+.TP 5
+1.
+Initialize OpenGL Performer with \f3\%pfInit\fP.
+.TP
+2.
+Specify number of graphics pipelines with \f3\%pfMultipipe\fP, choose
+the multiprocessing configuration by calling \f3\%pfMultiprocess\fP,
+and specify the hardware mode with \f3\%pfHyperpipe\fP if needed.
+.TP
+3.
+Initiate the chosen multiprocessing mode by calling \f3\%pfConfig\fP.
+.TP
+4.
+Initialize the frame rate with \f3\%pfFrameRate\fP and set the
+frame-extend policy with \f3\%pfPhase\fP.
+.TP
+5.
+Create, configure, and open windows with \f3\%new pfPipeWindow\fP,
+\f3\%pfPipeWindow::setFBConfigAttrs\fP,
+and \f3\%pfPipeWindow::open\fP, as required.
+.TP
+6.
+Create and configure display channels with \f3\%new pfChannel\fP,
+\f3\%pfChannel::setTravFunc\fP, \f3\%pfChannel::setFOV\fP, and
+\f3\%pfChannel::setScene\fP as required.
+.RE
+
+Once the application has created a graphical rendering environment as
+shown above, the remaining task is to iterate through a main simulation
+loop once per frame.
+
+.RS
+.TP 5
+7.
+Compute dynamics, update model matrices, etc.
+.TP
+8.
+Delay until the next frame time: \f3\%pfSync\fP
+.TP
+9.
+Perform latency critical viewpoint updates.
+.TP
+10.
+Draw a frame by calling \f3\%pfFrame\fP.
+.RE
+
+In many applications the viewpoint will be set in step 7 and
+both step 8 and step 9 are not required. The more general case is
+shown since it is typical in head-tracked and other cases where
+low-latency applications with last-minute position input must
+be used.
+
+
+.SS The \f3\%libpr\fP Performance Rendering Library
+
+\f3\%Libpr\fP consists of many low-level hardware oriented facilities
+generally required for real-time and other performance-oriented graphics
+applications. These features include
+
+.RS
+High-speed rendering functions using the innovative \f3\%pfGeoSet\fP.
+
+Efficient graphics state management and mode control based on the \f3\%pfGeoState\fP.
+
+Display lists suitable for rendering between multiple processes.
+
+An extensive collection of fast linear algebra and math routines.
+
+Intersection computation and detection services.
+
+A colortable mechanism for rapid switching of database appearance.
+
+Asynchronous file I/O system for real-time file operations.
+
+Memory allocation oriented to shared memory and mutual exclusion.
+
+High speed clock functions that hide the complexities of hardware clocks.
+.RE
+
+\f3\%GeoSets\fP are collections of drawable geometry which group same-type
+graphics primitives (e.g. triangles or quads) into one data object.
+The GeoSet contains no geometry itself, only pointers to data arrays
+and index arrays.  Geometry arrays may be indexed or non-indexed (i.e.
+stored in order) depending upon application requirements.  Because all
+the primitives in a GeoSet are of the same type and have the same
+attributes, rendering of most databases is performed at maximum
+hardware speed.  There are many GeoSet rendering methods, one for each
+combination of geometry and attribute specification.  However, in OpenGL
+Performer, all GeoSet rendering is performed through a single render
+dispatching routine, \f3\%pfGeoSet::draw\fP.
+
+\f3\%GeoStates\fP provide graphics state definitions (e.g. texture or
+material) for GeoSets.  When used in conjunction with Performer state
+management functions, GeoSets can be rendered in a prescribed way
+without concern for the inherited modes of the graphics pipeline.
+GeoSets may share GeoStates. Less-used machine modes are not
+supported.
+
+\f3\%State Management and Mode Control\fP.  OpenGL Performer provides
+functions that bundle together graphics library state control
+functions such as lighting, materials, texture, and transparency.
+They have two purposes: to track state and to allow the creation of
+display lists that can be rendered later.  The application program can
+set states in three ways: globally, locally (via \f3\%GeoState\fP), and
+directly.  State changes made using direct graphics library calls are
+not "known" to the OpenGL Performer state tracking mechanisms, and thus
+defeat OpenGL Performer state management.  However, functions exist to
+push state, pop state, and get the current state so proper intermixing
+of direct graphics library and OpenGL Performer functions can be
+achieved.
+
+\f3\%Display Lists\fP are supported in OpenGL Performer. These are not
+typical graphics library display lists, but rather simple token and
+data mechanisms that do not cache geometry or state data and are
+designed to allow efficient multiprocessing.  These display lists use
+OpenGL Performer state and rendering commands.  They also support
+function callbacks to allow application programs to perform any
+required special processing during display list rendering.
+
+OpenGL \f3\%Windows\fP can be configured, created and managed with the
+\f3\%pfWindow\fP routines.
+
+\f3\%Math Support\fP is provided by an extensive set of point, segment,
+vector, plane, matrix, cylinder, sphere and frustum functions.
+
+\f3\%Intersection\fP and \f3\%collision detection\fP functions are provided to test
+for the intersection of line segments with cylinders, spheres, boxes,
+planes, and geometry.  Intersection functions for spheres, cylinders,
+and frusta are also provided.
+
+\f3\%ColorTables\fP are supported by allowing GeoSet color indexes to refer
+to common tables of RGBA color information.  Color tables are global
+and may be of any size.  Any number of color tables may exist at one
+time and they can be activated at any time.  The active color table
+may be switched in real-time without performance impact.
+
+\f3\%Asynchronous File I/O\fP is provided by a simple non-blocking file
+access method. This is provided to allow applications to retrieve file
+data during real-time operation.
+
+\f3\%Memory Allocation\fP is supported with routines to allocate memory
+from process heap storage, shared memory arenas, and datapool memory.
+Shared arenas must be used when multiple processes need to access data.
+The arena is created by the application program.  Datapools allow
+applications to create shared arenas visible to any process where
+allocations can be locked for easy mutual exclusion on a per allocation
+basis.
+
+\f3\%High Speed Clock\fP support is based on a high speed clock access
+routine that reports elapsed time in seconds as a double precision
+floating point number to highest machine resolution.
+
+\f3\%Statistics\fP are maintained by OpenGL Performer on the geometry that
+is drawn, state changes, transformations, and most internal operations.
+These statistics can used for application tuning and form the basis for
+OpenGL Performer's automatic system load management.
+
+
+.SS The \f3\%libpf\fP Visual Simulation Library
+
+\f3\%libpf\fP is a high level library built on \f3\%libpr\fP that is
+architected and implemented to meet the specific needs of real-time
+graphics software.  Applications developed with \f3\%libpf\fP are able to
+provide smooth motion through elaborate scenes at programmable frame
+rates, all with very little code development.  \f3\%libpf\fP provides
+
+.RS
+Hierarchical scene graph processing and operators.
+
+Transparent multiprocessing for parallel simulation, culling and drawing.
+
+Graphics load measurement and frame rate management.
+
+Level of detail selection with smooth fade and rotational invariance.
+
+Rapid culling to the viewing frustum through hierarchical bounding volumes.
+
+Multiprocessed intersection detection and reporting.
+
+Dynamic coordinate systems for highly interactive graphics.
+
+Multibuffering of changes to the scene graph for simple multiprocessing.
+.RE
+
+\f3\%Multiprocessing\fP
+
+\f3\%libpf\fP provides a pipelined multiprocessing model for implementing
+visual simulation applications.  The application, visibility culling
+and drawing tasks can all run in separate processes.  The simulation
+process updates the scene, the cull process traverses the scene
+checking for visibility and generates display lists which are then
+rendered by the drawing process.  \f3\%libpf\fP multibuffering
+capabilities allow each process to have copies of the scene graph and
+the user data appropriate to its target frame time.
+
+The simulation, culling, and drawing for a graphics pipeline may be
+combined into one, two or three processes to allow an application to be
+tailored to different hardware and expected CPU demand in each
+process.  For example, culling and drawing are normally done by
+separate processes in order to obtain maximum graphics performance,
+but if an application is simulation bound, it may wish to combine both
+cull and draw into a single process.
+
+Statistics are maintained for each OpenGL Performer process -
+application, cull and draw.  These statistics can be displayed in a
+channel, printed, and queried using the \f3\%pfFrameStats\fP routines.
+
+\f3\%Graphics Pipes, Windows, and Channels\fP
+
+In addition to the functionality it derives from \f3\%libpr\fP, \f3\%libpf\fP
+supports multiple channels per window, multiple windows per graphics pipe,
+grouping of channels to form video walls, and frame synchronization between
+multiple graphics pipes.
+\f3\%libpf\fP maintains a graphics stress value for each channel
+and uses it to attempt to maintain a fixed frame rate by manipulating
+levels-of-detail (LODs).  Like many graphics libraries, \f3\%libpf\fP
+assumes a coordinate system with +Z up, +X to the right and +Y into the
+screen.
+
+\f3\%Database\fP
+
+\f3\%libpf\fP supports a general database hierarchy which consists of the
+following node types:
+.RS
+.PD 0
+.TP 20
+pfNode
+General node (base class)
+.TP 20
+pfScene
+Top level node.
+.TP 20
+pfGroup
+Node with multiple children.
+.TP 20
+pfSCS
+Static coordinate system.
+.TP 20
+pfDoubleSCS
+Double-precision Static coordinate system
+.TP 20
+pfDCS
+Dynamic coordinate system.
+.TP 20
+pfDoubleDCS
+Double-precision Dynamic coordinate system
+.TP 20
+pfFCS
+Fluxed (animated) coordinate system.
+.TP 20
+pfDoubleSCS
+Double-precision Fluxed coordinate system
+.TP 20
+pfLayer
+Layer or decal node.
+.TP 20
+pfLOD
+Level of detail node.
+.TP 20
+pfSwitch
+Switch node.
+.TP 20
+pfSequence
+Sequential animation node.
+.TP 20
+pfGeode
+Fundamental geometry node.
+.TP 20
+pfBillboard
+Special tracking leaf node.
+.TP 20
+pfLightPoint
+One or more emissive light points.
+.TP 20
+pfLightSource
+Definition of a graphics hardware light.
+.TP 20
+pfPartition
+Special culling acceleration node.
+.TP 20
+pfText
+2D and 3D text geometry.
+.TP 20
+pfMorph
+Geometry morphing node.
+.RE
+
+Each of these is derived from \f3\%pfNode\fP and any function which
+requires a \f3\%pfNode\fP* as an argument can accept any of the above
+types.  Similarly \f3\%pfSCS\fP, \f3\%pfDCS\fP, \f3\%pfLOD\fP, \f3\%pfSequence\fP and
+\f3\%pfSwitch\fP are derived from \f3\%pfGroup\fP and can be used in any
+function which takes a \f3\%pfGroup\fP* as an argument.
+
+Nodes can be assembled into a directed graph to represent a scene with
+its modeling hierarchy.  Geometry and graphics state information is
+contained in \f3\%pfGeoStates\fP and \f3\%pfGeoSets\fP which are attached to
+\f3\%pfGeodes\fP.
+
+Intersection inquiries are made via groups of line segments which can
+be tested against a subgraph of the scene.  Masks and callbacks can be
+specified to allow evaluation of line-of-sight visibility, collisions,
+and terrain intersections.  \f3\%libpf\fP also provides earth-sky and
+weather functions for modeling fog, haze and other atmospheric
+effects.
+
+
+.SS The \f3\%libpfdu\fP Database Utility Library
+
+\f3\%libpfdu\fP provides helpful functions for constructing optimized OpenGL
+Performer data structures and scene graphs.  It is used by most of the
+database loaders in \f3\%libpfdb\fP to take external file formats
+containing 3D geometry and graphics state and load them into OpenGL
+Performer optimized run-time data structures. Such utilities often
+prove very useful; most modeling tools and file formats represent their
+data in structures that correspond to the way users model data, but
+such data structures are often mutually exclusive with effective and
+efficient OpenGL Performer run-time structures.
+
+\f3\%libpfdu\fP contains many utilities, including DSO support for database
+loaders and their modes, file path support, and so on, but the heart of
+\f3\%libpfdu\fP is the OpenGL Performer database builder and geometry
+builder.  The builders are tools that allow users to input or output a
+collection of geometry and graphics state in immediate mode.
+
+Users send geometric primitives one at a time, each with its
+corresponding graphics state, to the builder. When the builder has
+received all the data, the user simply requests optimized OpenGL
+Performer data structures which can then be used as a part of a scene
+graph. The builder hashes geometry into different `bins' based on the
+geometry's attribute binding types and associated graphics state. It
+also keeps track of graphics state elements (textures, materials, light
+models, fog, and so on) and shares state elements whenever possible.
+Finally, the builder creates pfGeoSets that contain triangle meshes
+created by running the original geometry through the \f3\%libpfdu\fP
+triangle-meshing utility.
+
+To go along with each pfGeoSet, the builder creates a pfGeoState (OpenGL
+Performer's encapsulated state primitive). The builder generates
+pfGeoStates that share as many attributes as possible with other
+pfGeoStates in the scene graph.
+
+Having created these primitives (pfGeoSets and pfGeoStates) the builder
+will place them in a leaf node (pfGeode), and optionally create a
+spatial hierarchy by running the new database through a spatial breakup
+utility function which is also contained in \f3\%libpfdu\fP.
+
+Note that the builder also allows the user to extend the notion of a
+graphics state by registering callback functionality through builder
+API and then treating this state or functionality like any other OpenGL
+Performer state or mode (although such uses of the builder are slightly
+more complicated). In short, \f3\%libpfdu\fP is a collection of utilities
+that effectively act as a data funnel where users enter flattened 3D
+graphics information and are given in return fully functional and
+optimized OpenGL Performer run-time structures.
+
+
+.SS The \f3\%libpfui\fP User Interface Library
+
+The \f3\%libpfui\fP library provides building blocks for writing
+manipulation components for user interfaces.
+This library provides both C and C++ interfaces.
+Provided are separate components for motion
+control (\f3\%pfiInputCoordXform\fP), collision detection between
+the viewer and objects in the scene (\f3\%pfiCollide\fP),
+and picking of objects in the scene based on current
+mouse coordinates (\f3\%pfiPick\fP).
+The \f3\%pfiInputCoordXform\fP utilities update transformation matrices
+that can be used to drive motion in an application.
+The actual mapping of user events is orthogonal to these
+motion models and can be done using the input collection
+utilities in \f3\%libpfutil\fP, or directly with custom application code.
+The \f3\%pfiXformer\fP is a re-implementation of the old \f3\%pfuXformer\fP
+based on these components and combines several different kinds
+of motion control in one complex component.
+The \f3\%pfiXformer\fP also provides mapping of user input events,
+such as mouse and keyboard, to motion controls which is described
+in the \f3\%pfiXformer\fP reference page.
+Examples of how to use these utilities can be found in
+.Ex
+.nf
+
+/usr/share/Performer/src/pguide/libpfui
+.Ee
+.fi
+.na
+
+
+
+.SS The \f3\%libpfx\fP Viewer Library
+
+The \f3\%libpfx\fP library provides an easy-to-use interface for creating
+simple OpenGL Performer applications.  Through the \f3\%pfViewer\fP and
+\f3\%pfViewerManager\fP (and derived classes), users can quickly
+prototype applications that perform the basic functions of OpenGL
+Performer.
+
+The \f3\%pfViewer\fP is an abstract base class providing windowing
+control, pre- and post-frame callbacks, a main application loop, the
+loading of datasets, multi-channel and stereo operation, and basic
+visual elements such as a \f3\%pfEarthSky\fP and \f3\%pfLightSource\fP.
+
+The derived \f3\%pfMotifViewer\fP, \f3\%pfGTKViewer\fP, and
+\f3\%pfViewkitViewer\fP classes provides the above functionality plus
+interfaces with their respective standard GUI toolkits, Motif, GTK,
+and Viewkit respectively.
+Examples of how to use these classes can be found in
+.Ex
+.nf
+
+/usr/share/Performer/src/pguide/libpfx
+.Ee
+.fi
+.na
+
+
+
+.SS The \f3\%libpfutil\fP Utility Library
+
+The \f3\%libpfutil\fP library contains a large number of miscellaneous
+functions that provide support for the following important tasks.
+
+\f3\%Processor control\fP enables the user to specify which CPU a
+particular Performer process runs on and to devote a particular
+processor to a given process.
+
+\f3\%Multiprocess rendezvous\fP lets master and slave processes
+synchronize in a multiprocessing environment.
+
+\f3\%GLX mixed model\fP routines are provided for compatibility with
+previous versions of OpenGL Performer.  Current development should be
+based on the pfWindow and pfPipeWindow API.
+
+\f3\%GL and X input handling\fP is handled by an exhaustive set of
+commands that operate on compressed, space-efficient queues of
+events.
+
+\f3\%Cursor control\fP is provided to easily manipulate the cursors
+associated with each window managed by OpenGL Performer.
+
+\f3\%X fonts\fP are supported so that they can be used to draw text in
+OpenGL Performer windows. The main task of these functions is to
+simplify the use of X fonts and present a high-level interface to the
+user.
+
+\f3\%Graphical User Interfaces\fP (GUIs) are made easily accessible to the
+user through a set of functions that provide simple means to create a
+GUI, set up widgets, manipulate them, set user-defined functions to
+control their behavior and do other common tasks.
+
+\f3\%Scene graph traversal\fP routines provide for different,
+highly-customizable traversal mechanisms for the OpenGL Performer scene
+graph.
+
+\f3\%MultiChannel Option\fP (MCO) is supported on RealityEngine graphics
+systems by a set of functions that generically initialize channels for
+using MCO. These same routines support the two and eight video output
+(DG-2 and DG-8) versions of the InfiniteReality display generator
+board as well.
+
+\f3\%Path following\fP mechanisms allow the user to follow a pre-defined
+path in a walkthrough application. Functions to create paths are also
+provided.
+
+Various \f3\%draw styles\fP like haloed lines and wireframe images are
+supported as a demonstration of the uses of multi-pass rendering.
+
+Other utilities supported are for \f3\%timer control\fP to track time in
+real-time independently of the frame-rate, managing \f3\%hash tables\fP, a
+simple \f3\%geometric simplification\fP scheme for generating very simple
+level-of-detail representations of the scene graph, \f3\%texture loading\fP
+and \f3\%texture animation\fP, \f3\%random number generation\fP, \f3\%flybox
+control\fP, \f3\%smoke\fP and \f3\%fire simulation\fP and converting \f3\%light point
+states\fP into textures.
+
+
+.SS The \f3\%libpfdb\fP Database Library
+
+\f3\%libpfdb\fP is a collection of independent libraries (one for each
+supported file format) that read or write a particular scene description
+file format.  These loaders are implemented using the IRIX Dynamic
+Shared Object facility and are demand loaded as needed.
+
+The loaders in \f3\%libpfdb\fP have been developed by SGI, by modeling
+tool vendors, and by Performer customers. Many are provided in source
+form as part of this OpenGL Performer distribution. Use these loaders
+as templates to write custom loaders for whatever formats you require
+in your applications. The different kinds of file formats supported
+by OpenGL Performer are listed below
+
+.RS
+.TP 10
+3ds
+AutoDesk \f23DStudio\fP binary data
+.PD 0
+.TP
+bin
+Minor SGI format used by \f2powerflip\fP
+.TP
+bpoly
+Side Effects Software \f2PRISMS\fP binary
+.TP
+byu
+Brigham Young University CAD/FEA data
+csb
+OpenGL Optimizer native csb format
+.TP
+dwb
+Coryphaeus Software \f2Designer's Workbench\fP
+.TP
+dxf
+AutoDesk \f2AutoCAD\fP ASCII format
+.TP
+flt11
+MultiGen public domain Flight v11 format
+.TP
+flt14
+MultiGen \f2OpenFlight\fP v14 format
+.TP
+gds
+McDonnell-Douglas GDS \f2things\fP data
+.TP
+gfo
+Minor SGI format (radiosity output)
+.TP
+im
+Minor SGI format (OpenGL Performer example)
+.TP
+irtp
+AAI/Graphicon \f2Interactive Real-Time PHIGS\fP
+.TP
+iv
+SGI OpenInventor / Silicon Studio Keystone
+.TP
+lsa
+Lightscape Technologies radiosity (ASCII)
+.TP
+lsb
+Lightscape Technologies radiosity (binary)
+.TP
+m
+University of Washington mesh data
+.TP
+medit
+Medit Productions \f2medit\fP modeling tool
+.TP
+nff
+Eric Haines' ray tracing test data format
+.TP
+obj
+Wavefront Technologies data format
+.TP
+phd
+Minor SGI format (polyhedra)
+.TP
+pfa
+OpenGL Performer ASCII database format
+.TP
+pfb
+OpenGL Performer BINARY database format
+.TP
+poly
+Side Effects Software \f2PRISMS\fP ASCII data
+.TP
+pts
+University of Washington point data
+.TP
+ptu
+Minor SGI format (OpenGL Performer example)
+.TP
+sgf
+US NAVY standard graphics format
+.TP
+sgo
+Minor SGI format
+.TP
+spf
+US NAVY simple polygon format
+.TP
+sponge
+Sierpinski sponge 3D fractal generator
+.TP
+star
+Yale University compact star chart data
+.TP
+stla
+3D Structures Stereolithography (ASCII)
+.TP
+stlb
+3D Structures Stereolithography (binary)
+.TP
+sv
+Format of John Kichury's \f2i3dm\fP modeler
+.TP
+tri
+University of Minnesota Geometry Center data
+.TP
+unc
+University of North Carolina data
+.PD
+.RE
+
+Source code for many of these loaders is provided with OpenGL
+Performer. Loader source code is located in and below the
+directory
+.Ex
+.nf
+
+/usr/share/Performer/src/lib/libpfdb
+.Ee
+.fi
+.na
+
+
+While most loaders do in fact "load" data from files, scene graphs
+can also be generated procedurally.  The \f2sponge\fP loader is an
+example of such automatic generation; it builds a model of the
+Menger (Sierpinski) sponge, without requiring an input file.  To
+see the sponge run \f3\%perfly\fP specify the number of recursions
+(0, 1, 2, ...) as the filename.
+For example
+.Ex
+.nf
+
+perfly 2.sponge
+.Ee
+.fi
+.na
+
+
+.SS Learning More
+
+Once you've seen OpenGL Performer in action, you will want to learn
+more about it.  The OpenGL Performer Programming Guide and the OpenGL
+Performer Release Notes are the primary sources of information, but
+the following overview will give you a head start in your learning
+process.
+
+\f3\%OpenGL Performer Sample Code\fP
+
+The OpenGL Performer sample code can be found in
+.Ex
+.nf
+
+/usr/share/Performer/src/pguide - small examples
+.Ee
+.fi
+.na
+
+and
+.Ex
+.nf
+
+/usr/share/Performer/src/sample - sample applications
+.Ee
+.fi
+.na
+
+and its subdirectories. The "sample" subdirectory contains the
+various flying demos like \f3\%perfly\fP and the Performer \f3\%town\fP demo.
+The "pguide" subdirectory has further subdirectories for each OpenGL
+Performer library. Each of these directories has example and sample
+programs that highlight the features of the corresponding library.
+
+\f3\%OpenGL Performer Documentation\fP
+
+In addition to the reference pages on OpenGL Performer, an on-line
+Programming Guide is also provided. To read this, run \f2Insight\fP and
+click on the \f2Performer Programming Guide\fP button.
+
+\f3\%OpenGL Performer World Wide Web Home Page\fP
+
+The SGI web site contains an archive of OpenGL Performer-related
+technical and promotional material in the \f2software\fP section.
+
+Explore the SGI web site using the URL
+.Ex
+.nf
+
+http://www.sgi.com/
+.Ee
+.fi
+.na
+
+or go directly to the OpenGL Performer information with the URL
+.Ex
+.nf
+
+http://www.sgi.com/software/performer
+.Ee
+.fi
+.na
+
+
+\f3\%OpenGL Performer Electronic Mailing List\fP
+
+The OpenGL Performer mailing list is a resource for developers who
+are using OpenGL Performer to maximize the performance of their
+graphics applications on SGI hardware.  The \f2info-performer\fP list
+is intended to be an unmoderated, free-form discussion of OpenGL
+Performer with issues both technical and non-technical; and to
+provide feedback to SGI about the product.  Much like the
+comp.sys.sgi.* newsgroups, it is not an official support channel but
+is monitored by the OpenGL Performer development team, so it's an
+excellent source of early information about upcoming events and
+product features, as well as a venue for asking questions and having
+them answered.
+
+To subscribe to the \f2info-performer\fP mailing list, send email to
+.Ex
+.nf
+
+info-performer-request@sgi.com
+.Ee
+.fi
+.na
+
+
+Once your request is processed you will receive submission and posting
+instructions, some guidelines, and a current copy of the Performer
+Frequently-Asked-Questions (FAQ) list.
+
+The mailing list has become rather large and carries several hundred
+messages per month.  Mailing list archives are available in
+.Ex
+.nf
+
+http://reality.sgi.com/performer
+.Ee
+.fi
+.na
+
+
+
+.SS \f3\%OpenGL Performer Application Programming Interface\fP
+
+The OpenGL Performer application programming interface (API) has been
+designed by following a consistent set of naming principles that are
+outlined below. Following that review is a complete listing of the API
+grouped by topic for your use as both a quick reference and as an API
+directory.
+
+Each of the \f3\%libpf\fP, \f3\%libpr\fP, \f3\%libpfdu\fP, \f3\%libpfdb\fP,
+\f3\%libpfui\fP, \f3\%libpfx\fP, and \f3\%libpfutil\fP functions also has a
+complete reference page description available via the IRIX \f2man\fP
+and \f2xman\fP commands.  Refer to these reference pages for a thorough
+discussion of the functions and data types, features and limitations,
+performance and resource implications, and sample code showing how
+these functions are used in practice.
+
+.SS OpenGL Performer Software Conventions
+
+All the OpenGL Performer commands have intuitive names that describe what
+they do. These mnemonic names make it easy for you to learn and
+remember the commands. The names may look a little strange to you if
+you're unfamiliar with this type of convention because they use a
+mixture of upper and lowercase letters. Naming conventions provide for
+consistency and uniqueness, both for routines and for symbolic tokens.
+Following consistent naming practices in the software that you develop
+will make it easier for you and others on your team to understand and
+debug your code.
+Naming conventions for OpenGL Performer are as follows:
+
+All class, command and token names, associated with \f3\%libpf\fP
+or \f3\%libpr\fP are preceded by the letters \f2pf\fP, denoting the OpenGL Performer
+library. Member functions do not have the \f2pf\fP prefix since the class
+name provides sufficient scope resolution. Functions from the other
+libraries also affix an identifying letter suffix (\f2d\fP, \f2i\fP, or \f2u\fP)
+to the \f2pf\fP prefix for scope resolution purposes.
+.PP
+.TS
+center tab(:) ;
+c | c | c
+l | l | l
+| | | | .
+Library:Prefix:Example
+_
+\f3\%libpf\fP:\f2pf\fP:\f3\%pfMultiprocess\fP
+\f3\%libpr\fP:\f2pf\fP:\f3\%pfGetCurDList\fP
+\f3\%libpfdu\fP:\f2pfd\fP:\f3\%pfdNewGeom\fP
+\f3\%libpfdb\fP:\f2pfd\fP:\f3\%pfdLoadFile_medit\fP
+\f3\%libpfui\fP:\f2pfi\fP:\f3\%pfiResetXformerPosition\fP
+\f3\%libpfutil\fP:\f2pfu\fP:\f3\%pfuDownloadTexList\fP
+.TE
+.PP
+Command and type names are mixed-case, while token names are
+uppercase.  For example, \f3\%pfTexture\fP is a type name and
+\f3\%PFTEX_SHARPEN\fP is a token name. Underscores are not used in function
+names except in the \f3\%libpfdb\fP libraries, where the underscore serves
+to separate the common loader name (\f3\%pfdLoad\fP) from the file type
+extension (\f3\%medit\fP in the example above).
+
+In type names, the part following the \f3\%pf\fP is usually spelled out in
+full, as is the case with \f3\%pfTexture\fP, but in some cases a shortened
+form of the word is used. For example, \f3\%pfDispList\fP is the name of
+the display-list type.
+
+
+Much of OpenGL Performer's interface involves setting parameters and
+retrieving parameter values. For the sake of brevity, the word \f3\%Set\fP
+is omitted from function names, so that instead of \f3\%pfSetMtlColor\fP,
+\f3\%pfMtlColor\fP is the name of the routine used for setting the color
+of a pfMaterial. \f3\%Get\fP, however, is not omitted from the names of
+routines that get information, such as \f3\%pfGetMtlColor\fP.  C++
+member function names do include both "get" and "set".
+
+Routine names are constructed by appending a type name to an operation
+name. The operation name always precedes the type name. In this case,
+the operation name is unabbreviated and the type name is abbreviated.
+For example, the name of the routine that applies a pfTexture is
+\f3\%pfApplyTex\fP.
+
+Compound type names are abbreviated by the first initial of the first
+word and the entire second word. For example, to draw a display list,
+which is type pfDispList, use \f3\%pfDrawDList\fP.
+
+Symbolic token names incorporate another abbreviation, usually shorter,
+of the type name. For example
+
+.RS
+pfTexture tokens begin with \f3\%PFTEX_\fP.
+
+pfDispList tokens begin with \f3\%PFDL_\fP.
+.RE
+
+This convention ensures that tokens for a particular type have their
+own name space.
+
+Other tokens and identifiers follow the conventions of ANSI C and C++
+wherein a valid identifier consists of upper and lower-case alphabetic
+characters, digits, and underscores, and the first character is not
+a digit.
+

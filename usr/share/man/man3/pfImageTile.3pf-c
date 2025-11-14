@@ -1,0 +1,1196 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfImageTile" "3pf"
+.SH NAME
+.upperok
+.B pfNewImageTile,
+.B pfGetImageTileClassType,
+.B pfImageTileSize,
+.B pfGetImageTileSize,
+.B pfImageTileOrigin,
+.B pfGetImageTileOrigin,
+.B pfImageTileMem,
+.B pfGetImageTileMem,
+.B pfGetImageTileUnalignedMem,
+.B pfGetImageTileNumImageComponents,
+.B pfImageTileMemImageFormat,
+.B pfGetImageTileMemImageFormat,
+.B pfImageTileMemImageType,
+.B pfGetImageTileMemImageType,
+.B pfGetImageTileMemImageTexelSize,
+.B pfImageTileMemInfo,
+.B pfGetImageTileMemInfo,
+.B pfImageTileName,
+.B pfGetImageTileName,
+.B pfImageTileFileName,
+.B pfGetImageTileFileName,
+.B pfGetImageTileFileImageTexelSize,
+.B pfImageTileFileTile,
+.B pfGetImageTileFileTile,
+.B pfImageTileNumFileTiles,
+.B pfGetImageTileNumFileTiles,
+.B pfImageTileFileImageFormat,
+.B pfGetImageTileFileImageFormat,
+.B pfImageTileFileImageType,
+.B pfGetImageTileFileImageType,
+.B pfImageTileHeaderOffset,
+.B pfGetImageTileHeaderOffset,
+.B pfImageTileDefaultTile,
+.B pfGetImageTileDefaultTile,
+.B pfImageTileDefaultTileMode,
+.B pfGetImageTileDefaultTileMode,
+.B pfGetImageTileSubTile,
+.B pfGetImageTileValidSubTile,
+.B pfImageTileReadQueue,
+.B pfGetImageTileReadQueue,
+.B pfGetImageTileTotalBytes,
+.B pfGetImageTileValidBytes,
+.B pfGetImageTileValidTexels,
+.B pfImageTileValidTexels,
+.B pfImageTileIsValid,
+.B pfImageTileIsDirty,
+.B pfImageTileReadFunc,
+.B pfGetImageTileReadFunc,
+.B pfLoadImageTile,
+.B pfLoadPartialImageTile,
+.B pfLoadImageTileFile,
+.B pfLoadPartialImageTileFile,
+.B pfFreeImageTileMem,
+.B pfImageTileMemQueue,
+.B pfGetImageTileMemQueue,
+.B pfImageTilePriority,
+.B pfGetImageTilePriority,
+.B pfImageTileSortFunc,
+.B pfImageTileIsLoading,
+.B pfImageTileUseMemQueue,
+.B pfGetImageTileUseMemQueue,
+.B pfImageTileFileNameFunc,
+.B pfGetImageTileFileNameFunc,
+.B pfImageTileImageCache,
+.B pfGetImageTileImageCache,
+.B pfImageTileTileIndex,
+.B pfGetImageTileTileIndex,
+.B pfProcessOneReadImageTile,
+.B pfReadDirectImageTile,
+.B pfReadNormalImageTile,
+.B pfGetGlobalReadQueue,
+.B pfDeleteGlobalReadQueue
+\- 
+Memory representation for rectangular (sub)section of texture image.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfReadImageTile\ \ \ 'u
+#include <Performer/pr.h>
+.nf
+.fi
+.TP
+pfImageTile *
+\f3\%pfNewImageTile\fP(void\ *arena);
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfGetImageTileClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileSize\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ w,
+int\ h,
+int\ d);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetImageTileSize\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ *w,
+int\ *h,
+int\ *d);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileOrigin\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ s,
+int\ t,
+int\ r);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetImageTileOrigin\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ *s,
+int\ *t,
+int\ *r);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileMem\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+unsigned\ char\ *img,
+int\ nBytes);
+.in
+.ll
+.nf
+.fi
+.TP
+unsigned char *
+\f3\%pfGetImageTileMem\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+unsigned char *
+\f3\%pfGetImageTileUnalignedMem\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+int
+\f3\%pfGetImageTileNumImageComponents\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileMemImageFormat\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ format);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetImageTileMemImageFormat\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileMemImageType\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ type);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetImageTileMemImageType\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+int
+\f3\%pfGetImageTileMemImageTexelSize\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileMemInfo\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ psize,
+int\ lock);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetImageTileMemInfo\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ *psize,
+int\ *lock);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileName\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+const\ char\ *fname);
+.in
+.ll
+.nf
+.fi
+.TP
+const char *
+\f3\%pfGetImageTileName\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileFileName\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+const\ char\ *fname);
+.in
+.ll
+.nf
+.fi
+.TP
+const char *
+\f3\%pfGetImageTileFileName\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+int
+\f3\%pfGetImageTileFileImageTexelSize\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileFileTile\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ tileS,
+int\ tileT,
+int\ tileR);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetImageTileFileTile\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ *tileS,
+int\ *tileT,
+int\ *tileR);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileNumFileTiles\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ nTilesS,
+int\ nTilesT,
+int\ nTilesR);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetImageTileNumFileTiles\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ *nTilesS,
+int\ *nTilesT,
+int\ *nTilesR);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileFileImageFormat\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ fileFmt);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetImageTileFileImageFormat\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileFileImageType\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ fileType);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetImageTileFileImageType\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileHeaderOffset\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ offset);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetImageTileHeaderOffset\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileDefaultTile\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+pfImageTile\ *default);
+.in
+.ll
+.nf
+.fi
+.TP
+pfImageTile *
+\f3\%pfGetImageTileDefaultTile\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileDefaultTileMode\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ useDefault);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetImageTileDefaultTileMode\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+unsigned char *
+\f3\%pfGetImageTileSubTile\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ s,
+int\ t,
+int\ r);
+.in
+.ll
+.nf
+.fi
+.TP
+unsigned char *
+\f3\%pfGetImageTileValidSubTile\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ s,
+int\ t,
+int\ r);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileReadQueue\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+pfQueue\ *q);
+.in
+.ll
+.nf
+.fi
+.TP
+pfQueue *
+\f3\%pfGetImageTileReadQueue\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+int
+\f3\%pfGetImageTileTotalBytes\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+int
+\f3\%pfGetImageTileValidBytes\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+int
+\f3\%pfGetImageTileValidTexels\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileValidTexels\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ nTexels);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfImageTileIsValid\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+int
+\f3\%pfImageTileIsDirty\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileReadFunc\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+pfReadImageTileFuncType\ func);
+.in
+.ll
+.nf
+.fi
+.TP
+pfReadImageTileFuncType
+\f3\%pfGetImageTileReadFunc\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+int
+\f3\%pfLoadImageTile\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+int
+\f3\%pfLoadPartialImageTile\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ nTexels);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfLoadImageTileFile\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+const\ char\ *fname);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfLoadPartialImageTileFile\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+const\ char\ *fname,
+int\ nTexels);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFreeImageTileMem\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileMemQueue\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+pfQueue\ *q);
+.in
+.ll
+.nf
+.fi
+.TP
+pfQueue *
+\f3\%pfGetImageTileMemQueue\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTilePriority\fP(pfImageTile\ *tile,
+'in +2
+'ll -2
+int\ priority);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetImageTilePriority\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileSortFunc\fP(pfQueueSortFuncData\ *data);
+.nf
+.fi
+.TP
+int
+\f3\%pfImageTileIsLoading\fP(pfImageTile\ *tile);
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileUseMemQueue\fP(short\ useMemTile);
+.nf
+.fi
+.TP
+short
+\f3\%pfGetImageTileUseMemQueue\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileFileNameFunc\fP(pfTileFileNameFuncType\ funptr);
+.nf
+.fi
+.TP
+pfTileFileNameFunc
+\f3\%pfGetImageTileFileNameFunc\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileImageCache\fP(pfImageCache\ *icache);
+.nf
+.fi
+.TP
+pfImageCache *
+\f3\%pfGetImageTileImageCache\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfImageTileTileIndex\fP(int\ s,
+'in +2
+'ll -2
+int\ t,
+int\ r);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetImageTileTileIndex\fP(int\ *s,
+'in +2
+'ll -2
+int\ *t,
+int\ *r);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfProcessOneReadImageTile\fP(void\ *data);
+.nf
+.fi
+.TP
+int
+\f3\%pfReadDirectImageTile\fP(pfImageTile\ *itile,
+'in +2
+'ll -2
+int\ ntexels);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfReadNormalImageTile\fP(pfImageTile\ *itile,
+'in +2
+'ll -2
+int\ ntexels);
+.in
+.ll
+.nf
+.fi
+.TP
+pfQueue*
+\f3\%pfGetGlobalReadQueue\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfDeleteGlobalReadQueue\fP(void);
+.nf
+.fi
+.TP
+typedef int
+\f3\%(*pfReadImageTileFuncType)\fP(pfImageTile\ *itile,
+'in +2
+'ll -2
+int\ nTexels);
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfImageTile\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfImageTile\fP.
+Casting an object of class \f3\%pfImageTile\fP
+to an object of class \f3\%pfObject\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfGetGLHandle\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfImageTile\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH DESCRIPTION
+
+A pfImageTile is representation of a texture image in main memory.  A
+pfImageTile can be used to load textures or pieces of texture from disk
+and store them in certain byte configurations in main memory.  Further
+these pfImageTiles can then be used as the src for pfTextures or
+pfTexLoads in order to load imagery into a GL texture from main
+memory.
+
+\f3\%pfNewImageTile\fP creates and returns a handle to a new pfImageTile.
+The argument \f2arena\fP specifies a malloc arena out of which the pfQueue
+is to be allocated or \f3\%NULL\fP for allocation from the process heap.
+pfImageTiles can be deleted with \f3\%pfDelete\fP.
+
+\f3\%pfImageTileSize\fP sets the size of this tile
+in each of the three supported image dimensions.
+\f3\%pfGetImageTileSize\fP fills in its arguments with
+the sizes for each of the three supported image dimensions.
+Any of the arguments w,h,d may be NULL, in which case it will be ignored.
+
+\f3\%pfImageTileOrigin\fP sets the origin of the
+subregion of the imagetile with respect to the possibly larger whole image.
+\f3\%pfGetImageTileOrigin\fP fills in its arguments with
+the imagetile's origin in each of the three supported image dimensions.
+Any of the arguments s,t,r may be NULL, in which case it will be ignored.
+
+Thus one example of a pfImageTile might be representing a subregion of 2048x2048x1
+image that was 256x256x1 in size starting at location 1024,512,0 in the larger image.
+In this case the origin of the imagetile would be 1024,512,0 and the size would be
+256,256,1.
+
+\f3\%pfGetImageTileMem\fP returns a pointer to the
+memory used to represent the actual image for the imagetile.  This routine
+is used to allow routines external to the imagetile to copy the image from
+external devices or other memory into the imagetile efficiently.  Note,
+this routine always returns memory aligned on page boundaries - even if the
+memory was given to the imagetile via
+\f3\%pfImageTileMem\fP.
+
+\f3\%pfGetImageTileUnalignedMem\fP returns
+a pointer to the memory used to represent the image for the imagetile.
+This routine returns the non-page aligned version of the imagetile's memory;
+however, the data is considered to start on the first page boundary -
+see \f3\%pfGetImageTileMem\fP.  This routine is
+useful for directly getting the memory pointer set on the imagetile via
+\f3\%pfImageTileMem\fP.
+
+\f3\%pfImageTileMem\fP assigns the memory that should
+be used to represent the actual image for the imagetile.  \f2nBytes\fP refers
+to the number of bytes that can be stored in \f2img\fP - this information is useful
+if the imagetile needs to be resized.  Note that generically this memory will
+be allocated and destroyed automatically and this piece of api need not be used
+for normal applications.
+
+\f3\%pfImageTileMemImageFormat\fP is used to set
+the memory format and number of components used to represent an image texel
+in memory within the image tile.  The memory formats correspond to GL and
+Performer tokens used to define the external formats of textures.  See
+\f3\%pfTexture\fP and \f3\%glTexImage2D\fP.
+\f3\%pfGetImageTileMemImageFormat\fP returns the
+memory format used to represent each image texel within the imagetile.
+Possible memory formats include:
+\f3\%PFTEX_LUMINANCE\fP, \f3\%PFTEX_LUMINANCE_ALPHA\fP, \f3\%PFTEX_RGB\fP, and
+\f3\%PFTEX_RGBA\fP.
+
+\f3\%pfImageTileMemImageType\fP is used to set the
+data type of each component/texel stored with the memory of the imagetile.
+The memory type corresponds directly to the external memory type tokens
+passed into GL and Performer when defining external memory representation
+of textures.  See \f3\%pfTexture\fP and \f3\%glTexImage2D\fP.
+\f3\%pfGetImageTileMemImageType\fP returns the
+memory type used to represent each image texel within the imagetile.
+
+\f3\%pfGetImageTileMemImageTexelSize\fP returns
+the size in bytes of each texel of the imagetile.  This size is determined
+through knowing the number of components within the image and the size of each
+component.  This information is directly derived from the memory format and
+memory type of the imagetile.
+
+\f3\%pfGetImageTileNumImageComponents\fP
+returns the number of color components in each image texel, based on the
+imagetile's memory format and memory type.
+
+\f3\%pfImageTileMemInfo\fP is used to set
+two important characteristics about the memory used to represent the
+texture image with the imagetile.  \f2psize\fP is used to describe the
+modulo on which the address of the actual data representing the texture
+image must start.  For instance if \f2psize\fP is set to 4096 then the
+effective address if the texture image must be modulo 4096.  The
+default \f2psize\fP is in fact 4096 which is the current onyx page size.
+Also note that this causes slightly more memory to be used for the
+image because in order to guarantee a modulo \f2psize\fP memory alignment
+from malloc, malloc must be requested with a \f2psize\fP extra bytes and
+then when the actual address from malloc is returned, it is effectively
+incremented to the next \f2psize\fP boundary.  \f2lock\fP specifies whether
+the memory should be pinned down via \f3\%mpin\fP when allocated.  Both of
+these parameters are necessary if the memory will be used for direct IO
+reads from disk in which case strict alignment requirements are needed
+because no intermediate memory buffer is used when copying data from
+the disk.  \f3\%pfGetImageTileMemInfo\fP
+returns the information about whether the imagetile should attempt to
+\f3\%mpin\fP memory it creates and what modulo should be used as an
+alignment requirement for the memory representing the texture image.
+Either of the arguments psize,lock may be NULL, in which case
+it will be ignored.
+
+\f3\%pfImageTileName\fP and
+\f3\%pfGetImageTileName\fP set and get the
+name of a particular image tile.  The name is useful for nothing other
+than to represent a possible image name associated with all of the
+tiles of a particular image.
+
+\f3\%pfImageTileFileName\fP and
+\f3\%pfGetImageTileFileName\fP set and get
+the filename associated with a particular image tile.  This filename
+is used when the imagetile is loaded via
+\f3\%pfLoadImageTile\fP.
+
+\f3\%pfImageTileFileImageFormat\fP is used to
+set the texel format and number of components used to represent an
+image texel in memory within the image tile.  The formats correspond to
+GL and Performer tokens used to define the external formats of
+textures.  See \f3\%pfTexture\fP and \f3\%glTexImage2D\fP.
+\f3\%pfGetImageTileFileImageFormat\fP returns
+the format used to represent each image texel within the imagetile on
+disk.  Possible formats include:  \f3\%PFTEX_LUMINANCE\fP,
+\f3\%PFTEX_LUMINANCE_ALPHA\fP, \f3\%PFTEX_RGB\fP, and \f3\%PFTEX_RGBA\fP.
+
+\f3\%pfImageTileFileImageType\fP is used to set
+the data type of each component/texel stored within the imagetile
+data.  The memory type corresponds directly to the external memory type
+tokens passed into GL and Performer when defining external memory
+representation of textures.  See \f3\%pfTexture\fP and \f3\%glTexImage2D\fP.
+\f3\%pfGetImageTileFileImageType\fP returns the
+data type used to represent each image texel within the imagetile as
+stored externally to the tile.
+
+\f3\%pfGetImageTileFileImageTexelSize\fP
+returns the size in bytes of each texel of the imagetile.  This size is
+determined through knowing the number of components within the image
+and the size of each component.  This information is directly derived
+from the file format and file type of the imagetile.
+
+\f3\%pfImageTileFileTile\fP sets the
+subtile of the file in which the imagetile exists.
+\f3\%pfGetImageTileFileTile\fP returns the
+file subtile for this imagetile.
+Any of the arguments tileS,tileT,tileR may be NULL, in which case
+it will be ignored.
+\f3\%pfImageTileNumFileTiles\fP sets
+the number of tiles in each dimension within the file containing the
+pfImageTile.
+\f3\%pfGetImageTileNumFileTiles\fP
+returns the number of tiles in each dimension within the file
+containing the pfImageTile.
+Any of the arguments nTilesS,nTilesT,nTilesR may be NULL, in which case
+it will be ignored.
+
+\f3\%pfImageTileHeaderOffset\fP
+and \f3\%pfGetImageTileHeaderOffset\fP
+sets and gets the header offset to be ignored at the beginning of
+reading pfImageTile's from disk.
+
+\f3\%pfImageTileDefaultTile\fP
+sets an alternate pfImageTile to use when data is requested from this
+tile and is not available.
+\f3\%pfGetImageTileDefaultTile\fP
+returns the alternate pfImageTile that was specified to be used
+when image data is requested and is not available.
+
+\f3\%pfImageTileDefaultTileMode\fP
+and \f3\%pfGetImageTileDefaultTileMode\fP
+set and gets the mode associated with the use of the default pfImageTile
+associated with this pfImageTile.  PF_ON specifies to use the default
+when data is unavailable, PF_OFF specifies to ignore the default tile.
+
+\f3\%pfGetImageTileSubTile\fP returns a
+pointer to the texel corresponding to s,t,r.
+
+\f3\%pfGetImageTileValidSubTile\fP
+also returns a pointer to the texel corresponding to s,t,r; however,
+this function will spin waiting for that texel data to be validated
+before it returns.  This is useful for synchronizing texel data being
+loaded asynchronously.
+
+\f3\%pfImageTileValidTexels\fP is used
+to explicitly set the valid portion of an imagetile.  When the number of
+valid texels is equal to the total number of texels in the imagetile
+then the entire imagetile is marked as valid.
+
+\f3\%pfGetImageTileValidTexels\fP
+returns the number of currently valid texels.  This number is
+determined by either the number of texels marked valid through a
+\f3\%pfLoadImageTile\fP or explicitly set via
+\f3\%pfImageTileValidTexels\fP.
+
+\f3\%pfGetImageTileTotalBytes\fP returns
+the total number of bytes required to store a texture image within the
+imagetile.  The value is calculated by multiplying the total number of
+texels in the texture image by the size of each texel.
+
+\f3\%pfGetImageTileValidBytes\fP returns
+the total number of valid bytes available currently loaded of the image
+stored with the imagetile.  The value is calculated by multiplying the
+number of currently valid texels by the size of each texel.
+
+\f3\%pfIsImageTileValid\fP returns whether the
+entire texture image stored within the imagetile has been loaded.
+
+\f3\%pfIsImageTileDirty\fP returns whether
+something about the imagetile has changed that could cause it have to
+be loaded.
+
+\f3\%pfImageTileReadFunc\fP sets a
+function to call in order to perform the actual read of data from disk
+or other external device into the imagetile.  The default function
+supports fast reading of several raw data formats and will eventually
+support slow reading for a large number of image formats.
+\f3\%pfGetImageTileReadFunc\fP returns the
+current function used to read data into an imagetile when
+\f3\%pfLoadImageTile\fP is called.
+
+\f3\%pfImageTileReadQueue\fP sets the
+queue the imagetile should be appended to when it needs to be
+read.  Setting \f2q\fP to \f3\%NULL\fP (the default) causes reads
+to take place when load is called, in a synchronous process. Setting a
+\f2q\fP to a valid read queue allows the read to happen asynchronously.
+See the \f3\%pfQueue\fP man page for more information about queues.
+
+\f3\%pfHalveImageTile\fP returns a new
+pfImageTile that contains a half resolution version of the imagetile.
+This will be useful for creating mipmaps but is currently not
+implemented.
+
+\f3\%pfLoadImageTile\fP will cause the tile to be
+loaded either synchronously or asynchronously depending on the
+imagetile's current read queue - see
+\f3\%pfImageTileReadQueue\fP above.  This
+routine will attempt to load the entire image from the file specified
+via the imagetile's filename parameter.
+
+\f3\%pfLoadPartialImageTile\fP
+specifies that \f2ntexels\fP texels should be read into the imagetile and
+validated.
+
+\f3\%pfLoadImageTileFile\fP
+effectively sets the filename of the imagetile and causes it to be
+loaded.
+
+\f3\%pfLoadPartialImageTileFile\fP
+sets the filename of the imagetile and causes a partial load to take place.
+
+\f3\%pfFreeImageTileMem\fP causes the memory used to hold
+the actual texture image within the imagetile to be freed.
+
+\f3\%pfGetGlobalReadQueue\fP will return a pointer to a preconfigured global read queue
+with one service thread that can manage all loading of pfImageTile's asynchronously.
+
+\f3\%pfDeleteGlobalReadQueue\fP will delete the global read queue. The first
+time \f3\%pfGetGlobalReadQueue\fP is called after the read queue has been deleted,
+a new one will be allocated and configured.
+
+\f3\%pfImageTileMemQueue\fP
+sets the queue where image tiles will be place store their pfMemory
+when they are reconfigured by an image cache. The memory
+queue holds a list of pfMemorys. In practice,
+only the image tile used as the proto tile needs to
+set a valid memqueue value.  The use of the MemQueue and be controlled
+via the \f3\%pfImageTileUseMemQueue\fP
+function described below.
+
+\f3\%pfGetImageTileMemQueue\fP returns
+the current value of the image tile's memqueue pointer.
+
+\f3\%pfImageTileUseMemQueue\fP is used
+to tell the ImageTile whether or not to use the memory re-use queue
+described by \f3\%pfImageTileMemQueue\fP.
+The default value is TRUE which will allow the queue to be used.
+
+\f3\%pfGetImageTileUseMemQueue\fP returns
+TRUE if the imagetile is currently set to use the memory reuse queue
+defined by \f3\%pfImageTileMemQueue\fP.
+
+\f3\%pfImageTilePriority\fP
+set the priority of an image tile. The priority value is used by sorting
+read queues when the PF_DTR_READSORT DTR mode is enabled. The priority
+is used by the read queue's sort function when the queue is in sorting mode.
+image tile elements are sorted by priority, so the most important tiles
+are read first. The image cache that owns the image tile sets the tiles'
+priority based on their distance from the center of tex region. A tile's
+priority is more important if the priority value is lower.
+\f3\%pfGetImageTilePriority\fP
+returns the current value of an image tile's priority.
+
+\f3\%pfImageTileSortFunc\fP
+is a static member function of the pfImageTile class. It
+is used as the sorting function for the read queue of
+a pfImageCache. It is not intended for general use by applications.
+
+\f3\%pfImageTileIsLoading\fP
+indicates whether the image tile is currently being processed by the
+read function. A value of non-zero means that the tile represented
+by this image tile is being read from disk into a tile of the image
+cache in system memory.
+
+\f3\%pfImageTileFileNameFunc\fP
+sets the file name function that the read function will call to
+dynamically evaluate the file name that should be used to read
+tile data from disk to the image cache's mem region. The default
+function, \f3\%pfImageCache::autoConfigFileName()\fP, takes an image tile
+argument and computes the proper file name string using the parameter
+values set in the pfImageCache object. This function pointer is automatically
+set when the pfImageCache creates and configures its pfImageTile objects.
+
+\f3\%pfGetImageTileFileNameFunc\fP
+returns a function pointer showing the pfImageTile object's file name
+function. This function is called by the read function on the pfImageTile
+object to set the filename before reading the file to download the texel
+data. An exmple function that uses this function is the \f3\%ReadNormal\fP
+and \f3\%ReadDirect\fP example read functions in \f3\%lib/libpfutil/pfdLoadImage.c\fP
+
+\f3\%pfImageTileImageCache\fP
+set the current pfImageCache pointer. The pfImageCache object is used
+by the file name configuration function to generate the image tile filename.
+This function is called by the read function when the pfImageTile texel
+data is downloaded from disk the pfImageCache object's mem region. This value
+is automatically set by the pfImageCache object when it creates and configures
+its pfImageTile objects.
+
+\f3\%pfGetImageTileImageCache\fP
+returns a pointer to  the current pfImageCache object. If the pfImageTile
+object was created by the application, the default value of the pointer
+is NULL. If created by a pfImageCache object, the pointer will point to
+the creating pfImageCache.
+
+\f3\%pfImageTileTileIndex\fP
+set the s, t, and r coordinates of the image tile within the cliptexture level.
+This value positions the tile within the complete virtual level. This value
+is set by the creating pfImageCache object.
+
+\f3\%pfGetImageTileTileIndex\fP
+return the current s, t, and r coordinates of the image tile.
+
+\f3\%pfProcessOneReadImageTile\fP
+this is the function that manages the global read queue. The read queue
+calls this function with a pointer to the last read element. The
+function casts the pointer to an pfImageTile pointer, then calls the
+image tile's read function. The ProcessOneRead function returns the
+number of bytes read.
+
+\f3\%pfReadDirectImageTile\fP
+this is the default read function used by the global read queue. It
+tries to use direct I/O for efficiency to read the disk file containing
+the image cache data. The source code for the C version of this function
+is defined in \f3\%/usr/share/Performer/src/lib/libpfdb/pfdLoadImage.c\fP.
+If the disk file can't be read using direct I/O, the function calls
+\f3\%pfReadNormalImageTile\fP.
+
+\f3\%pfReadNormalImageTile\fP
+this is the fallback read function used by the global read queue. It
+is called by \f3\%pfReadDirectImageTile\fP
+if it fails. It tries to read the disk file using the FILE library.
+If it fails, it prints a warning message. The source code for the C
+version of this function is defined in
+\f3\%/usr/share/Performer/src/lib/libpfdb/pfdLoadImage.c\fP.
+
+.SH SEE ALSO
+pfImageCache,
+pfQueue,
+pfTexLoad,
+pfTexture

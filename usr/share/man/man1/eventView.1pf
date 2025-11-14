@@ -1,0 +1,265 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "eventView" "1pf"
+.SH NAME
+.upperok
+.B eventView,
+.B evpp,
+.B evanalyzer,
+.B evhist,
+.B evgraph,
+.B evmerge
+\- 
+OpenGL Performer real-time event generator/viewer.
+.SH SYNOPSIS
+.upperok
+
+\f3\%evpp\fP [ options ] infile.def
+
+\f3\%evanalyzer\fP infile.timefile
+
+\f3\%evhist\fP infile.timefile event_name_1 [s|e event_name_2 s|e]
+
+\f3\%evgraph\fP infile.timefile event_name info_name
+
+\f3\%evmerge\fP infile1.timefile infile2.timefile
+.SH DESCRIPTION
+.if \nP=1 .af % i
+
+This page describes tools for adding and viewing real-time events in a
+Performer program. In describes the following programs:
+.RS
+.TP 5
+\f3\%evpp\fP -
+An Event Pre-Processor. This program takes a description of user
+events and generates a C program adding the new events into an application
+programs.
+.TP 5
+\f3\%evanalyzer\fP -
+A viewing program for captured events.
+.TP 5
+\f3\%evhist\fP -
+A display program for generating histograms of event durations. Usually
+activated from within \f3\%evanalyzer\fP.
+.TP 5
+\f3\%evgraph\fP -
+A display program for plotting functions of event information slots.
+.TP 5
+\f3\%evmerge\fP -
+A utility program for merging event files.
+.RE
+
+
+.SS evpp - Event Pre-Processor.
+
+\f3\%evpp\fP is a pre-processor for adding user-events to an OpenGL Performer
+program. It takes an text file describing a set of new event types. It produces
+a C source file and a C include file. Compiling and linking the new C source
+file in your program enables recording the newly generated events.
+
+Here's an example of an \f3\%evpp\fP input file:
+
+.Ex
+.nf
+
+file "out.timefile";
+max_events 10000;
+c_file "myEvents.c";
+h_file "myEvents.h";
+
+active true;
+
+conditional_sampling true;
+
+malloc "pfSharedMalloc";
+
+group "my_APP"     0x000001;
+group "my_Cull_CB" 0x000002;
+
+group "my_APP"
+        {
+        event "my_pfFrame";
+        event "my_pfSync";
+        };
+
+group "my_Cull_CB"
+        {
+                event "my_Cull_Group_CB"
+                        {
+                                size 5;
+                        };
+
+                event "my_Cull_DCS_CB"
+                        {
+                                size 5;
+                        };
+        };
+
+event "myCB"
+        {
+                info "myInfo"
+                {
+                        type int;
+                        name "myInfoName";
+                };
+        }
+
+.Ee
+.fi
+.na
+
+
+The above file defines two groups of events. Each group contains two events.
+In the second group (my_Cull_CB), each event is an array of five events. This
+is useful for generating the same event types from different processes. In this
+case, each CULL process will generate events on callbacks to pfGroups and
+pfDCS.
+The above file also defines an event called \f2myCB\fP which doesn't belong to
+any group. This event contains a single information slot of type integer on it.
+
+The \f2file\fP directive specifies the output file name. If the character \f3\%?\fP
+is used instead of a file name, the generated macros \f3\%EVENT_WRITE\fP and
+\f3\%EVENT_WRITE_ALL\fP will require a file name as a parameter.
+
+The \f2max_events\fP directive specifies the maximum number of events that will
+be allocated and captured.
+
+The \f2c_file\fP and \f2h_file\fP directives specify the file names for the source
+code files that \f3\%evpp\fP generates.
+
+The \f2active\fP directive may be \f2true\fP or \f2false\fP. It determines whether
+\f3\%evpp\fP will generate empty macros. This is useful when trying to avoid
+generating any macros without changing any application source code.
+
+The \f2conditional_sampling\fP directive can be \f2true\fP or \f2false\fP. If
+\f2false\fP, events will be captured regardless of the call to
+\f3\%EVENT_SAMPLE_ON\fP.
+
+The \f2malloc\fP directive allows defining an alternative memory allocation for
+internal eventView use. If using anything other than "pfSharedMalloc" as the
+\f2malloc\fP value, the application must supply a function receiving an int and
+returning a void* pointer to newly allocated memory. pfSharedMalloc is a built
+in function that allocates memory off the Performer shared arena.
+
+When defining a group of events, one must first define a group mask. The
+\f2group\fP directive accept a group name and a mask. Masks may overlap. This is
+useful for defining hierarchies of groups.
+
+An \f2event\fP directive is used for defining single events. They may be inside
+or outside the definition of a group. And event should have a name, and may have
+a size and information slots. In the example above, an event of size 5 is
+effectively an array of five independent events. This is useful for creating
+per-pipe events.
+
+
+.SS evpp command line options
+
+.RS
+.TP 5
+-h
+Print usage string.
+.TP 5
+-c
+Compile generated files. This option can make Makefiles simpler.
+.TP 5
+-n
+Set all the events in the input file to inactive. The macros generated for all
+events will be empty. This flag use useful when trying to disable the
+instrumentation of a source file without removing the macros.
+.RE
+
+
+.SS evanalyzer - a graphic event display program.
+
+\f3\%evanalyzer\fP generates a graphic display of captures events. Each line in its
+display contains events of a single type. The horizontal axis of the display
+denotes the time.
+
+An event starts at a vertical bar from the bottom of the event line to its
+middle, continues horizontally and ends as a vertical bar from the middle of
+the event line to its top.
+
+
+\f3\%evanalyzer keyboard/mouse controls\fP
+.RS
+.TP 5
+Up/Down arrows -
+Change the zoom factor of the display.
+.TP 5
+Right/Left arrows -
+Shift display window across the captured data.
+.TP 5
+Left Mouse Button -
+Pick an event start/end. Clicking on one event start/end and releasing on
+another, prints the time difference between the two on the top of the display.
+.TP 5
+Middle Mouse Button -
+Drag the event display window across the captured data.
+.TP 5
+Right Mouse Button -
+If the mouse is on an event line and the event has information fields, allow
+toggling their display.
+If the mouse is not on an event line, toggle events displayed or
+groups displayed.
+.TP 5
+\f3\%h\fP key -
+Bring up a histogram program (\f3\%evhist\fP) and run it on the currently selected
+event.
+.TP 5
+\f3\%f\fP key -
+If the event line under the mouse has information slots, ask to pick a slot.
+Bring up a function plot program (\f3\%evgraph\fP) and run it on the
+selected information slot on the current event.
+\f3\%ESC\fP -
+Exits \f3\%evanalyzer\fP.
+.RE
+
+.PP
+\f3\%evhist keyboard controls.\fP
+
+Moving the mouse across the window prints how many samples are on the histogram
+bar under the mouse and what time value it represents.
+
+.RS
+.TP 5
+Up/Down arrows -
+Change the resolution of the histogram.
+.TP 5
+Right/Left arrows -
+Change the percentage of samples on both extremes of the histogram that we
+ignore (Displayed as \f2garbage\fP on the top of the display).
+.TP 5
+\f3\%ESC\fP -
+Exits \f3\%evhist\fP.
+.RE
+
+.SS evgraph - plot event info.
+
+\f3\%evgraph\fP is a display program for plotting the information slot of
+a given event type. It is usually activated by \f3\%evanalyzer\fP.
+
+\f3\%evgraph keyboard/mouse controls\fP
+
+.RS
+.TP 5
+Up/Down arrows -
+Change the resolution of the plot.
+.TP 5
+Right/Left arrows -
+Translate plot horizontally.
+.TP 5
+Middle mouse button -
+Drag plot horizontally.
+.RE
+
+.SH NOTES
+
+
+EventView was originally written by Ran Yakir from BVR Systems.
+
+.SH SEE ALSO
+\f3\%pfInitializeEvents\fP,
+\f3\%pfResetEvents\fP,
+\f3\%pfEventSampleOn\fP,
+\f3\%pfEventSampleOff\fP,
+\f3\%pfWriteEvents\fP

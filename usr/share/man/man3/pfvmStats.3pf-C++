@@ -1,0 +1,520 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfvmStats" "3pf"
+.SH NAME
+.upperok
+.B pfvmStats
+\- 
+Stats module for pfvViewer
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'\\ \ \ \ 'u
+#include <Performer/pfvm/pfvmStats.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfvmStats::pfvmStats\fP(pfvXmlNode*\ xml=NULL);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfvmStats\fP is
+derived from the parent class \f3\%pfvModule\fP,
+so each of these member functions of
+class \f3\%pfvModule\fP
+are also directly usable with objects
+of class \f3\%pfvmStats\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfvModule\fP.
+
+.PD 0
+.TP \w'virtual\ void\ \ \ 'u
+int
+\f3\%pfvModule::getScope\fP();
+.PD 0
+.TP
+int
+\f3\%pfvModule::getScopeIndex\fP();
+.PD 0
+.TP
+pfvObject*
+\f3\%pfvModule::getScopeTarget\fP();
+.PD 0
+.TP
+int
+\f3\%pfvModule::autoScope\fP(\ int*scopeIndex\ );
+.PD 0
+.TP
+void
+\f3\%pfvModule::bindCallback\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfvModule::unbindCallback\fP(int\ which);
+.PD 0
+.TP
+int
+\f3\%pfvModule::getCBMask\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preConfig\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postConfig\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::enterView\fP(pfvView*v);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::exitView\fP(pfvView*v);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::enterWorld\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::exitWorld\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::sync\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::frame\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preCull\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postCull\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::preDraw\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::postDraw\fP(pfvDispChan*chan);
+.PD 0
+.TP
+virtual void
+\f3\%pfvModule::overlay\fP(pfvDispChan*chan);
+.PD 0
+.TP
+int
+\f3\%pfvModule::bindKeys\fP(char*keys);
+.PD 0
+.TP
+int
+\f3\%pfvModule::unbindKeys\fP(char*keys)
+.PD 0
+.TP
+char*
+\f3\%pfvModule::getEventMask\fP()
+.PD 0
+.TP
+void
+\f3\%pfvModule::setEventMask\fP(char*\ str);
+.PD 0
+.TP
+virtual int
+\f3\%pfvModule::handleEvent\fP(int\ evType,
+'in +2
+'ll -2
+char\ key);
+.in
+.ll
+.PD 0
+.TP
+uint64_t
+\f3\%pfvModule::getViewMask\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfvModule\fP is itself derived from
+the parent class \f3\%pfvobject\fP, objects
+of class \f3\%pfvmStats\fP can also be used
+with these functions designed for
+objects of class \f3\%pfvobject\fP.
+
+.PD 0
+.TP \w'virtual\ int\ \ \ 'u
+virtual int
+\f3\%pfvObject::parseXml\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+virtual int
+\f3\%pfvObject::setXmlField\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+char*
+\f3\%pfvObject::getName\fP();
+.PD 0
+.TP
+void
+\f3\%pfvObject::setName\fP(char*_name);
+
+.PD
+.PP
+Since the class
+\f3\%pfvobject\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfvmStats\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfvmStats\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+
+pfvmStats is a module for collecting and displaying channel statistics
+in pfvViewer applications.
+
+Currently, pfvmStats can only be configured through XML tokens.
+
+
+.Ex
+.nf
+
+========
+\f3\%XML tags\fP
+========
+.Ee
+.fi
+.na
+
+
+The following tokens are valid inside the <data> XML tag for
+pfvmStats modules:
+
+.Ex
+.nf
+
+    <module>
+        <class>pfvmStats</class>
+        <data>
+          <Key>string</Key>
+          <Key2>string</Key2>
+          <Key3>string</Key3>
+          <Key4>string</Key4>
+          <OnOff>bool</OnOff>
+          <UpdateFrames>float</UpdateFrames>
+          <Cpu>bool</Cpu>
+          <Db>bool</Db>
+          <Cull>bool</Cull>
+          <Fill>bool</Fill>
+          <Gfx>bool</Gfx>
+          <Times>bool</Times>
+          <GfxTimes>bool</GfxTimes>
+          <AttrCounts>bool</AttrCounts>
+          <TStrips>bool</TStrips>
+          <TimeHist>bool</TimeHist>
+          <TranspFill>bool</TranspFill>
+          <DbVis>bool</DbVis>
+          <Depth>bool</Depth>
+        </data>
+    </module>
+.Ee
+.fi
+.na
+
+
+
+\f3\%<Key>\fPstring\f3\%</Key>\fP, where string identifies the key that
+will toggle the overlay display of collected statistics.
+See man page for pfvInputMngr::getKeyName() and pfvinput.h for a
+complete list of keys and associated strings. The default key is 's'.
+
+\f3\%<Key2>\fPstring\f3\%</Key2>\fP, where string identifies the key that
+will cycle through the different statistics collection modes
+supported by the pfvmStats module.
+See man page for pfvInputMngr::getKeyName() and pfvinput.h for a
+complete list of keys and associated strings. The default key is 'S'.
+
+There are 8 different modes, each displaying one ore more classes
+of statistics:
+
+.Ex
+.nf
+
+	mode 0: Times
+	mode 1: GfxTimes
+	mode 2: Gfx
+	mode 3: Cull
+	mode 4: Db
+	mode 5: Times + Gfx
+	mode 6: Times + Db + Cull
+	mode 7: Times + Gfx + Db + Cull
+.Ee
+.fi
+.na
+
+
+\f3\%<Key3>\fPstring\f3\%</Key3>\fP, where string identifies the key that
+will toggle parameters specific to the statistics classes being
+displayed. Specifically, if the Gfx statistics are currently displayed,
+this key will toggle the state of the 'AttrCounts' and 'TStrips'
+parameters; if the Db statistics are currently displayed, this key
+will toggle the state of the 'DbVis' parameter; if the Fill stats
+are being displayed, this key will toggle the state of the 'Depth'
+and 'TranspFill' parameters.
+See man page for pfvInputMngr::getKeyName() and pfvinput.h for a
+complete list of keys and associated strings. The default key is 'M'.
+
+\f3\%<Key4>\fPstring\f3\%</Key4>\fP, where string identifies the key that
+will toggle Fill mode.
+See man page for pfvInputMngr::getKeyName() and pfvinput.h for a
+complete list of keys and associated strings. The default key is 'F'.
+
+\f3\%<OnOff>\fPbool\f3\%</OnOff>\fP, where bool specifies whether stats
+display should initially be enabled or disabled. The default value
+is 'Off'.
+
+\f3\%<UpdateFrames>\fPfloat\f3\%</UpdateFrames>\fP specifies the number of
+consecutive frames over which collected stats should be averaged.
+See PFFSTATS_UPDATE_FRAMES in man page for pfFrameStats.
+The default value is 2.
+
+\f3\%<Cpu>\fPbool\f3\%</Cpu>\fP where bool specifies whether the CPU
+statistics class should be enabled or disabled. See PFSTATSHW_ENCPU
+in man page for pfStats. Default value is 'off'.
+
+\f3\%<Db>\fPbool\f3\%</Db>\fP where bool specifies whether the DB
+statistics class should be enabled or disabled. See PFFSTATS_ENDB
+in man page for pfFrameStats. Default value is 'off'.
+
+\f3\%<Cull>\fPbool\f3\%</Cull>\fP where bool specifies whether the CULL
+statistics class should be enabled or disabled. See PFFSTATS_ENCULL
+in man page for pfFrameStats. Default value is 'off'.
+
+\f3\%<Fill>\fPbool\f3\%</Fill>\fP where bool specifies whether the FILL
+statistics class should be enabled or disabled. See PFSTATSHW_ENGFXPIPE_FILL
+in man page for pfStats. Default value is 'off'.
+
+\f3\%<Gfx>\fPbool\f3\%</Gfx>\fP where bool specifies whether the GFX
+statistics class should be enabled or disabled. See PFSTATS_ENGFX
+in man page for pfStats. Default value is 'off'.
+
+\f3\%<Times>\fPbool\f3\%</Times>\fP where bool specifies whether the PFTIMES
+statistics class should be enabled or disabled. See PFFSTATS_ENPFTIMES
+in man page for pfFrameStats. Default value is 'off'.
+
+\f3\%<GfxTimes>\fPbool\f3\%</Gfx>\fP If bool is set, both the PFTIMES and the
+GFXPIPE_TIMES statistics classes will be enabled. See PFFSTATS_ENPFTIMES
+and PFSTATSHW_ENGFXPIPE_TIMES in man page for pfFrameStats. Default value
+is 'off'.
+
+\f3\%<AttrCounts>\fPbool\f3\%</AttrCounts>\fP where bool specifies whether the
+PFSTATS_GFX_ATTR_COUNTS flag for stats class PFSTATS_GFX should be
+enabled or disabled. Default value is 'off'.
+
+\f3\%<TStrips>\fPbool\f3\%</TStrips>\fP where bool specifies whether the
+PFSTATS_GFX_TSTRIP_LENGTHS flag for stats class PFSTATS_GFX should be
+enabled or disabled. Default value is 'off'.
+
+\f3\%<TimeHist>\fPbool\f3\%</TimeHist>\fP where bool specifies whether the
+PFFSTATS_PFTIMES_HIST flag for stats class PFFSTATS_PFTIMES should be
+enabled or disabled. Default value is 'off'.
+
+\f3\%<TranspFill>\fPbool\f3\%</TranspFill>\fP where bool specifies whether the
+PFSTATSHW_GFXPIPE_FILL_TRANSPARENT flag for stats class
+PFSTATSHW_GFXPIPE_FILL should be enabled or disabled.
+Default value is 'off'.
+
+\f3\%<DbVis>\fPbool\f3\%</DbVis>\fP where bool specifies whether the
+PFFSTATS_DB_VIS flag for stats class
+PFFSTATS_DB should be enabled or disabled. Default value is 'off'.
+
+\f3\%<Depth>\fPbool\f3\%</Depth>\fP where bool specifies whether the
+PFSTATSHW_GFXPIPE_FILL_DEPTHCMP flag for stats class
+PFSTATSHW_GFXPIPE_FILL should be enabled or disabled. Default value is 'off'.
+
+
+.Ex
+.nf
+
+=======
+\f3\%Scoping\fP
+=======
+.Ee
+.fi
+.na
+
+A pfvmStats module can be scoped globally, to a single view, or
+to a single world.
+
+If scoped globally, pfvmStats module will collect and render
+statistics for all channels created by application.
+
+If scoped to a view, pfvmStats module will collect and render
+statistics for all channels belonging to the target view.
+
+If scoped to a world, pfvmStats module will collect and render
+statistics for all channels belonging to any view which is
+currently viewing module's target world.
+
+.SH NOTES
+
+The source code for the pfvmStats Module is provided and can be
+found in /usr/share/Performer/src/pguide/libpfv/viewer/modules/pfvmStats
+
+For examples of pfvViewer XML configuration files, look at the sample .pfv
+files in /usr/share/Performer/config.
+
+.SH SEE ALSO
+pfvModule,
+pfvViewer,
+pfStats,
+pfFrameStats,
+pfvXml

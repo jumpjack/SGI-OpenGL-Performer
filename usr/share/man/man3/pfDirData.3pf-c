@@ -1,0 +1,432 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfDirData" "3pf"
+.SH NAME
+.upperok
+.B pfNewDirData,
+.B pfDirDataData,
+.B pfGetDirDataDirData,
+.B pfDirDataDirections,
+.B pfGetDirDataDirections,
+.B pfDirDataGenerateDirections,
+.B pfDirDataFindData,
+.B pfDirDataFindData2,
+.B pfDirDataFindData3,
+.B pfDirDataFindData4,
+.B pfGetDirDataNumGroups,
+.B pfGetDirDataGroup,
+.B pfGetDirDataNeighboringViews
+\- 
+A class used to associate a set of data with a set of directions.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfDirData*\ \ \ 'u
+#include <Performer/pf.h>
+.nf
+.fi
+.TP
+pfDirData*
+\f3\%pfNewDirData\fP(void\ *arena);
+.nf
+.fi
+.TP
+void
+\f3\%pfDirDataData\fP(pfDirData*\ _dirdata,
+'in +2
+'ll -2
+int\ num,
+pfVec3\ *directions,
+void\ **userData);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetDirDataDirData\fP(pfDirData*\ _dirdata,
+'in +2
+'ll -2
+int\ *num,
+pfVec3\ **directions,
+void\ ***userData);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfDirDataDirections\fP(pfDirData*\ _dirdata,
+'in +2
+'ll -2
+int\ num,
+pfVec3\ *directions);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetDirDataDirections\fP(pfDirData*\ _dirdata,
+'in +2
+'ll -2
+int\ *num,
+pfVec3\ **directions);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfDirDataGenerateDirections\fP(pfDirData*\ _dirdata,
+'in +2
+'ll -2
+int\ num,
+int\ type,
+float\ *data);
+.in
+.ll
+.nf
+.fi
+.TP
+void*
+\f3\%pfDirDataFindData\fP(pfDirData*\ _dirdata,
+'in +2
+'ll -2
+pfVec3\ *dir,
+pfVec3\ *resDir);
+.in
+.ll
+.nf
+.fi
+.TP
+void*
+\f3\%pfDirDataFindData2\fP(pfDirData*\ _dirdata,
+'in +2
+'ll -2
+pfVec3\ *dir,
+pfVec3\ *resDir,
+void\ **resData,
+float\ *weight);
+.in
+.ll
+.nf
+.fi
+.TP
+void*
+\f3\%pfDirDataFindData3\fP(pfDirData*\ _dirdata,
+'in +2
+'ll -2
+pfVec3\ *dir,
+pfVec3\ *resDir,
+void\ **resData,
+float\ *weight);
+.in
+.ll
+.nf
+.fi
+.TP
+void*
+\f3\%pfDirDataFindData4\fP(pfDirData*\ _dirdata,
+'in +2
+'ll -2
+pfVec3\ *dir,
+pfVec3\ *resDir,
+void\ **resData,
+float\ *weight);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetDirDataNumGroups\fP(pfDirData*\ _dirdata,
+'in +2
+'ll -2
+int\ *viewsPerGroup);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetDirDataGroup\fP(pfDirData*\ _dirdata,
+'in +2
+'ll -2
+int\ group,
+int\ *views);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetDirDataNeighboringViews\fP(pfDirData*\ _dirdata,
+'in +2
+'ll -2
+int\ viewIndex,
+int\ **neighbors);
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfDirData\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfDirData\fP.
+Casting an object of class \f3\%pfDirData\fP
+to an object of class \f3\%pfObject\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfDirData\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH DESCRIPTION
+
+A pfDirData is used to store directional data, that is data that depend on
+direction. Most common use is in case of image based rendering where a complex
+object viewed from a certain direction is replaced by a texture representing
+a view from this direction or a close direction.
+
+A pfDirData stores an array of directions and an array of (void *) pointers
+representing the data associated with each direction.
+The directions and data can be set using
+\f3\%pfDirDataData\fP.
+Optionally, the user can set only the directions using
+\f3\%pfDirDataDirections\fP in case
+the associated data are defined later or generated internally by a Performer
+class (such as pfShadow).
+
+Directions can be also generated automatically
+using \f3\%pfDirDataGenerateDirections\fP.
+The parameter \f2type\fP defines one of the default sets of directions and
+parameter \f2data\fP is used to specify additional values.
+At present three types of direction distributions are supported.
+
+When \f2type\fP is set to PFDD_2D_ROTATE_AROUND_UP parameter \f2data\fP
+points to a 3D vector that is rotated around the up vector,
+creating \f2num\fP directions.
+
+When \f2type\fP is set to PFDD_RINGS_OF_VIEWS parameter \f2data\fP points
+to an array of 2*\f2num\fP floats that specify \f2num\fP rings of views.
+The first float specifies the angle of all views in the given ring from the
+horizontal plane (in degrees) and the second float specifes the number of
+views in the ring. The views are distributed uniformly around the vertical
+axis.
+
+When \f2type\fP is set to PFDD_3D_UNIFORM \f2num\fP direction are generated and
+they are uniformly distributed all around. The parameter \f2data\fP is ignored.
+
+If user specifies the directions, it is detected whether the directions
+are of type PFDD_2D_ROTATE_AROUND_UP or PFDD_RINGS_OF_VIEWS. Otherwise it
+is assumed that direction are distributed without any pattern.
+
+.br
+
+The data can be queried using
+\f3\%pfDirDataFindData\fP,
+\f3\%pfDirDataFindData2\fP,
+\f3\%pfDirDataFindData3\fP, and
+\f3\%pfDirDataFindData4\fP.
+In the first case, the function finds the closest direction to
+the specified direction \f2dir\fP, copies it to the second parameter \f2resDir\fP,
+and returns the pointer to the data associated with it.
+The input direction has to be normalized.
+
+The second function finds the two closest directions to
+the specified direction \f2dir\fP. It copies the two directions
+to the second parameter \f2resDir\fP (which should point to an array of two
+vectors). The two pointers to the data associated with the two directions
+are copied to the array of two (void *) pointers specified as the third
+parameter
+\f2resData\fP. In addition, two weights associated with each direction are
+copied to the array \f2weight\fP. These weights are determined based on the
+distance of the end point of the input direction and each of the two
+closest directions.
+
+The third and fourth function operate similarly as the second function,
+but they return 3 or 4 directions and associated weights, respectively.
+
+Note that \f3\%pfDirDataFindData3\fP should
+be not be used when the directions are of type PFDD_2D_ROTATE_AROUND_UP
+or PFDD_RINGS_OF_VIEWS. Also,
+\f3\%pfDirDataFindData4\fP should be used only
+when the directions are of type PFDD_RINGS_OF_VIEWS and more than one ring
+of views is specified. Otherwise the result is undefined.
+
+.br
+In case of 3D uniform views and ring of views it is possible to determine
+how many groups of views there are. A group is a triplet or quadruplet of
+views that is returned for an arbitrary view. It maybe desirable to know
+how many possible groups there are and what directions they consist of.
+To obtain this information, you can use function
+\f3\%pfGetDirDataNumGroups\fP and
+\f3\%pfGetDirDataGroup\fP.
+All functions \f3\%findData\fP return the group the given direction falls to.
+
+Function
+\f3\%pfGetDirDataNeighboringViews\fP
+returns the list of views that are part of all groups that contain the given
+view.
+
+.SH SEE ALSO
+pfObject,
+pfShadow

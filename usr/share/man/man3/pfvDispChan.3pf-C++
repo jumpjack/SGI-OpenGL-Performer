@@ -1,0 +1,563 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfvDispChan" "3pf"
+.SH NAME
+.upperok
+.B pfvDispChan,
+.B getHPROffset
+\- 
+Configure one or more channels through an XML file or API calls.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfvDispPWin*\ \ \ 'u
+#include <Performer/pfv/pfvDisplay.h>
+.nf
+.fi
+.TP
+virtual int
+\f3\%pfvDispChan::config\fP();
+.nf
+.fi
+.TP
+pfChannel*
+\f3\%pfvDispChan::getHandle\fP();
+.nf
+.fi
+.TP
+pfvDispPWin*
+\f3\%pfvDispChan::getPWin\fP();
+.nf
+.fi
+.TP
+pfvDispView*
+\f3\%pfvDispChan::getView\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvDispChan::setFullWindow\fP(int\ flag);
+.nf
+.fi
+.TP
+int
+\f3\%pfvDispChan::getFullWindow\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvDispChan::setViewport\fP(float\ l,
+'in +2
+'ll -2
+float\ r,
+float\ b,
+float\ t);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfvDispChan::getViewport\fP(float*\ l,
+'in +2
+'ll -2
+float*\ r,
+float*\ b,
+float*\ t);
+.in
+.ll
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvDispChan::setFOV\fP(float\ x,
+'in +2
+'ll -2
+float\ y);
+.in
+.ll
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvDispChan::setFOV\fP(float\ l,
+'in +2
+'ll -2
+float\ r,
+float\ b,
+float\ t);
+.in
+.ll
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvDispChan::setOrtho\fP(float\ l,
+'in +2
+'ll -2
+float\ r,
+float\ b,
+float\ t);
+.in
+.ll
+.nf
+.fi
+.TP
+virtual int
+\f3\%pfvDispChan::getFOV\fP(float*\ x,
+'in +2
+'ll -2
+float*\ y);
+.in
+.ll
+.nf
+.fi
+.TP
+virtual int
+\f3\%pfvDispChan::getFOV\fP(float*\ l,
+'in +2
+'ll -2
+float*\ r,
+float*\ b,
+float*\ t);
+.in
+.ll
+.nf
+.fi
+.TP
+virtual int
+\f3\%pfvDispChan::getOrtho\fP(float*\ l,
+'in +2
+'ll -2
+float*\ r,
+float*\ b,
+float*\ t);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfvDispChan::setAutoAspect\fP(int\ which\ );
+.nf
+.fi
+.TP
+int
+\f3\%pfvDispChan::getAutoAspect\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfvDispChan::getFrustType\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvDispChan::setXYZOffset\fP(float\ x,
+'in +2
+'ll -2
+float\ y,
+float\ z);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfvDispChan::getXYZOffset\fP(float*x,
+'in +2
+'ll -2
+float*y,
+float*z);
+.in
+.ll
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvDispChan::setHPROffset\fP(float\ h,
+'in +2
+'ll -2
+float\ p,
+float\ r);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%getHPROffset\fP(float*h,
+'in +2
+'ll -2
+float*p,
+float*r);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfvDispChan::setViewRange\fP(float\ l,
+'in +2
+'ll -2
+float\ r,
+float\ b,
+float\ t);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfvDispChan::getViewRange\fP(float*\ l,
+'in +2
+'ll -2
+float*\ r,
+float*\ b,
+float*\ t);
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfvDispChan\fP is
+derived from the parent class \f3\%pfvObject\fP,
+so each of these member functions of
+class \f3\%pfvObject\fP
+are also directly usable with objects
+of class \f3\%pfvDispChan\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfvObject\fP.
+
+.PD 0
+.TP \w'virtual\ int\ \ \ 'u
+virtual int
+\f3\%pfvObject::parseXml\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+virtual int
+\f3\%pfvObject::setXmlField\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+char*
+\f3\%pfvObject::getName\fP();
+.PD 0
+.TP
+void
+\f3\%pfvObject::setName\fP(char*_name);
+
+.PD
+.PP
+Since the class
+\f3\%pfvObject\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfvDispChan\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfvDispChan\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+The pfvDispChan class is a libpfv wrapper for the libpf
+\f3\%pfChannel\fP class. It allows a channel to be configured through an
+XML file or through API calls.  A \f3\%pfvDispChan\fP cannot be
+instantiated directly, instead, it has to be created through the
+\f3\%pfvDispPWin::createChan\fP function. All \f3\%pfvDispChan\fP objects should
+be created before calling \f3\%pfvDisplayMngr::preConfig\fP.
+
+\f3\%pfvDispChan::config\fP is where the libpf \f3\%pfChannel\fP object
+associated with the \f3\%pfvDispChan\fP is created and configured. After
+creating the \f3\%pfChannel\fP, \f3\%pfvDispChan::config\fP will add it to the
+\f3\%pfPipeWindow\fP associated with the parent \f3\%pfvDispPWin\fP, will add
+the token \f3\%PFCHAN_FOV\fP to \f3\%pfChannel\fP's share-mask (see man page
+for \f3\%pfChannel::setShare\fP), set \f3\%pfChannel\fP's viewport, frustum,
+initial view position, default Near and Far values, xyz and hpr view
+offsets.
+
+\f3\%pfvDispChan::getHandle\fP returns a handle to the \f3\%pfChannel\fP
+object associated with \f3\%pfvDispChan\fP. This must be called after
+\f3\%pfvDispChan::config\fP or the return value will be NULL.
+
+\f3\%pfvDispChan::getPWin\fP returns a handle to the parent \f3\%pfvDispPWin\fP for this
+\f3\%pfvDispChan.\fP
+
+\f3\%pfvDispChan::getView\fP returns a handle to the \f3\%pfvDispView\fP to
+which this \f3\%pfvDispChan\fP belongs. If this \f3\%pfvDispChan\fP has not
+yet been assigned to any view, this method will return NULL. Note that
+if a \f3\%pfvDispChan\fP is not assigned to any view, the
+\f3\%pfvDisplayMngr::preConfig\fP method will automatically assign it to
+view0 (the first view in Display Manager's global view-list).
+
+\f3\%pfvDispChan::setFullWindow\fP specifies whether this channel should
+fill its entire window. Set \f2flag\fP to a non-zero value to indicate
+full screen, or zero otherwise.
+
+\f3\%pfvDispChan::getFullWindow\fP returns one if this \f3\%pfvDispChan\fP
+fills its whole window or zero othewise.
+
+\f3\%pfvDispChan::setViewport\fP specifies the portion of parent \f3\%pfvDispPWin\fP over
+which channel will be rendered (refer to the \f3\%pfChannel::setViewport\fP man page).
+
+\f3\%pfvDispChan::getViewport\fP returns viewport values as set by
+\f3\%pfvDispChan::setViewport\fP.
+
+The arguments to \f3\%pfvDispChan::setFOV(float x, float y)\fP specify
+total horizontal and vertical fields of view (FOV) in degrees. See the
+\f3\%pfChannel::setFOV\fP man page for a description.
+
+\f3\%pfvDispChan::setFOV(float l, float r, float b, float t)\fP may be used to
+set up an asymmetric frustum. See the \f3\%pfChannel::makePersp\fP man page.
+
+\f3\%pfvDispChan::setOrtho\fP sets up an orthogonal frustum. See the
+\f3\%pfChannel::makeOrtho\fP man page.
+
+\f3\%pfvDispChan::getFOV(float* x, float* y)\fP returns the current
+horizontal and vertical FOV values on channel. If the frustum is
+asymmetric, the resulting values will be approximations.
+
+\f3\%pfvDispChan::getFOV(float* l, float* r, float* b, float* t)\fP
+returns the current FOV values on channel. This function can be used
+for both symmetric and asymmetric frusta.
+
+\f3\%pfvDispChan::getOrtho\fP may be used to retreive current orthogonal frustum
+settings on a channel.
+
+\f3\%pfvDispChan::setAutoAspect\fP is used to specify which FOV extent to
+automatically match to the aspect ratio of the pfChannel's
+viewport. Refer to the \f3\%pfChannel::setAutoAspect\fP man page.
+
+\f3\%pfvDispChan::getAutoAspect\fP returns the current value for channel's
+auto aspect setting.
+
+\f3\%pfvDispChan::getFrustType\fP will return one of: PFFRUST_ORTHOGONAL,
+PFFRUST_SIMPLE or PFFRUST_PERSPECTIVE depending on channel's current
+frustum type. See the man page for \f3\%pfChannel::getFrustType\fP for a
+description.
+
+\f3\%pfvDispChan::setXYZOffset\fP sets a translational offset for this
+channel. Offset values are relative to the eye position set on the
+\f3\%pfvDispView\fP to which this channel belongs.  See the man page for
+\f3\%pfChannel::setViewOffsets\fP for a description.
+
+\f3\%pfvDispChan::getXYZOffset\fP returns the translational offset for
+this channel as was specified by a call to \f3\%pfvDispChan::setXYZOffset\fP.
+
+\f3\%pfvDispChan::setHPROffset\fP sets a rotational offset for this
+channel. Offset values are relative to eye position set on the
+\f3\%pfvDispView\fP to which the channel belongs.  See man page for
+\f3\%pfChannel::setViewOffsets\fP for a description.
+
+\f3\%pfvDispChan::getHPROffset\fP returns the rotational offset for this
+channel, as specified by a call to \f3\%pfvDispChan::setHPROffset\fP.
+
+\f3\%pfvDispChan::setViewRange\fP is used to map channel 2d viewport to a
+rectangular region in view-space. By default, each channel's view
+range is initialized to the unit space x:0-1,y:0-1. However, when
+multiple channels are joined in a view object, it may be useful to set
+up each channel's view range to cover a different region in
+view-space. Some examples of uses of this feature are: the
+\f3\%pfvInputManager\fP computing view-normalized mouse coordinates which
+allow mouse motion to transparently be tracked over multiple channels
+and \f3\%pfvDispPWin\fPs and the orthogonal frustum setup by the
+\f3\%pfvViewer\fP, when dispatching Overlay callbacks, allowing
+overlay imagery to be rendered over multiple channels, pipes and pwins
+as if they were a single surface.
+
+\f3\%pfvDispChan::getViewRange\fP returns the four values determining the
+rectangular region in view-space covered by the channel.
+
+
+.br
+\f3\%XML FILE CONFIGURATION\fP
+
+A pfDispChan object can be fully configured using an xml tag
+by passing an XmlNode to \f3\%pfvDispPipe::createChan\fP.
+If a <chan> tag is found inside a pipe tag <pipe> the pipe will
+automatically create a new pwin by parsing <chan> tag.
+
+The list of valid tags inside <chan> is:
+
+.RS
+.TP 13
+\f3\%<name>\fP
+a string that should uniquely identify pwin
+.TP 13
+\f3\%<fullwin>\fP
+a boolean, specifying whether this channel should fill its entire window
+.TP 13
+\f3\%<viewport>\fP
+four comma-separated floats, specifying channel's viewport
+.TP 13
+\f3\%<viewrange>\fP
+four comma-separated floats, specifying the mapping of the channel 2d
+viewport to a rectangular region in view-space
+.TP 13
+\f3\%<fov>\fP
+two or four comma-separated floats specifying channel's field of view.
+4 values may be specified to set up an asymetric frustum.
+.TP 13
+\f3\%<ortho>\fP
+four comma-separated floats,.specifying an orthogonal frustum
+.TP 13
+\f3\%<xyzOffset>\fP
+three comma-separated floats, specifying translational offset for this
+channel
+.TP 13
+\f3\%<hprOffset>\fP
+three comma-separated floats, specifying rotational offset for this
+channel
+.RE
+
+.SH NOTES
+
+
+Near and Far values cannot yet be set on a pfvDispChan, but may be be set
+directly on the \f3\%pfChannel\fP handle anytime after \f3\%pfvDispChan::config\fP.
+
+.SH SEE ALSO
+pfvXml,
+pfvDisplayMngr,
+pfvViewer,
+pfvDispPWin,
+pfvDispView,
+pfChannel

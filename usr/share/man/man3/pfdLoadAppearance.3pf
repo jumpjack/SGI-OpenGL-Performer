@@ -1,0 +1,62 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfdLoadAppearance" "3pf"
+.SH NAME
+.upperok
+.B pfdLoadAppearance,
+.B pfdStoreAppearance,
+.B pfdGetAppearanceFilename
+\- 
+Reading and writing islAppearances to files
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'islAppearance\ *\ \ \ 'u
+#include <Performer/pfdu.h>
+.nf
+.fi
+.TP
+islAppearance *
+\f3\%pfdLoadAppearance\fP(const\ char\ *filename);
+.nf
+.fi
+.TP
+int
+\f3\%pfdStoreAppearance\fP(const\ char\ *filename,
+'in +2
+'ll -2
+islAppearance\ *appearance);
+.in
+.ll
+.nf
+.fi
+.TP
+char *
+\f3\%pfdGetAppearanceFilename\fP(islAppearance\ *appearance);
+.fi
+.SH DESCRIPTION
+
+
+
+These functions implement islAppearance file operations which are not yet
+provided by the OpenGL Shader library. These functions are used by Performer
+when loading and saving pfb files.
+
+\f3\%pfdLoadAppearance\fP is used to load an islAppearance from a simple XML
+file format. A value of NULL is returned if loading fails for any reason,
+otherwise a pointer to an islAppearance is returned.
+
+\f3\%pfdStoreAppearance\fP writes the specified \f2appearance\fP to the specified
+\f2filename\fP. A non-zero return value indicates success, while a zero return
+value indicates failure. \f2filename\fP may be NULL, in which case a filename
+will be automatically generated via the \f3\%pfdGetAppearanceFilename\fP function.
+\f3\%pfdStoreAppearance\fP saves all the shaders within the \f2appearance\fP,
+the values of all their respective variables, and all shader include paths.
+
+\f3\%pfdGetAppearanceFilename\fP returns the name of the file from which
+\f2appearance\fP was originally loaded. If an appearance was not loaded from a
+file but rather created programatically, \f3\%pfdGetAppearanceFilename\fP will
+generate a unique name. This function is necessary since there is no way
+to associate user data with an islAppearance nor do islAppearances keep track
+of their filenames but a filename is needed when saving to a pfb file.
+

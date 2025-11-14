@@ -1,0 +1,280 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfSolid" "3pf"
+.SH NAME
+.upperok
+.B pfNewSolid,
+.B pfGetSolidClassType,
+.B pfSolidAddSurface,
+.B pfGetSolidSurface,
+.B pfGetSolidSurfaceCount,
+.B pfSolidSolidId,
+.B pfGetSolidSolidId
+\- 
+Set of connected surfaces.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfParaSurface\ *\ \ \ 'u
+#include <Performer/pf.h>
+.nf
+.fi
+.TP
+pfSolid *
+\f3\%pfNewSolid\fP(void\ *arena);
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfGetSolidClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfSolidAddSurface\fP(pfSolid\ *solid,
+'in +2
+'ll -2
+pfParaSurface\ *sur);
+.in
+.ll
+.nf
+.fi
+.TP
+pfParaSurface *
+\f3\%pfGetSolidSurface\fP(pfSolid\ *solid,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetSolidSurfaceCount\fP(pfSolid\ *solid);
+.nf
+.fi
+.TP
+void
+\f3\%pfSolidSolidId\fP(pfSolid\ *solid,
+'in +2
+'ll -2
+int\ solidId);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetSolidSolidId\fP(pfSolid\ *solid);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfSolid\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfSolid\fP.
+Casting an object of class \f3\%pfSolid\fP
+to an object of class \f3\%pfObject\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfSolid\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH DESCRIPTION
+
+
+An \f3\%pfSolid\fP is a set of connected surfaces.
+The surfaces need not form a closed surface,
+that is, the boundary of a solid,
+but may define a surface with edges.
+You can find solids based on topology information
+(See \f3\%pfTopo::buildSolids\fP).
+
+
+\f3\%pfNewSolid\fP creates and returns a handle to a pfSolid.  \f2arena\fP
+specifies a malloc arena out of which the pfSolid is allocated or
+\f3\%NULL\fP for allocation off the process heap.  pfSolids can be
+deleted with \f3\%pfDelete\fP.
+
+\f3\%pfGetSolidClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfSolid\fP. the \f3\%pfType\fP* returned
+by \f3\%pfGetSolidClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking \f3\%pfGetType\fP on any instance of class
+\f3\%pfSolid\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use \f3\%pfIsOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+\f3\%pfSolidAddSurface\fP add a surface to the solid.
+
+\f3\%pfGetSolidSurfaceCount\fP returns the number
+of surfaces in this solid.
+
+\f3\%pfSolidSolidI\fP sets the index of the
+solid in the solid list of the topology.
+
+\f3\%pfGetSolidSolidId\fP returns the index
+of the solid in the solid list of the topology.
+
+.SH SEE ALSO
+pfTopo,
+pfParaSurface

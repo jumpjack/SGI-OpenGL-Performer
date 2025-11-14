@@ -1,0 +1,1142 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfNurbSurface" "3pf"
+.SH NAME
+.upperok
+.B pfGetNurbSurfaceClassType,
+.B pfNewNurbSurface,
+.B pfNurbSurfaceControlHull,
+.B pfNurbSurfaceControlHull4,
+.B pfNurbSurfaceWeight,
+.B pfNurbSurfaceUknot,
+.B pfNurbSurfaceVknot,
+.B pfNurbSurfaceControlHullUSize,
+.B pfNurbSurfaceControlHullVSize,
+.B pfGetNurbSurfaceControlHull,
+.B pfGetNurbSurfaceControlHullUSize,
+.B pfGetNurbSurfaceControlHullVSize,
+.B pfGetNurbSurfaceWeight,
+.B pfGetNurbSurfaceUknot,
+.B pfGetNurbSurfaceVknot,
+.B pfGetNurbSurfaceUknotCount,
+.B pfGetNurbSurfaceVknotCount,
+.B pfGetNurbSurfaceUorder,
+.B pfGetNurbSurfaceVorder,
+.B pfRemoveControlHullElmNurbSurface,
+.B pfRemoveUknotNurbSurface,
+.B pfRemoveVknotNurbSurface,
+.B pfFlipUVNurbSurface
+\- 
+NURB surface
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfNurbSurface*\ \ \ 'u
+#include <Performer/pf.h>
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfGetNurbSurfaceClassType\fP(void);
+.nf
+.fi
+.TP
+pfNurbSurface*
+\f3\%pfNewNurbSurface\fP(void\ *arena);
+.nf
+.fi
+.TP
+void
+\f3\%pfNurbSurfaceControlHull\fP(pfNurbSurface*\ ns,
+'in +2
+'ll -2
+int\ iu,
+int\ iv,
+const\ pfVec3\ &p);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfNurbSurfaceControlHull4\fP(pfNurbSurface*\ ns,
+'in +2
+'ll -2
+int\ iu,
+int\ iv,
+const\ pfVec4\ &p);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfNurbSurfaceWeight\fP(pfNurbSurface*\ ns,
+'in +2
+'ll -2
+int\ iu,
+int\ iv,
+pfReal\ w);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfNurbSurfaceUknot\fP(pfNurbSurface*\ ns,
+'in +2
+'ll -2
+int\ iu,
+pfReal\ u);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfNurbSurfaceVknot\fP(pfNurbSurface*\ ns,
+'in +2
+'ll -2
+int\ iv,
+pfReal\ v);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfNurbSurfaceControlHullUSize\fP(pfNurbSurface*\ ns,
+'in +2
+'ll -2
+int\ s);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfNurbSurfaceControlHullVSize\fP(pfNurbSurface*\ ns,
+'in +2
+'ll -2
+int\ s);
+.in
+.ll
+.nf
+.fi
+.TP
+const pfVec3*
+\f3\%pfGetNurbSurfaceControlHull\fP(pfNurbSurface*\ ns,
+'in +2
+'ll -2
+int\ iu,
+int\ iv);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetNurbSurfaceControlHullUSize\fP(pfNurbSurface*\ ns);
+.nf
+.fi
+.TP
+int
+\f3\%pfGetNurbSurfaceControlHullVSize\fP(pfNurbSurface*\ ns);
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfGetNurbSurfaceWeight\fP(pfNurbSurface*\ ns,
+'in +2
+'ll -2
+int\ iu,
+int\ iv);
+.in
+.ll
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfGetNurbSurfaceUknot\fP(pfNurbSurface*\ ns,
+'in +2
+'ll -2
+int\ iu);
+.in
+.ll
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfGetNurbSurfaceVknot\fP(pfNurbSurface*\ ns,
+'in +2
+'ll -2
+int\ iv);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetNurbSurfaceUknotCount\fP(pfNurbSurface*\ ns);
+.nf
+.fi
+.TP
+int
+\f3\%pfGetNurbSurfaceVknotCount\fP(pfNurbSurface*\ ns);
+.nf
+.fi
+.TP
+int
+\f3\%pfGetNurbSurfaceUorder\fP(pfNurbSurface*\ ns);
+.nf
+.fi
+.TP
+int
+\f3\%pfGetNurbSurfaceVorder\fP(pfNurbSurface*\ ns);
+.nf
+.fi
+.TP
+void
+\f3\%pfRemoveControlHullElmNurbSurface\fP(pfNurbSurface*\ ns,
+'in +2
+'ll -2
+int\ iu,
+int\ iv);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfRemoveUknotNurbSurface\fP(pfNurbSurface*\ ns,
+'in +2
+'ll -2
+int\ iu);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfRemoveVknotNurbSurface\fP(pfNurbSurface*\ ns,
+'in +2
+'ll -2
+int\ iv);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfFlipUVNurbSurface\fP(pfNurbSurface*\ ns);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfNurbSurfaceSurface\fP is
+derived from the parent class \f3\%pfParaSurface\fP,
+so each of these member functions of
+class \f3\%pfParaSurface\fP
+are also directly usable with objects
+of class \f3\%pfNurbSurfaceSurface\fP.
+Casting an object of class \f3\%pfNurbSurfaceSurface\fP
+to an object of class \f3\%pfParaSurface\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfParaSurface\fP.
+
+.PD 0
+.TP \w'pfGeoState*\ \ \ 'u
+void
+\f3\%pfParaSurfaceBeginU\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+pfReal\ u);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurfaceEndU\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+pfReal\ u);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurfaceBeginV\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+pfReal\ v);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurfaceEndV\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+pfReal\ v);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurfaceSolidId\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+int\ solidId);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurfaceTopoId\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+int\ topoId);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurfaceSurfaceId\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+int\ surfaceId);
+.in
+.ll
+.PD 0
+.TP
+pfReal
+\f3\%pfGetParaSurfaceBeginU\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+pfReal
+\f3\%pfGetParaSurfaceEndU\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+pfReal
+\f3\%pfGetParaSurfaceBeginV\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+pfReal
+\f3\%pfGetParaSurfaceEndV\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+int
+\f3\%pfGetParaSurfaceTrimLoopCount\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+pfLoop
+\f3\%pfGetParaSurfaceTrimLoopClosed\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+int\ loopNum);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetParaSurfaceTrimCurveCount\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+int\ loopNum);
+.in
+.ll
+.PD 0
+.TP
+pfEdge*
+\f3\%pfGetParaSurfaceTrimCurve\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+int\ loopNum,
+int\ curveNum);
+.in
+.ll
+.PD 0
+.TP
+pfTopo*
+\f3\%pfGetParaSurfaceTopo\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+int
+\f3\%pfGetParaSurfaceTopoId\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+int
+\f3\%pfGetParaSurfaceSolidId\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+int
+\f3\%pfGetParaSurfaceSurfaceId\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+void
+\f3\%pfParaSurfaceHandednessHint\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+pfBool\ _clockWise);
+.in
+.ll
+.PD 0
+.TP
+pfBool
+\f3\%pfGetParaSurfaceHandednessHint\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+void
+\f3\%pfParaSurfaceInsertTrimCurve\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+int\ loopNum,
+pfCurve2d\ *c,
+pfDisCurve2d\ *d);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurfaceAddTrimCurve\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+int\ loopNum,
+pfCurve2d\ *c,
+pfDisCurve2d\ *d);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurfaceTrimLoopClosed\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+int\ loopNum,
+pfLoop\ closed);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurfaceEvalPt\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+pfReal\ u,
+pfReal\ v,
+pfVec3\ pnt);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurfaceEvalDu\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+pfReal\ u,
+pfReal\ v,
+pfVec3\ Du);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurfaceEvalDv\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+pfReal\ u,
+pfReal\ v,
+pfVec3\ Dv);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurfaceEvalDuu\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+pfReal\ u,
+pfReal\ v,
+pfVec3\ Duu);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurfaceEvalDvv\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+pfReal\ u,
+pfReal\ v,
+pfVec3\ Dvv);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurfaceEvalDuv\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+pfReal\ u,
+pfReal\ v,
+pfVec3\ Duv);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurfaceEvalNorm\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+pfReal\ u,
+pfReal\ v,
+pfVec3\ norm);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurfaceEvalD\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+pfReal\ u,
+pfReal\ v,
+pfReal\ theta,
+pfVec3\ D);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfParaSurfaceEvalDD\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+pfReal\ u,
+pfReal\ v,
+pfReal\ theta,
+pfVec3\ DD);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfParaSurfaceGState\fP(pfParaSurface*\ surf,
+'in +2
+'ll -2
+pfGeoState\ *gState);
+.in
+.ll
+.PD 0
+.TP
+pfGeoState*
+\f3\%pfGetParaSurfaceGState\fP(pfParaSurface*\ surf);
+.PD 0
+.TP
+void
+\f3\%pfParaSurfaceClearTessellation\fP(pfParaSurface*\ surf);
+
+.PD
+.PP
+Since the class
+\f3\%pfParaSurface\fP is itself derived from
+the parent class \f3\%pfGeode\fP, objects
+of class \f3\%pfNurbSurfaceSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfGeode\fP.
+
+.PD 0
+.TP \w'void\ \ \ 'u
+void
+\f3\%pfRepOrigin\fP(pfRep\ *rep,
+'in +2
+'ll -2
+const\ pfVec3\ origin);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfRepOrient\fP(pfRep\ *rep,
+'in +2
+'ll -2
+const\ pfMatrix\ mat);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetRepOrigin\fP(pfRep\ *rep,
+'in +2
+'ll -2
+pfVec3*\ origin);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetRepOrient\fP(pfRep\ *rep,
+'in +2
+'ll -2
+pfMatrix\ *mat);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfGeode\fP is itself derived from
+the parent class \f3\%pfGeode\fP, objects
+of class \f3\%pfNurbSurfaceSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfGeode\fP.
+
+.PD 0
+.TP \w'pfGeoSet\ *\ \ \ 'u
+int
+\f3\%pfAddGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfRemoveGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfInsertGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+int\ index,
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfReplaceGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ old,
+pfGeoSet*\ new);
+.in
+.ll
+.PD 0
+.TP
+pfGeoSet *
+\f3\%pfGetGSet\fP(const\ pfGeode*\ geode,
+'in +2
+'ll -2
+int\ index);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNumGSets\fP(const\ pfGeode*\ geode);
+
+.PD
+.PP
+Since the class
+\f3\%pfGeode\fP is itself derived from
+the parent class \f3\%pfNode\fP, objects
+of class \f3\%pfNurbSurfaceSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfNode\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfGroup *
+\f3\%pfGetParent\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNumParents\fP(const\ pfNode\ *node);
+.PD 0
+.TP
+void
+\f3\%pfNodeBSphere\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSphere\ *bsph,
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNodeBSphere\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSphere\ *bsph);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfClone\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfBufferClone\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode,
+pfBuffer\ *buf);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfFlatten\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNodeName\fP(pfNode\ *node,
+'in +2
+'ll -2
+const\ char\ *name);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetNodeName\fP(const\ pfNode\ *node);
+.PD 0
+.TP
+pfNode*
+\f3\%pfFindNode\fP(pfNode\ *node,
+'in +2
+'ll -2
+const\ char\ *pathName,
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfLookupNode\fP(const\ char\ *name,
+'in +2
+'ll -2
+pfType*\ type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNodeIsectSegs\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSegSet\ *segSet,
+pfHit\ **hits[]);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravMask\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ which,
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.PD 0
+.TP
+uint
+\f3\%pfGetNodeTravMask\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravFuncs\fP(pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+pfNodeTravFuncType\ pre,
+pfNodeTravFuncType\ post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetNodeTravFuncs\fP(const\ pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+pfNodeTravFuncType\ *pre,
+pfNodeTravFuncType\ *post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravData\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ which,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetNodeTravData\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravMode\fP(pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNodeTravMode\fP(const\ pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+int\ mode);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfNode\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfNurbSurfaceSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfNurbSurfaceSurface\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH DESCRIPTION
+
+
+Defines a Non-Uniform Rational BSpline surface.
+The control hull points of a Nurb surface are arranged in a
+2-dimensional array. To figure out the ordering of these control
+points, notice that the point evaluation formula can be expressed
+as
+
+.br
+P(u,v) = sum_{iu,iv} B_iu(u) B_iv(v) C[iu][iv] / sum_{iu,iv} B_iu(u) B_iv(v) W[iu][iv]
+.br
+
+where B_iu(u) are basis functions u along the u-axis, and B_iv(v) are
+basis functions along v-axis, C is the control hull, and W is the
+weights.
+.br
+
+Both the control hull and the weight are two-dimensional arrays:
+The number of control points along u-axis is equal to
+number_of_u_knots - uorder, and
+the number of control points along v-axis is equal to
+number_of_v_knots - vorder.
+
+
+\f3\%pfGetNurbSurfaceSurfaceClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfNurbSurfaceSurface\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfGetNurbSurfaceSurfaceClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking \f3\%pfGetType\fP on any instance of class
+\f3\%pfNurbSurfaceSurface\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use \f3\%pfIsOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+\f3\%pfNewNurbSurface\fP creates an instance
+of \f3\%pfNurbSurfaceSurface\fP but sets no valid data.
+
+
+\f3\%pfNurbSurfaceControlHull\fP
+Sets the (\f2iu\fP,\f2iv\fP)'th point of the control hull to be \f2p\fP.
+This control point corresponds to basis pair
+B_\f2iu\fP(u) and B_\f2iv\fP(v).
+The weight is set to 1.0 if it has't been set yet.
+
+\f3\%pfNurbSurfaceControlHull4\fP
+Sets the (\f2iu\fP,\f2iv\fP)'th point of the control hull
+to \f2p\fP[0..2], and the weight to \f2p\fP[3].
+This control point and weight correspond to basis pair
+B_\f2iu\fP(u) and B_\f2iv\fP(v).
+
+\f3\%PfNurbSurfaceWeight\fP
+Sets the (\f2iu\fP,\f2iv\fP)'th weight to be \f2w\fP.
+This weight corresponds to basis pair
+B_\f2iu\fP(u) and B_\f2iv\fP(v).
+
+\f3\%pfNurbSurfaceUknot\fP
+Sets the \f2iu\fP'th u-knot value to be \f2u\fP.
+
+\f3\%pfNurbSurfaceVknot\fP
+Sets the \f2iv\fP'th vknot value to be \f2v\fP.
+
+\f3\%pfNurbSurfaceControlHullUSize\fP
+A hint on the number of control points along the u-direction.
+It is used only as a hint for dynamically allocating space
+for the arrays control hull and  the weight. The correctness
+of this number is not critical.
+
+\f3\%pfNurbSurfaceControlHullVSize\fP
+A hint on the number of control points along the v-direction.
+It is used only as a hint for dynamically allocating space
+for the arrays control hull and  the weight. The correctness
+of this number is not critical.
+
+\f3\%pfGetNurbSurfaceControlHull\fP
+Returns the (\f2iu\fP,\f2iv\fP)'th control point that
+corresponds to basis
+B_\f2iu\fP(u) and B_\f2iv\fP(v).
+
+\f3\%pfGetNurbSurfaceControlHullUSize\fP
+Returns the number of control points along each u direction (v=constant).
+
+\f3\%pfGetNurbSurfaceControlHullVSize\fP
+Returns the number of control points along each v direction (u=constant).
+
+\f3\%pfGetNurbSurfaceWeight\fP
+Returns the (\f2iu\fP,\f2iv\fP)'th weight value which corresponds to basis
+B_\f2iu\fP(u) and B_\f2iv\fP(v).
+
+\f3\%pfGetNurbSurfaceUknot\fP
+Returns the \f2iu\fP'th u-knot value.
+
+\f3\%pfGetNurbSurfaceVknot\fP
+Returns the \f2iv\fP'th v-knot value.
+
+
+\f3\%pfGetNurbSurfaceUknotCount\fP
+Returns the number of u-knot  values.
+
+\f3\%pfGetNurbSurfaceVknotCount\fP
+Returns the number of v-knot  values.
+
+
+\f3\%pfGetNurbSurfaceUorder\fP
+Returns the order of basis functions along u-direction.
+
+
+\f3\%pfGetNurbSurfaceVorder\fP
+Returns the order of basis functions along v-direction.
+
+
+\f3\%pfRemoveControlHullElmNurbSurface\fP
+Removes the control hull element (\f2iu\fP, \f2iv\fP),
+and the weight (\f2iu\fP, \f2iv\fP).  If \f2iu\fP is the last
+u-element of the \f2iv\fP row then the \f2iv\fP row is removed.
+Weights are treated similarly.  The length of the control hull
+and the
+weights are changed accordingly, but the space allocated for control
+hull and weights is not modified.
+
+\f3\%pfRemoveUknotNurbSurface\fP
+Removes the \f2iu\fP_th u-knot.  The u-knot length decreases by one,
+but the total space allocated for u-knots remains the same.
+
+\f3\%pfRemoveVknotNurbSurface\fP
+Removes the \f2iv\fP_th v-knot.  The v-knot length decreases by one,
+but the total space allocated for v-knots remains the same.
+
+\f3\%LcpfFlipUVNurbSurface\fP
+Transposes the U and V coordinate system, control points and
+trim curves appropriately.
+
+
+
+.SH SEE ALSO
+pfRep,
+pfGeode,
+pfParaSurface

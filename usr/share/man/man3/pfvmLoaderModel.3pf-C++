@@ -1,0 +1,219 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfvmLoaderModel" "3pf"
+.SH NAME
+.upperok
+.B pfvmLoaderModel
+\- 
+LoaderModel class for pfvViewer
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfNode*\ \ \ 'u
+#include <Performer/pfvm/pfvmLoader.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfvmLoaderModel::pfvmLoaderModel\fP();
+.nf
+.fi
+.TP
+char*
+\f3\%pfvmLoaderModel::getFilePath\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfvmLoaderModel::setFilePath\fP(char*path);
+.nf
+.fi
+.TP
+char*
+\f3\%pfvmLoaderModel::getFileName\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfvmLoaderModel::setFileName\fP(char*fName);
+.nf
+.fi
+.TP
+int
+\f3\%pfvmLoaderModel::getAddToScene\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfvmLoaderModel::setAddToScene\fP(int\ s);
+.nf
+.fi
+.TP
+void
+\f3\%pfvmLoaderModel::setTrans\fP(pfVec3&\ xyz);
+.nf
+.fi
+.TP
+void
+\f3\%pfvmLoaderModel::setRot\fP(pfVec3&\ hpr);
+.nf
+.fi
+.TP
+void
+\f3\%pfvmLoaderModel::setScale\fP(pfVec3&\ scaleXYZ);
+.nf
+.fi
+.TP
+void
+\f3\%pfvmLoaderModel::setScale\fP(float\ s);
+.nf
+.fi
+.TP
+void
+\f3\%pfvmLoaderModel::getTrans\fP(pfVec3&\ xyz);
+.nf
+.fi
+.TP
+void
+\f3\%pfvmLoaderModel::getRot\fP(pfVec3&\ hpr);
+.nf
+.fi
+.TP
+void
+\f3\%pfvmLoaderModel::getScale\fP(pfVec3&\ scaleXYZ);
+.nf
+.fi
+.TP
+pfDCS*
+\f3\%pfvmLoaderModel::getDCS\fP();
+.nf
+.fi
+.TP
+pfNode*
+\f3\%pfvmLoaderModel::getRootNode\fP();
+.fi
+.SH DESCRIPTION
+
+
+pfvmLoaderModel is a part of the pfvmLoader module.  This class takes
+care of the actual loading of the models.
+
+\f3\%setFilePath()\fP sets the filepath in which to look when loading a
+specific model. The path set here is searched first, before searching
+the global path set through the pfvmLoader::setFilePath method.
+
+\f3\%getFilePath()\fP returns the filepath.
+
+\f3\%setFileName()\fP specifies the name of the file to be loaded.
+
+\f3\%getFileName()\fP returns the filename specified with setFileName().
+
+\f3\%setAddToScene()\fP specifies whether to add the loaded model to the scene or not.
+
+\f3\%getAddToScene()\fP returns whether the model will be added to the scene.
+
+\f3\%setTrans()\fP sets the translation on the pfDCS the model will be under
+
+\f3\%getTrans()\fP returns the translation.
+
+\f3\%setRot()\fP sets the rotation on the pfDCS the model will be under.
+
+\f3\%getRot()\fP returns the rotation.
+
+\f3\%setScale()\fP sets the scale factor on the pfDCS the model will be under.
+The scale can be specified for each axis or one scale to be applied to all
+axes.
+
+\f3\%getScale()\fP returns the scale factor.
+
+\f3\%getDCS()\fP returns the pfDCS associated with this model.
+
+\f3\%getRootNode()\fP returns the root pfNode associated with this model.
+
+
+.Ex
+.nf
+
+========
+\f3\%XML tags\fP
+========
+.Ee
+.fi
+.na
+
+
+.Ex
+.nf
+
+    <module>
+        <class>pfvmLoader</class>
+        <data>
+            ...
+            <Model>
+                ...
+                parameters
+                ...
+            </Model>
+            ...
+        </data>
+    </module>
+.Ee
+.fi
+.na
+
+
+where \f3\%parameters\fP is one or more of the following:
+
+\f3\%<Name>\fPstring\f3\%</Name>\fP sets \f3\%string\fP to be the name assigned to this
+pfvmLoaderModel instance.
+
+\f3\%<FileName>\fPstring\f3\%</FileName>\fP specifies the filename to load.
+
+\f3\%<FilePath>\fPstring\f3\%</FilePath>\fP specifies the file search path.
+
+\f3\%<Trans>\fPfloat,float,float\f3\%</Trans>\fP specifies the translation to be
+applied after the model is loaded.
+
+\f3\%<Rot>\fPfloat,float,float\f3\%</Rot>\fP specifies the rotation to be applied
+after the model is loaded.
+
+\f3\%<Scale>\fPfloat,float,float\f3\%</Scale>\fP specifies the scale to be applied
+in the x, y, and z axes respectively.
+
+\f3\%<Scale>\fPfloat\f3\%</Scale>\fP specifies the scale to be applied to all axes.
+
+.Ex
+.nf
+
+Example:
+    <module>
+	<name>loader</name>
+	<class>pfvmLoader</class>
+	<data>
+	    <FilePath>/usr/share/Performer/data</FilePath>
+	    <Model>
+		<Name>ESPRIT_1</Name>
+		<FileName>esprit.pfb</FileName>
+		<Rot>-90,0,0</Rot>
+		<Trans>-2,0,0</Trans>
+                <!-- note: non-uniform scaling set below -->
+                <Scale>1.0,1.0,2.0</Scale>
+	    </Model>
+	</data>
+    </module>
+.Ee
+.fi
+.na
+
+
+.SH NOTES
+
+
+For examples of pfvViewer XML configuration files, look at the sample .pfv
+files in /usr/share/Performer/config.
+
+.SH SEE ALSO
+pfvmLoader,
+pfvModule,
+pfvViewer,
+pfvXml

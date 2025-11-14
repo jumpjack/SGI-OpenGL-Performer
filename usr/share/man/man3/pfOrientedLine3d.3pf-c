@@ -1,0 +1,724 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfOrientedLine3d" "3pf"
+.SH NAME
+.upperok
+.B pfGetOrientedLine3dClassType,
+.B pfNewOrientedLine3d,
+.B pfOrientedLine3dUpPoint,
+.B pfGetOrientedLine3dUpPoint,
+.B pfOrientedLine3dEvalNorm
+\- 
+A 3d line oriented relative to a 3d point
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfOrientedLine3d\ *\ \ \ 'u
+#include <Performer/pf.h>
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfGetOrientedLine3dClassType\fP(void);
+.nf
+.fi
+.TP
+pfOrientedLine3d *
+\f3\%pfNewOrientedLine3d\fP(void\ *arena);
+.nf
+.fi
+.TP
+void
+\f3\%pfOrientedLine3dUpPoint\fP(pfOrientedLine3d\ *line,
+'in +2
+'ll -2
+pfReal\ ux,
+pfReal\ uy,
+pfReal\ uz);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetOrientedLine3dUpPoint\fP(pfOrientedLine3d\ *line,
+'in +2
+'ll -2
+pfReal\ *ux,
+pfReal\ *uy,
+pfReal\ *uz);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfOrientedLine3dEvalNorm\fP(pfOrientedLine3d\ *line,
+'in +2
+'ll -2
+pfReal\ t,
+pfVec3\ &norm);
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfOrientedLine3d\fP is
+derived from the parent class \f3\%pfLine3d\fP,
+so each of these member functions of
+class \f3\%pfLine3d\fP
+are also directly usable with objects
+of class \f3\%pfOrientedLine3d\fP.
+Casting an object of class \f3\%pfOrientedLine3d\fP
+to an object of class \f3\%pfLine3d\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfLine3d\fP.
+
+.PD 0
+.TP \w'void\ \ \ 'u
+void
+\f3\%pfLine3dPoint1\fP(pfLine3d\ *l,
+'in +2
+'ll -2
+pfReal\ x1,
+pfReal\ y1,
+pfReal\ z1,
+pfReal\ t1);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfLine3dPoint2\fP(pfLine3d\ *l,
+'in +2
+'ll -2
+pfReal\ x2,
+pfReal\ y2,
+pfReal\ z2,
+pfReal\ t2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetLine3dPoint1\fP(pfLine3d\ *l,
+'in +2
+'ll -2
+pfReal\ *x1,
+pfReal\ *y1,
+pfReal\ *z1,
+pfReal\ *t1);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetLine3dPoint2\fP(pfLine3d\ *l,
+'in +2
+'ll -2
+pfReal\ *x2,
+pfReal\ *y2,
+pfReal\ *z2,
+pfReal\ *t2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfLine3dEvalPt\fP(pfLine3d\ *curve,
+'in +2
+'ll -2
+pfReal\ t,
+pfVec3\ &pt);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfLine3d\fP is itself derived from
+the parent class \f3\%pfCurve3d\fP, objects
+of class \f3\%pfOrientedLine3d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfCurve3d\fP.
+
+.PD 0
+.TP \w'pfReal\ \ \ 'u
+pfReal
+\f3\%pfGetCurve3dBeginT\fP(pfCurve3d\ *curve);
+.PD 0
+.TP
+pfReal
+\f3\%pfGetCurve3dEndT\fP(pfCurve3d\ *curve);
+.PD 0
+.TP
+void
+\f3\%pfCurve3dSetClosed\fP(pfCurve3d\ *curve,
+'in +2
+'ll -2
+int\ loopVal);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetCurve3dClosed\fP(pfCurve3d\ *curve);
+.PD 0
+.TP
+void
+\f3\%pfCurve3dClosedTol\fP(pfCurve3d\ *curve,
+'in +2
+'ll -2
+pfReal\ tol);
+.in
+.ll
+.PD 0
+.TP
+pfReal
+\f3\%pfGetCurve3dClosedTol\fP(pfCurve3d\ *curve);
+.PD 0
+.TP
+void
+\f3\%pfCurve3dEvalPt\fP(pfCurve3d\ *curve,
+'in +2
+'ll -2
+pfReal\ t,
+pfVec3\ &pt);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfCurve3dEvalTan\fP(pfCurve3d\ *curve,
+'in +2
+'ll -2
+pfReal\ t,
+pfVec3\ &pt);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfCurve3dEvalNorm\fP(pfCurve3d\ *curve,
+'in +2
+'ll -2
+pfReal\ t,
+pfVec3\ &pt);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfCurve3d\fP is itself derived from
+the parent class \f3\%pfRep\fP, objects
+of class \f3\%pfOrientedLine3d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfRep\fP.
+
+.PD 0
+.TP \w'void\ \ \ 'u
+void
+\f3\%pfRepOrigin\fP(pfRep\ *rep,
+'in +2
+'ll -2
+const\ pfVec3\ origin);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfRepOrient\fP(pfRep\ *rep,
+'in +2
+'ll -2
+const\ pfMatrix\ mat);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetRepOrigin\fP(pfRep\ *rep,
+'in +2
+'ll -2
+pfVec3*\ origin);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetRepOrient\fP(pfRep\ *rep,
+'in +2
+'ll -2
+pfMatrix\ *mat);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfRep\fP is itself derived from
+the parent class \f3\%pfGeode\fP, objects
+of class \f3\%pfOrientedLine3d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfGeode\fP.
+
+.PD 0
+.TP \w'pfGeoSet\ *\ \ \ 'u
+int
+\f3\%pfAddGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfRemoveGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfInsertGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+int\ index,
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfReplaceGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ old,
+pfGeoSet*\ new);
+.in
+.ll
+.PD 0
+.TP
+pfGeoSet *
+\f3\%pfGetGSet\fP(const\ pfGeode*\ geode,
+'in +2
+'ll -2
+int\ index);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNumGSets\fP(const\ pfGeode*\ geode);
+
+.PD
+.PP
+Since the class
+\f3\%pfGeode\fP is itself derived from
+the parent class \f3\%pfNode\fP, objects
+of class \f3\%pfOrientedLine3d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfNode\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfGroup *
+\f3\%pfGetParent\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNumParents\fP(const\ pfNode\ *node);
+.PD 0
+.TP
+void
+\f3\%pfNodeBSphere\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSphere\ *bsph,
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNodeBSphere\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSphere\ *bsph);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfClone\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfBufferClone\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode,
+pfBuffer\ *buf);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfFlatten\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNodeName\fP(pfNode\ *node,
+'in +2
+'ll -2
+const\ char\ *name);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetNodeName\fP(const\ pfNode\ *node);
+.PD 0
+.TP
+pfNode*
+\f3\%pfFindNode\fP(pfNode\ *node,
+'in +2
+'ll -2
+const\ char\ *pathName,
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfLookupNode\fP(const\ char\ *name,
+'in +2
+'ll -2
+pfType*\ type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNodeIsectSegs\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSegSet\ *segSet,
+pfHit\ **hits[]);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravMask\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ which,
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.PD 0
+.TP
+uint
+\f3\%pfGetNodeTravMask\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravFuncs\fP(pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+pfNodeTravFuncType\ pre,
+pfNodeTravFuncType\ post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetNodeTravFuncs\fP(const\ pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+pfNodeTravFuncType\ *pre,
+pfNodeTravFuncType\ *post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravData\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ which,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetNodeTravData\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravMode\fP(pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNodeTravMode\fP(const\ pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+int\ mode);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfNode\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfOrientedLine3d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfOrientedLine3d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH DESCRIPTION
+
+An oriented line is a three dimensional parametric line,
+subclassed from \f2pfLine3d\fP, with a well defined principle
+normal. In general a line, being a second order (i.e. degree
+one) equation, has an undefined second derivative, leaving the
+principle normal undefined. A principle normal is needed when
+one wants to use a line as a path for a \f2pfFrenetSweptSurface\fP or
+when one wants to shade a line.  We define the line's normal
+orientation as being in the plane defined by the line and an
+\f3\%up\fP point, such that the normal vector is always perpendicular
+to the line.
+
+\f3\%pfGetOrientedLine3dClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfOrientedLine3d\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfGetOrientedLine3dClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking \f3\%pfGetType\fP on any instance of class
+\f3\%pfOrientedLine3d\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use \f3\%pfIsOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+\f3\%pfNewOrientedLine3d\fP creates an instance
+of an \f3\%pfOrientedLine3d\fP. By default the parametric domain is defined as [0..1].
+
+
+\f3\%pfOrientedLine3dUpPointLCpfOrientedLine3d::setUpPoint\fP sets the
+\f3\%up\fP vector to \f3\%ux\fP, \f3\%uy\fP, \f3\%uz\fP. The same rules apply here as
+in the constructor with respect to valid values.
+
+\f3\%pfGetOrientedLine3dUpPoint\fP
+gets the \f3\%up\fP vector and stores it in \f3\%ux\fP, \f3\%uy\fP, \f3\%uz\fP.
+
+\f3\%pfOrientedLine3dEvalNorm\fP
+Evaluate the normal such that it is perpendicular to the line
+and lies in the plane formed by the \f3\%up\fP point and the
+line. This value is returned unnormalized, its length will be
+proportional to the product of the length of tangent vector and
+the distance of the point on the line at, \f3\%t\fP, and the \f3\%up\fP
+point.
+
+.SH SEE ALSO
+pfRep,
+pfGeode,
+pfCurve3d,
+pfLine3d

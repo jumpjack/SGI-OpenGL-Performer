@@ -1,0 +1,761 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfMatrix4d" "3pf"
+.SH NAME
+.upperok
+.B pfMakeIdentMat4d,
+.B pfMakeTransMat4d,
+.B pfMakeScaleMat4d,
+.B pfMakeRotMat4d,
+.B pfMakeQuatMat4d,
+.B pfMakeEulerMat4d,
+.B pfMakeVecRotVecMat4d,
+.B pfMakeCoordMat4d,
+.B pfGetMat4dType,
+.B pfGetOrthoMat4dQuat,
+.B pfGetOrthoMat4dCoordd,
+.B pfSetMat4d,
+.B pfSetMat4dRowVec3,
+.B pfGetMat4dRowVec3,
+.B pfSetMat4dColVec3,
+.B pfGetMat4dColVec3,
+.B pfSetMat4dRow,
+.B pfGetMat4dRow,
+.B pfSetMat4dCol,
+.B pfGetMat4dCol,
+.B pfCopyMat4d,
+.B pfAddMat4d,
+.B pfSubMat4d,
+.B pfScaleMat4d,
+.B pfTransposeMat4d,
+.B pfMultMat4d,
+.B pfPreMultMat4d,
+.B pfPostMultMat4d,
+.B pfPreTransMat4d,
+.B pfPostTransMat4d,
+.B pfPreRotMat4d,
+.B pfPostRotMat4d,
+.B pfPreScaleMat4d,
+.B pfPostScaleMat4d,
+.B pfInvertFullMat4d,
+.B pfInvertAffMat4d,
+.B pfInvertOrthoMat4d,
+.B pfInvertOrthoNMat4d,
+.B pfInvertIdentMat4d,
+.B pfEqualMat4d,
+.B pfAlmostEqualMat4d
+\- 
+Set and operate on 4x4 double-precision matrices.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'void\ \ \ 'u
+#include <Performer/pr.h>
+.nf
+.fi
+.TP
+void
+\f3\%pfMakeIdentMat4d\fP(pfMatrix4d\ dst);
+.nf
+.fi
+.TP
+void
+\f3\%pfMakeTransMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+double\ x,
+double\ y,
+double\ z);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfMakeScaleMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+double\ x,
+double\ y,
+double\ z);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfMakeRotMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+double\ degrees,
+double\ x,
+double\ y,
+double\ z);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfMakeQuatMat4d\fP(pfMatrix4d\ m,
+'in +2
+'ll -2
+const\ pfQuatd\ q);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfMakeEulerMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+double\ h,
+double\ p,
+double\ r);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfMakeVecRotVecMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+const\ pfVec3d\ v1,
+const\ pfVec3d\ v2);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfMakeCoordMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+const\ pfCoordd\ *c);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetMat4dType\fP(const\ pfMatrix4d\ mat);
+.nf
+.fi
+.TP
+void
+\f3\%pfGetOrthoMat4dQuat\fP(const\ pfMatrix4d\ m,
+'in +2
+'ll -2
+pfQuatd\ dst);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetOrthoMat4dCoordd\fP(pfMatrix4d\ m,
+'in +2
+'ll -2
+pfCoordd*\ dst);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSetMat4d\fP(const\ double\ *m);
+.nf
+.fi
+.TP
+void
+\f3\%pfSetMat4dRowVec3\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+int\ row,
+const\ pfVec3d\ v);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetMat4dRowVec3\fP(const\ pfMatrix4d\ m,
+'in +2
+'ll -2
+int\ row,
+pfVec3d\ dst);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSetMat4dColVec3\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+int\ col,
+const\ pfVec3d\ v);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetMat4dColVec3\fP(const\ pfMatrix4d\ m,
+'in +2
+'ll -2
+int\ col,
+pfVec3d\ dst);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSetMat4dRow\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+int\ row,
+double\ x,
+double\ y,
+double\ z,
+double\ w);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetMat4dRow\fP(const\ pfMatrix4d\ m,
+'in +2
+'ll -2
+int\ row,
+double\ *x,
+double\ *y,
+double\ *z,
+double\ *w);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSetMat4dCol\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+int\ col,
+double\ x,
+double\ y,
+double\ z,
+double\ w);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetMat4dCol\fP(const\ pfMatrix4d\ m,
+'in +2
+'ll -2
+int\ col,
+double\ *x,
+double\ *y,
+double\ *z,
+double\ *w);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCopyMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+const\ pfMatrix4d\ m);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfAddMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+const\ pfMatrix4d\ m1,
+const\ pfMatrix4d\ m2);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSubMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+const\ pfMatrix4d\ m1,
+const\ pfMatrix4d\ m2);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfScaleMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+double\ s,
+pfMatrix4d\ m);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfTransposeMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+pfMatrix4d\ m);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfMultMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+const\ pfMatrix4d\ m1,
+const\ pfMatrix4d\ m2);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPreMultMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+const\ pfMatrix4d\ m);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPostMultMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+const\ pfMatrix4d\ m);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPreTransMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+double\ x,
+double\ y,
+double\ z,
+pfMatrix4d\ m);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPostTransMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+const\ pfMatrix4d\ m,
+double\ x,
+double\ y,
+double\ z);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPreRotMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+double\ degrees,
+double\ x,
+double\ y,
+double\ z,
+pfMatrix4d\ m);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPostRotMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+const\ pfMatrix4d\ mat,
+double\ degrees,
+double\ x,
+double\ y,
+double\ z,
+);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPreScaleMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+double\ x,
+double\ y,
+double\ z,
+pfMatrix4d\ m);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfPostScaleMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+const\ pfMatrix4d\ m,
+double\ x,
+double\ y,
+double\ z);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfInvertFullMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+const\ pfMatrix4d\ m);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfInvertAffMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+const\ pfMatrix4d\ m);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfInvertOrthoMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+const\ pfMatrix4d\ m);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfInvertOrthoNMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+const\ pfMatrix4d\ m);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfInvertIdentMat4d\fP(pfMatrix4d\ dst,
+'in +2
+'ll -2
+const\ pfMatrix4d\ m);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfEqualMat4d\fP(const\ pfMatrix4d\ m1,
+'in +2
+'ll -2
+const\ pfMatrix4d\ m2);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfAlmostEqualMat4d\fP(const\ pfMatrix4d\ m1,
+'in +2
+'ll -2
+const\ pfMatrix4d\ m2,
+double\ tol);
+.in
+.ll
+.fi
+
+.Ex
+.nf
+
+typedef struct
+{
+   pfVec3       xyz;
+   pfVec3       hpr;
+} pfCoord;
+
+typedef double pfMatrix4d[4][4];
+.Ee
+.fi
+.na
+
+.SH DESCRIPTION
+
+
+Routines for pfMatrix4d, a 4X4 double-precision matrix.
+
+
+\f3\%pfMakeIdentMat4d\fP sets \f2dst\fP to the identity matrix.  \f3\%PFMAKE_IDENT_MAT\fP is an
+equivalent macro.
+
+The following routines create transformation matrices based on
+multiplying a row vector by a matrix on the right, i.e. the vector v
+transformed by m is v * m.   Many actions will go considerably faster
+if the last column is (0,0,0,1).
+
+\f3\%pfMakeTransMat4d\fP sets \f2dst\fP to the matrix which translates by
+(\f2x\fP, \f2y\fP, \f2z\fP).  Equivalent macro: \f3\%PFMAKE_TRANS_MAT\fP.
+
+\f3\%pfMakeScaleMat4d\fP sets \f2dst\fP to the matrix which scales by \f2x\fP in
+the X direction, by \f2y\fP in the Y direction and by \f2z\fP in the Z
+direction.  Equivalent macro: \f3\%PFMAKE_SCALE_MAT\fP
+
+\f3\%pfMakeRotMat4d\fP sets \f2dst\fP to the matrix which rotates by
+\f2degrees\fP about the axis denoted by the unit vector (\f2x\fP, \f2y\fP,
+\f2z\fP).  If (\f2x\fP, \f2y\fP, \f2z\fP) is not normalized, results are
+undefined.
+
+\f3\%pfMakeQuatMat4d\fP builds a rotation matrix \f2m\fP that expresses the
+rotation defined by the quaternion \f2q\fP.
+
+\f3\%pfMakeEulerMat4d\fP sets \f2dst\fP to a rotation matrix composed of the
+Euler angles \f2h\fP, \f2p\fP, \f2r\fP: \f2h\fP specifies heading, the rotation
+about the Z axis; \f2p\fP specifies pitch, the rotation about the X axis;
+and, \f2r\fP specifies roll, rotation about the Y axis.  The matrix
+created is \f2dst\fP = R*P*H, where R is the roll transform, P is the
+pitch transform and H is the heading transform.  All rotations follow
+the right hand rule.  The convention is natural for a model in which +Y
+is "forward," +Z is "up" and +X is "right".  This routine uses
+\f3\%pfSinCos\fP which is faster than the libm counterpart, but has less
+resolution (see \f3\%pfSinCos\fP).
+
+\f3\%pfMakeVecRotVecMat4d\fP sets
+\f2dst\fP to the rotation matrix which rotates the
+vector \f2v1\fP onto \f2v2\fP, i.e. \f2v2\fP = \f2v1\fP * \f2dst\fP.
+\f2v2\fP must be normalized.  The rotation axis is always chosen to be
+perpendicular to both \f2v0\fP and \f2v1\fP so that the rotation angle is as small
+as possible.  Note that the result is ambiguous only when \f2v0\fP == -\f2v1\fP;
+in this case the rotation axis is chosen to be an arbitrary vector
+perpendicular to \f2v0\fP and \f2v1\fP.
+
+\f3\%pfMakeCoordMat4d\fP sets \f2dst\fP to the matrix which rotates by the
+Euler transform specified by \f2c\fP->hpr and translates by
+\f2c\fP->xyz, i.e. \f2dst\fP = R*P*H*T, where R is the roll transform,
+P is the pitch transform and H is the heading transform, and T is
+the translation transform.
+
+\f3\%pfGetOrthoMat4dQuatd\fP constructs a
+quaternion \f2dst\fP equivalent to the rotation
+expressed by the orthonormal matrix \f2m\fP.
+
+\f3\%pfGetOrthoMat4dCoordd\fP returns in
+\f2dst\fP the translation and rotation of the
+orthonormal matrix, \f2m\fP.  The returned pitch ranges from -90 to +90
+degrees.  Roll and heading range from -180 to +180.
+
+\f3\%pfDoubleDCSMatType\fP allows the specification
+of information about the type of transformation the matrix represents.
+This information allows Performer to speed up some operations.  The
+matrix type is specified as the OR of
+.RS
+.TP 5
+PFMAT_TRANS:
+matrix includes a translational component in the 4th row.
+.TP
+PFMAT_ROT:
+matrix includes a rotational component in the left upper 3X3 submatrix.
+.TP
+PFMAT_SCALE:
+matrix includes a uniform scale in the left upper 3X3 submatrix.
+.TP
+PFMAT_NONORTHO:
+matrix includes a non-uniform scale in the left upper 3X3 submatrix.
+.TP
+PFMAT_PROJ:
+matrix includes projections.
+.TP
+PFMAT_HOM_SCALE:
+mat[4][4] != 1.
+.TP
+PFMAT_MIRROR:
+matrix includes mirroring transformation that
+switches between right handed and left handed coordinate systems.
+.RE
+
+\f3\%pfGetMat4dType\fP computes the type of
+matrix.  This information can be useful if a matrix is to be
+used repeatedly, e.g. to transform many objects, but is somewhat
+time consuming to compute.
+
+\f3\%pfSetMat4dRow\fP.
+\f2dst\fP[\f2row\fP][0] = \f2x\fP,
+\f2dst\fP[\f2row\fP][1] = \f2y\fP,
+\f2dst\fP[\f2row\fP][2] = \f2z\fP,
+\f2dst\fP[\f2row\fP][3] = \f2w\fP.  Use the arguments to set row
+\f2row\fP of \f2dst\fP.  \f2row\fP must be 0, 1, 2, or
+3.  Equivalent macro: \f3\%PFSET_MAT_ROW\fP.
+
+\f3\%pfGetMat4dRow\fP.  \f2*x\fP =
+\f2dst\fP[\f2row\fP][0], \f2*y\fP =
+\f2dst\fP[\f2row\fP][1], \f2*z\fP =
+\f2dst\fP[\f2row\fP][2], \f2*w\fP =
+\f2dst\fP[\f2row\fP][3].  Get the arguments to row \f2row\fP of
+\f2dst\fP.  \f2row\fP must be 0, 1, 2, or 3.
+Equivalent macro: \f3\%PFGET_MAT_ROW\fP.
+
+\f3\%pfSetMat4dCol\fP.
+\f2dst\fP[0][\f2col\fP] = \f2x\fP,
+\f2dst\fP[1][\f2col\fP] = \f2y\fP,
+\f2dst\fP[2][\f2col\fP] = \f2z\fP,
+\f2dst\fP[3][\f2col\fP] = \f2w\fP.  Use the arguments to set col
+\f2col\fP of \f2dst\fP.  \f2col\fP must be 0, 1, 2, or
+3.  Equivalent macro: \f3\%PFSET_MAT_COL\fP.
+
+\f3\%pfGetMat4dCol\fP.  \f2*x\fP =
+\f2dst\fP[0][\f2col\fP], \f2*y\fP =
+\f2dst\fP[1][\f2col\fP], \f2*z\fP =
+\f2dst\fP[2][\f2col\fP], \f2*w\fP =
+\f2dst\fP[3][\f2col\fP].  Get the arguments to col \f2col\fP of
+\f2dst\fP.  \f2col\fP must be 0, 1, 2, or 3.
+Equivalent macro: \f3\%PFGET_MAT_COL\fP.
+
+\f3\%pfSetMat4dRowVec3\fP.
+\f2dst\fP[\f2row\fP][i] = \f2v\fP[i], i = 0, 1, 2.  Set row
+\f2row\fP of \f2dst\fP to the vector \f2v\fP.  \f2row\fP
+must be 0, 1, 2, or 3.  Equivalent macro: \f3\%PFSET_MAT_ROWVEC3\fP.
+
+\f3\%pfGetMat4dRowVec3\fP.  \f2dst\fP[i]
+= \f2m\fP[\f2row\fP][i], i = 0, 1, 2.  Return row \f2row\fP of \f2m\fP and in
+\f2dst\fP.  \f2row\fP must be 0, 1, 2, or 3.
+Equivalent macro: \f3\%PFGET_MAT_ROWVEC3\fP.
+
+\f3\%pfSetMat4dColVec3\fP.
+\f2dst\fP[i][\f2col\fP] = \f2v\fP[i], i = 0, 1, 2.  Set column
+\f2col\fP of \f2dst\fP to the vector \f2v\fP.  \f2col\fP
+must be 0, 1, 2, or 3.  Equivalent macro: \f3\%PFSET_MAT_COLVEC3\fP.
+
+\f3\%pfGetMat4dColVec3\fP.  \f2dst\fP[i]
+= \f2m\fP[i][\f2col\fP], i = 0, 1, 2.  Return column \f2col\fP of \f2m\fP in
+\f2dst\fP.  \f2col\fP must be 0, 1, 2, or 3.
+Equivalent macro: \f3\%PFGET_MAT_COLVEC3\fP.
+
+\f3\%pfSetMat4d\fP.
+\f2dst\fP[i][j] = \f2m\fP[i*4+j], 0 <= i,j <= 3.
+
+\f3\%pfCopyMat4d\fP: \f2dst\fP = \f2m\fP.
+Copies \f2m\fP into \f2dst\fP.  Equivalent macro:
+\f3\%PFCOPY_MAT\fP
+
+\f3\%pfPreTransMat4d\fP: \f2dst\fP =
+T(\f2x\fP,\f2y\fP,\f2z\fP) * \f2m\fP, where T(\f2x\fP,\f2y\fP,\f2z\fP) is the matrix
+which translates by (\f2x\fP,\f2y\fP,\f2z\fP).
+
+\f3\%pfPostTransMat4d\fP: \f2dst\fP =
+\f2m\fP * T(\f2x\fP,\f2y\fP,\f2z\fP), where T(\f2x\fP,\f2y\fP,\f2z\fP) is the matrix
+which translates by (\f2x\fP,\f2y\fP,\f2z\fP).
+
+\f3\%pfPreRotMat4d\fP: \f2dst\fP =
+R(\f2degrees\fP, \f2x\fP,\f2y\fP,\f2z\fP) * \f2m\fP, where
+R(\f2degrees\fP,\f2x\fP,\f2y\fP,\f2z\fP) is the matrix which rotates by
+\f2degrees\fP about the axis (\f2x\fP,\f2y\fP,\f2z\fP).
+
+\f3\%pfPostRotMat4d\fP: \f2dst\fP = \f2m\fP * R(\f2degrees\fP, \f2x\fP,\f2y\fP,\f2z\fP),
+where R(\f2degrees\fP,\f2x\fP,\f2y\fP,\f2z\fP) is the matrix which rotates
+by \f2degrees\fP about the axis (\f2x\fP,\f2y\fP,\f2z\fP).
+
+\f3\%pfPreScaleMat4d\fP: \f2dst\fP = S(\f2x\fP,\f2y\fP,\f2z\fP) * \f2m\fP, where
+S(\f2x\fP,\f2y\fP,\f2z\fP) is the matrix which scales by
+(\f2x\fP,\f2y\fP,\f2z\fP).
+
+\f3\%pfPostScaleMat4d\fP: \f2dst\fP = \f2m\fP * S(\f2x\fP,\f2y\fP,\f2z\fP), where
+S(\f2x\fP,\f2y\fP,\f2z\fP) is the matrix which scales by
+(\f2x\fP,\f2y\fP,\f2z\fP).
+
+\f3\%pfAddMat4d\fP: \f2dst\fP = \f2m1\fP + \f2m2\fP.  Sets \f2dst\fP to the sum of
+\f2m1\fP and \f2m2\fP.
+
+\f3\%pfSubMat4d\fP: \f2dst\fP = \f2m1\fP - \f2m2\fP.  Sets \f2dst\fP to the
+difference of \f2m1\fP and \f2m2\fP.
+
+\f3\%pfScaleMat4d\fP: \f2dst\fP = \f2s\fP * \f2m\fP.  Sets \f2dst\fP to the
+product of the scalar \f2s\fP and the matrix \f2m\fP.  This multiplies
+the full 4X4 matrix and is not a 3D geometric scale.
+
+\f3\%pfTransposeMat4d\fP: \f2dst\fP = Transpose(\f2m\fP).  Sets \f2dst\fP to
+the transpose of \f2m\fP.
+
+\f3\%pfMultMat4d\fP: \f2dst\fP = \f2m1\fP * \f2m2\fP.  Sets \f2dst\fP to the
+product of \f2m1\fP and \f2m2\fP.
+
+\f3\%pfPostMultMat4d\fP: \f2dst\fP = \f2dst\fP *\f2m\fP.  Postmultiplies
+\f2dst\fP by \f2m\fP.
+
+\f3\%pfPreMultMat4d\fP: \f2dst\fP = \f2m\fP * \f2dst\fP.  Premultiplies
+\f2dst\fP by \f2m\fP.
+
+\f3\%pfInvertFullMat4d\fP, \f3\%pfInvertAffMat4d\fP, \f3\%pfInvertOrthoMat4d\fP,
+\f3\%pfInvertOrthoNMat4d\fP, and \f3\%pfInvertIdentMat4d\fP, set \f2dst\fP to the
+inverse of \f2m\fP for general, affine, orthogonal, orthonormal and
+identity matrices respectively.  They are listed here in order of
+decreasing generality and increasing speed.  If the matrix \f2m\fP is not
+of the type specified in the routine name, the result is undefined.
+\f3\%pfInvertFullMat4d\fP returns FALSE if the matrix is singular and TRUE
+otherwise.
+
+\f3\%pfEqualMat4d\fP(m1, m2) = (\f2m1\fP == \f2m2\fP).  Tests for strict
+component-by-element equality of
+two matrices \f2m1\fP
+and \f2m2\fP and
+returns FALSE or TRUE.  Macro equivalent: \f3\%PFEQUAL_MAT\fP.
+
+\f3\%pfAlmostEqualMat4d\fP(m1, m2, tol).  Tests for approximate
+element-by-element equality of
+two matrices \f2m1\fP
+and \f2m2\fP.  It
+returns FALSE or TRUE depending on whether the absolute value of the
+difference between each pair of elements is less than the tolerance
+\f2tol\fP.  Macro equivalent: \f3\%PFALMOST_EQUAL_MAT\fP.
+
+
+Routines can accept the same matrix as source, destination, or as a
+repeated operand.
+
+.SH NOTES
+
+Some of these routines use pfSinCos and pfSqrt, which are faster but
+have less resolution than the libm counterparts.  (See \f3\%pfSinCos\fP)
+.SH SEE ALSO
+pfSinCos,
+pfSqrt,
+pfVec3,
+pfVec3d,
+pfVec4

@@ -1,0 +1,99 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfType" "3pf"
+.SH NAME
+.upperok
+.B pfNewType,
+.B pfGetTypeName,
+.B pfGetTypeParent,
+.B pfIsDerivedFrom,
+.B pfMaxTypes
+\- 
+pfType data typing system
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'const\ char\ *\ \ \ 'u
+#include <Performer/pf.h>
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfNewType\fP(pfType\ *parent,
+'in +2
+'ll -2
+char\ *name);
+.in
+.ll
+.nf
+.fi
+.TP
+const char *
+\f3\%pfGetTypeName\fP(void*\ type);
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfGetTypeParent\fP(pfType*\ type);
+.nf
+.fi
+.TP
+int
+\f3\%pfIsDerivedFrom\fP(pfType*\ type,
+'in +2
+'ll -2
+pfType\ *ancestor);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfMaxTypes\fP(int\ n);
+.fi
+.SH DESCRIPTION
+
+Objects derived from pfMemory have an associated pfType.  An object's
+pfType* is returned by calling pfGetType.
+
+\f3\%pfGetTypeParent\fP returns the parent
+class of the pfType.  Note that Performer only uses single inheritance
+and the type system only maintains a single inheritance chain.
+
+\f3\%pfGetTypeName\fP returns the name of the
+class.
+
+\f3\%pfIsDerivedFrom\fP tests whether
+the pfType has \f2ancestor\fP somewhere in its inheritance ancestry.
+It returns TRUE if the ancestor was found, and FALSE otherwise.
+
+The type system must be initialized in shared memory before other
+processes that will share the type system are created.  When the type
+system is initialized by \f3\%pfInit\fP, each Performer class creates a
+type for itself.  \f3\%pfNewType\fP
+allows an application to add additional types to the type system.
+\f2parent\fP specifies the parent class, or NULL if the class has no
+parents.  \f2name\fP is the name of the class.  
+
+\f3\%pfMaxTypes\fP allows an application
+to increase the number of allowed types.  This must be called before
+\f3\%pfInit\fP to have effect.
+
+pfMemory also has two convenience functions
+\f3\%pfIsOfType\fP,
+\f3\%pfGetTypeName\fP that allow
+access to type information with a single call.
+
+Because OpenGL Performer allows subclassing of built-in types, when
+decisions are made based on the type of an object, it is usually
+better to use
+\f3\%pfIsDerivedFrom\fP
+or
+\f3\%pfIsOfType\fP
+to test the type of an object rather than to test for the strict
+equality of the \f3\%pfType\fP*'s.
+.SH NOTES
+
+pfTypes cannot be deleted.
+.SH SEE ALSO
+pfMemory

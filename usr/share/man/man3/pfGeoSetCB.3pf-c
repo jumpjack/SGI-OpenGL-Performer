@@ -1,0 +1,918 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfGeoSetCB" "3pf"
+.SH NAME
+.upperok
+.B pfNewGSetCB,
+.B pfGetGSetCBClassType,
+.B pfGSetCBDrawCB,
+.B pfGetGSetCBDrawCB,
+.B pfGetGSetCBDrawCBData
+\- 
+A geometry set with a draw callback.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfGeoSetCB\ *\ \ \ 'u
+#include <Performer/pr.h>
+.nf
+.fi
+.TP
+pfGeoSetCB *
+\f3\%pfNewGSetCB\fP(void\ *arena);
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfGetGSetCBClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfGSetCBDrawCB\fP(pfGeoSetCB*\ gsetcb,
+'in +2
+'ll -2
+pfGSetCBType\ cb,
+void\ *data);
+.in
+.ll
+.nf
+.fi
+.TP
+pfGSetCBType
+\f3\%pfGetGSetCBDrawCB\fP(pfGeoSetCB*\ gsetcb);
+.nf
+.fi
+.TP
+void*
+\f3\%pfGetGSetCBDrawCBData\fP(pfGeoSetCB*\ gsetcb);
+.fi
+
+.Ex
+.nf
+
+typedef void (*pfGSetCBType)(pfGeoSet *, void *);
+.Ee
+.fi
+.na
+
+
+
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfGeoSetCB\fP is
+derived from the parent class \f3\%pfGeoSet\fP,
+so each of these member functions of
+class \f3\%pfGeoSet\fP
+are also directly usable with objects
+of class \f3\%pfGeoSetCB\fP.
+Casting an object of class \f3\%pfGeoSetCB\fP
+to an object of class \f3\%pfGeoSet\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfGeoSet\fP.
+
+.PD 0
+.TP \w'islAppearance*\ \ \ 'u
+void
+\f3\%pfCompileGSet\fP(pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfDrawGSet\fP(pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfDrawHlightedGSet\fP(pfGeoSet*\ gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetNumPrims\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ num);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetNumPrims\fP(const\ pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetPrimType\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetPrimType\fP(const\ pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetPrimLengths\fP(pfGeoSet*\ gset,
+'in +2
+'ll -2
+int\ *lengths);
+.in
+.ll
+.PD 0
+.TP
+int *
+\f3\%pfGetGSetPrimLengths\fP(const\ pfGeoSet*\ gset);
+.PD 0
+.TP
+int
+\f3\%pfGetGSetPrimLength\fP(const\ pfGeoSet*\ gset,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetAttr\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ attr,
+int\ bind,
+void\ *alist,
+ushort\ *ilist);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetAttrBind\fP(const\ pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ attr);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetGSetAttrLists\fP(const\ pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ attr,
+void\ **alist,
+ushort\ **ilist);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetAttrRange\fP(const\ pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ attr,
+int\ *minIndex,
+int\ *maxIndex);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetMultiAttr\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ attr,
+int\ index,
+int\ bind,
+void\ *alist,
+ushort\ *ilist);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetMultiAttrBind\fP(const\ pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ attr,
+int\ index);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetGSetMultiAttrLists\fP(const\ pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ attr,
+int\ index,
+void\ **alist,
+ushort\ **ilist);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetMultiAttrRange\fP(const\ pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ attr,
+int\ index,
+int\ *minIndex,
+int\ *maxIndex);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetDecalPlane\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+pfPlane\ *plane);
+.in
+.ll
+.PD 0
+.TP
+pfPlane *
+\f3\%pfGetGSetDecalPlane\fP(pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetDrawMode\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetDrawMode\fP(const\ pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetGState\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+pfGeoState\ *gstate);
+.in
+.ll
+.PD 0
+.TP
+pfGeoState *
+\f3\%pfGetGSetGState\fP(const\ pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetGStateIndex\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ id);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetGStateIndex\fP(const\ pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetLineWidth\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+float\ width);
+.in
+.ll
+.PD 0
+.TP
+float
+\f3\%pfGetGSetLineWidth\fP(const\ pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetPntSize\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+float\ size);
+.in
+.ll
+.PD 0
+.TP
+float
+\f3\%pfGetGSetPntSize\fP(const\ pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetHlight\fP(pfGeoSet*\ gset,
+'in +2
+'ll -2
+pfHighlight\ *hlight);
+.in
+.ll
+.PD 0
+.TP
+pfHighlight *
+\f3\%pfGetGSetHlight\fP(const\ pfGeoSet*\ gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetDrawBin\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+short\ bin);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetDrawBin\fP(const\ pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetDrawOrder\fP(pfGeoSet\ *\ gset,
+'in +2
+'ll -2
+unsigned\ int\ order);
+.in
+.ll
+.PD 0
+.TP
+unsigned int
+\f3\%pfGetGSetDrawOrder\fP(const\ pfGeoSet\ *gset)
+.PD 0
+.TP
+void
+\f3\%pfGSetPassFilter\fP(uint\ mask);
+.PD 0
+.TP
+uint
+\f3\%pfGetGSetPassFilter\fP(void);
+.PD 0
+.TP
+void
+\f3\%pfHideGSetStripPrim\fP(const\ pfGeoSet*\ gset,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUnhideGSetStripPrim\fP(const\ pfGeoSet*\ gset,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsGSetStripPrimHidden\fP(const\ pfGeoSet*\ gset,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfQueryGSet\fP(const\ pfGeoSet*\ gset,
+'in +2
+'ll -2
+uint\ which,
+void*\ dst);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMQueryGSet\fP(const\ pfGeoSet*\ gset,
+'in +2
+'ll -2
+uint*\ which,
+void*\ dst);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetBBox\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+pfBox\ *box,
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetBBox\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+pfBox\ *box);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetBBoxFlux\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+pfFlux\ *flux);
+.in
+.ll
+.PD 0
+.TP
+pfFlux*
+\f3\%pfGetGSetBBoxFlux\fP(pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetIsectMask\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.PD 0
+.TP
+uint
+\f3\%pfGetGSetIsectMask\fP(pfGeoSet\ *gset);
+.PD 0
+.TP
+int
+\f3\%pfGSetIsectSegs\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+pfSegSet\ *segSet,
+pfHit\ **hits[]);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetPassList\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+pfPassList\ *passList);
+.in
+.ll
+.PD 0
+.TP
+pfPassList *
+\f3\%pfGetGSetPassList\fP(pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetUpdateCteRefs\fP(pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetCalcTexBBox\fP(pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfGSetTexBBox_i\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+uint\ centerS,
+uint\ centerT,
+uint\ halfwidth,
+uint\ halfheight);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetTexBBox_f\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+float\ minS,
+float\ maxS,
+float\ minT,
+float\ maxT);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetTexBBox_i\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+uint*\ centerS,
+uint*\ centerT,
+uint*\ halfwidth,
+uint*\ halfheight);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetGSetTexBBox_f\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+float*\ minS,
+float*\ maxS,
+float*\ minT,
+float*\ maxT);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetCteAttr\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ which,
+void*\ val);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetGSetCteAttr\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetAppearance\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+islAppearance\ *appearance);
+.in
+.ll
+.PD 0
+.TP
+islAppearance*
+\f3\%pfGetGSetAppearance\fP(const\ pfGeoSet*\ gset);
+.PD 0
+.TP
+int
+\f3\%pfGSetIsShaded\fP(pfGeoSet\ *gset);
+.PD 0
+.TP
+void
+\f3\%pfQuickCopyGSet\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+pfGeoSet\ *src);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetQuickAttr\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ _attr,
+void*\ _alist,
+unsigned\ short*\ _ilist);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetQuickMultiAttr\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ _attr,
+int\ _index,
+void*\ _alist,
+unsigned\ short*\ _ilist);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetQuickPrimLengths\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ *_lengths);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfQuickResetGSet\fP(pfGeoSet\ *gset,
+'in +2
+'ll -2
+int\ extRefOnly);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGSetOptimize\fP(int\ _state);
+.PD 0
+.TP
+int
+\f3\%pfGetGSetOptimize\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfFluxedGSetInit\fP(pfFluxMemory\ *fmem);
+
+.PD
+.PP
+Since the class
+\f3\%pfGeoSet\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfGeoSetCB\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfGetGLHandle\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfGeoSetCB\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH PARAMETERS
+.TP \w'gsetcb\ \ 'u
+\f2gsetcb\fP
+identifies a pfGeoSet.
+.SH DESCRIPTION
+
+A pfGetSetCB is a subclass of pfGeoSet. It provides a back door for complete
+application control over the drawing operation of some geometry.
+A pfGetSetCB never draws its internal geometry. It doesn't even have to have
+any attributes specified. Instead, the application has to specify a callback
+frunction for drawing the pfGetSetCB. Performer calls this callback function
+When this pfGetSetCB has to be drawn.
+
+\f3\%pfNewGSetCB\fP creates and returns a handle to a pfGeoSetCB.  \f2arena\fP
+specifies a malloc arena out of which the pfGeoSetCB is allocated or
+\f3\%NULL\fP for allocation off the process heap.  pfGeoSetCBs can be
+deleted with \f3\%pfDelete\fP.
+
+pfGSetCBDrawCB sets the draw callback and user
+data for a pfGetSetCB. The provided callback function is called when this
+pfGeoSetCB is drawn.
+
+pfGetGSetCBDrawCB and
+pfGetGSetCBDrawCBData return the
+contents of the current draw callback and callback-data on a pfGeoSetCB.
+
+
+.SS Code examples
+
+The following code sample creates a pfGeoSetCB, sets a static bounding box,
+adds a transparent pfGeoState, and adds the pfGeoSetCB to a pfGeode.
+The draw callback \f2drawCB\fP will be called when Performer draws the
+transparent bin.
+
+.Ex
+.nf
+
+    pfGeode     *geode = pfNewGeode(pfGetSharedArena());
+    pfGeoSetCB  *gsetCB = pfNewGeoSetCB(pfGetSharedArena());
+    pfBox       box;
+    pfGeoState  *gstate = pfNewGeoState(pfGetSharedArena());
+
+    box . min[0] = -SIZE;
+    box . min[1] = -SIZE;
+    box . min[2] = -SIZE;
+    box . max[0] = SIZE;
+    box . max[1] = SIZE;
+    box . max[2] = SIZE;
+
+    /*
+     * Must set a static bounding box on the geoset. This geoset has no
+     * explicit geometry so Performer has no way to compute its bounding
+     * box.
+     */
+
+    pfGSetBBox (gsetCB, &box, PFBOUND_STATIC);
+
+    pfGSetCBDrawCB (gsetCB, drawCB, NULL);
+
+    pfMakeBasicGState(gstate);
+
+    /*
+     * Request high-quality transparency. This geoset will be
+     * drawn in the transparent bin - following all opaque geometry.
+     * In other words, the draw callback will be called after drawing all
+     * opaque geometry.
+     */
+
+    pfGStateMode(gstate, PFSTATE_TRANSPARENCY, PFTR_HIGH_QUALITY);
+
+    pfGSetGState(gsetCB, gstate);
+
+    pfAddGSet(geode, gsetCB);
+
+
+.SH NOTES
+
+
+Performer sorts a pfGeoSetCB - just like any other pfGeoSet - based on its
+pfGeoState. For example, setting the pfGeoState mode using
+ pfGStateMode(gstate, PFSTATE_TRANSPARENCY, PFTR_HIGH_QUALITY);
+the pfGeoSetCB is drawn in the transparent bin, following all opaque geometry.
+
+Performer doesn't know the extent of the geometry that the draw callback
+draws. Therefore, it can not automatically compute the bounding box of a
+pfGeoSetCB. It is the application responsibility to set the pfGeoSetCB
+bounding box using pfGeoSetBound(..., PFBOUND_STATIC).
+
+Performer invokes the draw callback after loading the pfGeoState on this
+pfGeoSetCB into OpenGL. Any state changes that the drawing callback makes must
+be restored to their original state before returning control. The pfGeoSetCB
+is a light-weight callback, hence Performer doesn't call state push/pop around
+the callback.
+
+.SH SEE ALSO
+pfGeoSet,
+pfApplyGState,
+pfColortable,
+pfCopy,
+pfCycleBuffer,
+pfDecal,
+pfDelete,
+pfDisable,
+pfDispList,
+pfEnable,
+pfFlux,
+pfFluxMemory,
+pfGSetDrawMode,
+pfGeoState,
+pfHit,
+pfLPointState,
+pfMalloc,
+pfMaterial,
+pfNewHlight,
+pfObject,
+pfGSetIsectSegs,
+pfShadeModel,
+pfState,
+pfuFillGSetPackedAttrs,
+pfuTravCreatePackedAttrs,
+pfShader,
+pfShaderManager

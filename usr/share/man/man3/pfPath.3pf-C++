@@ -1,0 +1,407 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfPath" "3pf"
+.SH NAME
+.upperok
+.B pfPath,
+.B pfCullPath
+\- 
+Create, modify, and maintain a node path.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType\ *\ \ \ 'u
+#include <Performer/pf/pfTraverser.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfPath::pfPath\fP();
+.nf
+.fi
+.TP
+static pfType *
+\f3\%pfPath::getClassType\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfCullPath\fP(pfPath\ *path,
+'in +2
+'ll -2
+pfNode\ *node,
+int\ mode);
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfPath\fP is
+derived from the parent class \f3\%pfList\fP,
+so each of these member functions of
+class \f3\%pfList\fP
+are also directly usable with objects
+of class \f3\%pfPath\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfList\fP.
+
+.PD 0
+.TP \w'const\ void\ **\ \ \ 'u
+void
+\f3\%pfList::add\fP(void*\ elt);
+.PD 0
+.TP
+void
+\f3\%pfList::combine\fP(const\ pfList\ *a,
+'in +2
+'ll -2
+const\ pfList\ *b);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfList::fastRemove\fP(void*\ elt);
+.PD 0
+.TP
+void
+\f3\%pfList::fastRemoveIndex\fP(int\ index);
+.PD 0
+.TP
+void *
+\f3\%pfList::get\fP(int\ index);
+.PD 0
+.TP
+const void **
+\f3\%pfList::getArray\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfList::getArrayLen\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfList::getEltSize\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfList::getNum\fP(void);
+.PD 0
+.TP
+void
+\f3\%pfList::insert\fP(int\ index,
+'in +2
+'ll -2
+void*\ elt);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfList::move\fP(int\ index,
+'in +2
+'ll -2
+void\ *elt);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfList::setArrayLen\fP(int\ len);
+.PD 0
+.TP
+void
+\f3\%pfList::setNum\fP(int\ num);
+.PD 0
+.TP
+int
+\f3\%pfList::remove\fP(void*\ elt);
+.PD 0
+.TP
+void
+\f3\%pfList::removeIndex\fP(int\ index);
+.PD 0
+.TP
+int
+\f3\%pfList::replace\fP(void*\ old,
+'in +2
+'ll -2
+void*\ new);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfList::reset\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfList::search\fP(void*\ elt);
+.PD 0
+.TP
+void
+\f3\%pfList::set\fP(int\ index,
+'in +2
+'ll -2
+void\ *elt);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfList\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfPath\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfPath\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+A pfPath is a dynamically-sized array of pointers.  A pfPath consisting
+of pfNode pointers can define a specific path or chain of nodes through
+a scene graph.
+
+\f3\%new pfPath\fP creates and returns a handle to a pfPath.
+pfPaths are usually allocated from shared memory.  The path element
+size is sizeof(void*) and the initial number of elements in the path
+is 4.  pfPaths can be deleted using \f3\%pfDelete\fP.
+
+\f3\%pfPath::getClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfPath\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfPath::getClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking the
+virtual function \f3\%getType\fP on any instance of class
+\f3\%pfPath\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use  the member
+function \f3\%isOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+\f3\%pfCullPath\fP traverses and culls the chain of nodes specified in
+\f2path\fP, beginning at \f2root\fP.  If \f2path\fP is NULL, then \f2root\fP
+will be traversed in-order.  If \f2root\fP is NULL, then the exact
+chain of nodes specified in \f2path\fP will be traversed.  If neither
+\f2root\fP nor \f2path\fP is NULL, then the paths traversed will be all
+paths emanating from \f2root\fP which reach the first node in \f2path\fP
+and then continue down the nodes specified in \f2path\fP.
+
+\f2mode\fP is a bitmask indicating which type of "switching" nodes (pfLOD,
+pfSequence, pfSwitch) to evaluate and may be either:
+.RS
+.TP 5
+\f3\%PFPATH_IGNORE_SWITCHES\fP
+Do not evaluate any switches in the node path.
+.RE
+
+or else it is the bitwise OR of the following:
+.RS
+.TP 5
+\f3\%PFPATH_EVAL_LOD\fP
+Evaluate any pfLOD nodes in the node path.
+.TP
+\f3\%PFPATH_EVAL_SEQUENCE\fP
+Evaluate any pfSequence nodes in the node path.
+.TP
+\f3\%PFPATH_EVAL_SWITCH\fP
+Evaluate any pfSwitch nodes in the node path.
+.RE
+
+When an enabled switch node is encountered, traversal will terminate
+if the next node in the path is not one selected by the switch. As
+a convenience, \f3\%PFPATH_EVAL_SWITCHES\fP is defined to enable all three
+of these switchs (\f3\%PFPATH_EVAL_LOD\fP, \f3\%PFPATH_EVAL_SWITCH\fP, and
+\f3\%PFPATH_EVAL_SEQUENCE\fP).
+
+Example 1: Path culling
+.Ex
+.nf
+
+	  scene
+	 / \\   \\
+	/  scs0 group0
+        \\   /     \\
+        switch0    geode2
+        /  \\
+       /    \\
+    geode0 geode1
+.Ee
+.fi
+.na
+
+
+.Ex
+.nf
+
+path = new pfPath;
+
+path->add(switch0);
+path->add(geode1);
+ :
+/*
+ * In cull callback.  This will cull the following paths:
+ *
+ *      scene -> switch0 -> geode1
+ *      scene -> scs0 -> switch0 -> geode1
+ *
+ * Note that both path traversals will terminate at switch0
+ * if the pfSwitch's switch value is not 1.
+*/
+pfCullPath(path, scene, PFPATH_EVAL_SWITCHES);
+.Ee
+.fi
+.na
+
+
+\f3\%pfCullPath\fP should only be called in the cull callback function
+set by \f3\%pfChannel::setTravFunc\fP.  The pfChannel passed to the cull callback
+will be used to traverse the path, that is its LOD attributes will
+affect the pfLODs traversed and nodes will be culled to its viewing
+frustum.
+.SH SEE ALSO
+pfChannel,
+pfCull,
+pfList

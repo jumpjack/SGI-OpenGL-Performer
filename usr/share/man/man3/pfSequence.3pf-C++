@@ -1,0 +1,595 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfSequence" "3pf"
+.SH NAME
+.upperok
+.B pfSequence
+\- 
+Control animation sequence nodes.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType\ *\ \ \ 'u
+#include <Performer/pf/pfSequence.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfSequence::pfSequence\fP();
+.nf
+.fi
+.TP
+static pfType *
+\f3\%pfSequence::getClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfSequence::setTime\fP(int\ frame,
+'in +2
+'ll -2
+double\ time);
+.in
+.ll
+.nf
+.fi
+.TP
+double
+\f3\%pfSequence::getTime\fP(int\ frame);
+.nf
+.fi
+.TP
+void
+\f3\%pfSequence::setInterval\fP(int\ mode,
+'in +2
+'ll -2
+int\ begin,
+int\ end);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSequence::getInterval\fP(int\ *mode,
+'in +2
+'ll -2
+int\ *begin,
+int\ *end);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSequence::setDuration\fP(float\ speed,
+'in +2
+'ll -2
+int\ nReps);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSequence::getDuration\fP(float\ *speed,
+'in +2
+'ll -2
+int\ *nReps);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSequence::setMode\fP(int\ mode);
+.nf
+.fi
+.TP
+int
+\f3\%pfSequence::getMode\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfSequence::getFrame\fP(int\ *repeat);
+.nf
+.fi
+.TP
+void
+\f3\%pfSequence::setEvaluation\fP(int\ state);
+.nf
+.fi
+.TP
+int
+\f3\%pfSequence::getEvaluation\fP(void);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfSequence\fP is
+derived from the parent class \f3\%pfGroup\fP,
+so each of these member functions of
+class \f3\%pfGroup\fP
+are also directly usable with objects
+of class \f3\%pfSequence\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfGroup\fP.
+
+.PD 0
+.TP \w'pfNode\ *\ \ \ 'u
+int
+\f3\%pfGroup::addChild\fP(pfNode\ *child);
+.PD 0
+.TP
+int
+\f3\%pfGroup::insertChild\fP(int\ index,
+'in +2
+'ll -2
+pfNode\ *child);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGroup::replaceChild\fP(pfNode\ *old,
+'in +2
+'ll -2
+pfNode\ *new);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGroup::removeChild\fP(pfNode*\ child);
+.PD 0
+.TP
+int
+\f3\%pfGroup::searchChild\fP(pfNode*\ child);
+.PD 0
+.TP
+pfNode *
+\f3\%pfGroup::getChild\fP(int\ index);
+.PD 0
+.TP
+int
+\f3\%pfGroup::getNumChildren\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfGroup::bufferAddChild\fP(pfNode\ *child);
+.PD 0
+.TP
+int
+\f3\%pfGroup::bufferRemoveChild\fP(pfNode\ *child);
+
+.PD
+.PP
+Since the class
+\f3\%pfGroup\fP is itself derived from
+the parent class \f3\%pfNode\fP, objects
+of class \f3\%pfSequence\fP can also be used
+with these functions designed for
+objects of class \f3\%pfNode\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfGroup *
+\f3\%pfNode::getParent\fP(int\ i);
+.PD 0
+.TP
+int
+\f3\%pfNode::getNumParents\fP(void);
+.PD 0
+.TP
+void
+\f3\%pfNode::setBound\fP(pfSphere\ *bsph,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::getBound\fP(pfSphere\ *bsph);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::clone\fP(int\ mode);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::bufferClone\fP(int\ mode,
+'in +2
+'ll -2
+pfBuffer\ *buf);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::flatten\fP(int\ mode);
+.PD 0
+.TP
+int
+\f3\%pfNode::setName\fP(const\ char\ *name);
+.PD 0
+.TP
+const char *
+\f3\%pfNode::getName\fP(void);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::find\fP(const\ char\ *pathName,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::lookup\fP(const\ char\ *name,
+'in +2
+'ll -2
+pfType*\ type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::isect\fP(pfSegSet\ *segSet,
+'in +2
+'ll -2
+pfHit\ **hits[]);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravMask\fP(int\ which,
+'in +2
+'ll -2
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.PD 0
+.TP
+uint
+\f3\%pfNode::getTravMask\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravFuncs\fP(int\ which,
+'in +2
+'ll -2
+pfNodeTravFuncType\ pre,
+pfNodeTravFuncType\ post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::getTravFuncs\fP(int\ which,
+'in +2
+'ll -2
+pfNodeTravFuncType\ *pre,
+pfNodeTravFuncType\ *post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravData\fP(int\ which,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfNode::getTravData\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravMode\fP(int\ which,
+'in +2
+'ll -2
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::getTravMode\fP(int\ which,
+'in +2
+'ll -2
+int\ mode)\ const;
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfNode\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfSequence\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfSequence\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+A pfSequence is a pfGroup that sequences through a range of its
+children, drawing each child for a certain length of time.  Its
+primary use is for animations, where a \f2sequence\fP of objects or
+geometry (children) represent a desired visual event.
+\f3\%new pfSequence\fP creates and returns a handle to a pfSequence.  Like other
+pfNodes, pfSequences are always allocated from shared memory
+and cannot be created statically, on the stack or in arrays.
+pfSequences should be deleted using \f3\%pfDelete\fP rather than the
+delete operator.
+
+\f3\%pfSequence::getClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfSequence\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfSequence::getClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking the
+virtual function \f3\%getType\fP on any instance of class
+\f3\%pfSequence\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use  the member
+function \f3\%isOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+Children are added to a pfSequence using normal pfGroup API
+(\f3\%pfGroup::addChild\fP).  The length of time that a child is drawn is
+specified by \f3\%pfSequence::setTime\fP.  \f2frame\fP is the index of a child that
+should be drawn for \f2time\fP seconds.  If \f2frame\fP < 0, then all
+children will be displayed for \f2time\fP seconds.  If \f2time\fP = 0.0 or
+time is not specified for a particular child, then it will not be drawn
+at all.  If \f2time\fP < 0.0 the sequence will pause at child \f2frame\fP
+and draw it repeatedly until the sequence is resumed or stopped (see
+\f3\%pfSequence::setMode\fP below).  \f3\%pfSequence::getTime\fP returns the time for frame
+\f2frame\fP.
+
+\f3\%pfSequence::setInterval\fP specifies the
+interval or range of frames (children) to sequence.  \f2begin\fP and
+\f2end\fP specify the beginning and ending indexes of the
+pfSequence respectively.  Indexes are inclusive and should be in
+the range 0, numChildren - 1.  An index < 0 is equivalent to
+numChildren - 1 for convenience.  \f2end\fP may be less than \f2begin\fP
+for reverse sequences.  The default sequence interval is 0,
+numChildren - 1.
+
+\f2mode\fP specifies how \f2seq\fP is sequenced over the range from
+\f2begin\fP to \f2end\fP if it is a repeating sequence.
+.RS
+.TP 5
+\f3\%PFSEQ_CYCLE\fP
+\f2seq\fP will go from \f2begin\fP to \f2end\fP then restart at \f2begin\fP.
+.TP
+\f3\%PFSEQ_SWING\fP
+\f2seq\fP will go back and forth from \f2begin\fP to \f2end\fP.  The endpoint
+frames are drawn only once when the swing changes directions.
+.RE
+
+The default \f2mode\fP is \f3\%PFSEQ_CYCLE\fP.  \f3\%pfSequence::getInterval\fP copies
+the interval parameters into \f2mode\fP, \f2begin\fP, and \f2end\fP.
+
+\f3\%pfSequence::setDuration\fP controls the duration of an sequence.  \f2speed\fP
+divides the time that each sequence frame is displayed.  Values < 1.0
+slow down the sequence while values > 1.0 speed up the sequence.
+The default \f2speed\fP is 1.0.  \f2nReps\fP is the number of times \f2seq\fP
+repeats before stopping.  If \f2nReps\fP is < 0, \f2seq\fP will sequence
+indefinitely and if == 0 the sequence is disabled.  If \f2nReps\fP is > 1,
+\f2seq\fP will sequence for \f2nReps\fP cycles or swings depending on the
+sequencing mode set by \f3\%pfSequence::setInterval\fP.
+
+The number of repetitions for both \f3\%PFSEQ_CYCLE\fP and \f3\%PFSEQ_SWING\fP
+is increased by 1 every time an endpoint of the sequence is reached.
+Therefore \f3\%PFSEQ_CYCLE\fP begins to repeat itself after 1 repetition
+while \f3\%PFSEQ_SWING\fP repeats itself after 2 repetitions.  Note that for
+1 repetition, both modes are equivalent.
+
+The default value for \f2nReps\fP is 1.  \f3\%pfSequence::getDuration\fP copies the
+duration parameters into \f2speed\fP and \f2nReps\fP.
+
+\f3\%pfSequence::setMode\fP controls the run-time execution of the pfSequence.  \f2mode\fP
+is a symbolic token:
+.RS
+.TP 5
+\f3\%PFSEQ_START\fP
+Restarts the sequence from its beginning.  Once started, a sequence may
+be stopped, paused, or started again in which case it is restarted from
+its beginning.
+.TP
+\f3\%PFSEQ_STOP\fP
+Stops the sequence.  After an sequence is stopped, it is reset so that
+further executions of the sequence begin from the starting index.
+.TP
+\f3\%PFSEQ_PAUSE\fP
+Pauses the sequence without resetting it.  When paused, the current
+child will be drawn until the sequence is either stopped or resumed.
+.TP
+\f3\%PFSEQ_RESUME\fP
+Resumes a paused sequence.
+.RE
+
+Sequences are evaluated once per frame by \f3\%pfAppFrame\fP.
+The time used in the evaluation is that set by \f3\%pfFrameTimeStamp\fP.
+This time is automatically set by \f3\%pfFrame\fP but it may be overridden by the
+application to account for varying latency due to non-constant
+frame rates.
+
+By default, all sequences belong to a global Performer list of sequences. All
+members of this list are considered for evaluation by \f3\%pfAppFrame\fP. Only the
+active sequences are actually evaluated but looping through all the sequences
+may be time consuming for scene graphs with many \f3\%pfSequence\fP nodes.
+\f3\%pfSequence::setEvaluation\fP enables adding/removing a
+pfSequence to/from the global Performer list of sequences.
+\f3\%pfSequence::getEvaluation\fP returns TRUE if the
+sequence is in the global list.
+
+\f3\%pfSequence::getMode\fP returns the mode of the pfSequence.  The mode will
+automatically be set to \f3\%PFSEQ_STOP\fP if the sequence completes the
+number of repetitions set by \f3\%pfSequence::setDuration\fP.
+
+\f3\%pfSequence::getFrame\fP returns the index of the child which the pfSequence is
+currently drawing and also copies the number of repetitions it has
+completed into \f2repeat\fP.
+
+
+
+.SH SEE ALSO
+pfAppFrame,
+pfFrame,
+pfFrameTimeStamp,
+pfGroup,
+pfNode,
+pfDelete

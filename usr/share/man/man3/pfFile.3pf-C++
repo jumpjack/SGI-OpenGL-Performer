@@ -1,0 +1,351 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfFile" "3pf"
+.SH NAME
+.upperok
+.B pfFile
+\- 
+Asynchronous real-time file access operations
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType\ *\ \ \ 'u
+#include <Performer/pr/pfFile.h>
+.nf
+.fi
+.TP
+static pfFile*
+\f3\%pfFile::create\fP(char\ *path,
+'in +2
+'ll -2
+mode_t\ mode);
+.in
+.ll
+.nf
+.fi
+.TP
+static pfFile*
+\f3\%pfFile::open\fP(char\ *fname,
+'in +2
+'ll -2
+int\ oflag,
+\ ...);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfFile::close\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfFile::read\fP(char\ *buf,
+'in +2
+'ll -2
+int\ nbyte);
+.in
+.ll
+.nf
+.fi
+.TP
+off_t
+\f3\%pfFile::seek\fP(off_t\ off,
+'in +2
+'ll -2
+int\ whence);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfFile::write\fP(char\ *buf,
+'in +2
+'ll -2
+int\ nbyte);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfFile::getStatus\fP(int\ attr);
+.nf
+.fi
+.TP
+static pfType *
+\f3\%pfFile::getClassType\fP(void);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfFile\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfFile\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+void\ *arena);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfFile\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+The \f3\%pfFile\fP member functions \f3\%create, open, close, read,
+write,\fP and \f3\%seek\fP operate in an
+identical fashion and take similar arguments as the standard UNIX file
+I/O functions: \f3\%creat, open, close, read, write,\fP and \f3\%lseek\fP.  The
+difference is that they return immediately without blocking while the
+physical file-system access operation completes and also that instead
+of an integer file descriptor, a pfFile handle is used.  OpenGL Performer
+supports a maximum of \f3\%PFRTF_MAXREQ\fP pending file I/O requests.
+
+When called, \f3\%pfFile::open\fP and
+\f3\%pfFile::create\fP create a new process
+using the \f3\%sproc\fP mechanism that manages the file operations
+asynchronously with the calling process.  If the calling process has
+super-user privileges, the new process will assign itself to processor
+0, and lower its priority.  The spawned process will exit when either
+its pfFile is closed via \f3\%pfFile::close\fP or when
+its parent process
+(that which called the member function \f3\%pfFile::open\fP or
+\f3\%pfFile::create\fP) exits.  The pfFile structure is created on the
+process heap.
+
+\f3\%pfFile::close\fP closes the open file and terminates the I/O process
+created by \f3\%pfFile::open\fP or \f3\%pfFile::close\fP.  \f3\%close\fP does not
+free \f2file\fP - use \f3\%pfDelete\fP for that purpose.
+
+\f3\%pfFile::getClassType\fP
+returns the \f3\%pfType\fP* for the class
+\f3\%pfFile\fP.  The \f3\%pfType\fP* returned by \f3\%pfGetFileClassType\fP
+is the same as the \f3\%pfType\fP* returned by invoking
+the member function \f3\%getType\fP
+on any instance of class \f3\%pfFile\fP.  Because
+OpenGL Performer allows subclassing of built-in types, when
+decisions are made based on the type of an object, it is
+usually better to use the member function \f3\%isOfType\fP
+to test if an object is
+of a type derived from a Performer type rather than to
+test for strict equality of the \f3\%pfType\fP*'s.
+
+\f3\%pfFile::getStatus\fP returns the status of \f2file\fP corresponding to
+\f3\%attr\fP which may be one of:
+.RS
+.TP 20
+\f3\%PFRTF_STATUS\fP
+Return 0 if last action complete and no other actions pending.
+1 if action in progress, and -1 if last action failed.
+.TP
+\f3\%PFRTF_CMD\fP
+Return the current (or last) file I/O action, one of the following:
+.RS
+\f3\%PFRTF_NOACTION\fP
+.br
+\f3\%PFRTF_CREATE\fP
+.br
+\f3\%PFRTF_OPEN\fP
+.br
+\f3\%PFRTF_READ\fP
+.br
+\f3\%PFRTF_WRITE\fP
+.br
+\f3\%PFRTF_SEEK\fP
+.br
+\f3\%PFRTF_CLOSE\fP
+.br
+\f3\%PFRTF_PENDING\fP
+.RE
+.TP
+\f3\%PFRTF_BYTES\fP
+Return the number of bytes from the last read or write action.
+.TP
+\f3\%PFRTF_OFFSET\fP
+Return the offset from the last seek action.
+.TP
+\f3\%PFRTF_PID\fP
+Return the process id of the I/O process associated with \f2file\fP.
+.RE
+.SH NOTES
+
+
+OpenGL Performer for Linux does not currently support Direct File I/O.
+
+The need for the pfFile facility has been largely superseded by the
+IRIX 5 asynchronous I/O facility.  These capabilities are accessible
+through \f3\%aio_cancel\fP, \f3\%aio_error\fP, \f3\%aio_init\fP, \f3\%aio_read\fP,
+\f3\%aio_return\fP, \f3\%aio_suspend\fP, and \f3\%aio_write\fP.  Users are
+encouraged to use the aio functions for performing asynchronous file
+operations in programs now in development.
+
+The calling process should always call
+\f3\%pfFile::close\fP to close a file before exiting.
+If the calling program exits without doing so, the file will not be
+closed.  Such files can be challenging to remove from the file system.
+.SH SEE ALSO
+access,
+aio_cancel,
+aio_error,
+aio_init,
+aio_read,
+aio_return,
+aio_suspend,
+aio_write,
+close,
+creat,
+fcntl,
+lseek,
+open,
+read,
+write

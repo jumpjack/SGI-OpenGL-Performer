@@ -1,0 +1,377 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfvDispView" "3pf"
+.SH NAME
+.upperok
+.B pfvDispView
+\- 
+Configure one or more views through an XML file or API calls. .
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfvDispChan*\ \ \ 'u
+#include <Performer/pfv/pfvDisplay.h>
+.nf
+.fi
+.TP
+virtual int
+\f3\%pfvDispView::config\fP();
+.nf
+.fi
+.TP
+virtual int
+\f3\%pfvDispView::setXmlField\fP(pfvXmlNode*\ xml);
+.nf
+.fi
+.TP
+int
+\f3\%pfvDispView::getNumChans\fP();
+.nf
+.fi
+.TP
+pfvDispChan*
+\f3\%pfvDispView::getChan\fP(int\ i);
+.nf
+.fi
+.TP
+pfvDispChan*
+\f3\%pfvDispView::findChan\fP(char*\ _name);
+.nf
+.fi
+.TP
+virtual int
+\f3\%pfvDispView::addChan\fP(pfvDispChan*\ chan);
+.nf
+.fi
+.TP
+uint64_t
+\f3\%pfvDispView::getChanMask\fP();
+.nf
+.fi
+.TP
+pfChannel*
+\f3\%pfvDispView::getMasterChan\fP();
+.nf
+.fi
+.TP
+virtual int
+\f3\%pfvDispView::setMasterChan\fP(pfvDispChan*\ chan);
+.nf
+.fi
+.TP
+virtual int
+\f3\%pfvDispView::setMasterChan\fP(pfChannel*\ chan);
+.nf
+.fi
+.TP
+virtual uint
+\f3\%pfvDispView::setChanShare\fP(uint\ mask);
+.nf
+.fi
+.TP
+uint
+\f3\%pfvDispView::getChanShare\fP();
+.nf
+.fi
+.TP
+virtual int
+\f3\%pfvDispView::setScene\fP(pfScene*\ _scene);
+.nf
+.fi
+.TP
+pfScene*
+\f3\%pfvDispView::getScene\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfvDispView::setEye\fP(\ pfVec3&\ xyz,
+'in +2
+'ll -2
+pfVec3&\ hpr\ );
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfvDispView::getEye\fP(\ pfVec3&xyz,
+'in +2
+'ll -2
+pfVec3&hpr\ );
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfvDispView\fP is
+derived from the parent class \f3\%pfvObject\fP,
+so each of these member functions of
+class \f3\%pfvObject\fP
+are also directly usable with objects
+of class \f3\%pfvDispView\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfvObject\fP.
+
+.PD 0
+.TP \w'virtual\ int\ \ \ 'u
+virtual int
+\f3\%pfvObject::parseXml\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+virtual int
+\f3\%pfvObject::setXmlField\fP(pfvXmlNode*xml);
+.PD 0
+.TP
+char*
+\f3\%pfvObject::getName\fP();
+.PD 0
+.TP
+void
+\f3\%pfvObject::setName\fP(char*_name);
+
+.PD
+.PP
+Since the class
+\f3\%pfvObject\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfvDispView\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfvDispView\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+The pfvDispView class is used to group one or more channels together
+in applications based on the pfvDisplayMngr class. Channels belonging to
+the same view are intended to always display the same scene from a common
+view point. Channels may belong to multiple pipewindows on multiple pipes,
+and each channel may have its own view offset values.
+Note that multiple views can be created and managed within a single
+application.
+
+\f3\%pfvDispView::config\fP will set up master-slave relationship between its
+channels (see man page for pfChannel::attach and pfChannel::setShare).
+Note that \f3\%pfvDispView::config\fP is automatically called from within
+pfvDisplayMngr::config and should not usually be called by application code.
+
+\f3\%pfvDispView::setXmlField\fP will look at the name of the xml node passed as
+an argument, and will configure the corresponding attribute of the pfvDispView
+object based on the contents of the pfvXmlNode.
+Currently, only the <chan> tag will be recognized by \f3\%pfvDispView::setXmlField\fP. <chan> tags may be passed on to \f3\%pfvDispView::setXmlField\fP in order to assign an existing pfvDispChan to
+this pfvDispView. Each <chan> tag must be in the following format:
+.Ex
+.nf
+
+<chan chan="channel_name"></chan>
+.Ee
+.fi
+.na
+
+where 'channel_name" is the name assigned to a previously created pfvDispChan
+object which will be assigned to this view.
+
+\f3\%pfvDispView::getNumChans\fP returns the number of pfvDispChannels currently
+assigned to view.
+
+\f3\%pfvDispView::getChan\fP returns a handle to the ith channel in view's
+chan-list if i is a valid index, NULL otherwise.
+
+\f3\%pfvDispView::findChan\fP returns a handle to the first channel in view's
+chan-list whose name matches _name. If no channel in view's chan-list matches,
+NULL is returned.
+
+\f3\%pfvDispView::addChan\fP adds channel chan to view's chan-list. If channel
+is already in view's chan-list, it will not be added again. Method returns
+1 if channel was added to view's list, 0 otherwise.
+
+\f3\%pfvDispView::getChanMask\fP returns a uint64_t bitmask indicating which
+channels are part of this view. Each bit in returned value represents a pfvDisplayChan. The ith channel in Display Manager's global chan-list will
+correspond to bit with value (1<<chanindex).
+
+\f3\%pfvDispView::getMasterChan\fP returns the pfChannel handle associated with
+the master pfvDispChannel of a view.
+
+\f3\%pfvDispView::setMasterChan(pfvDispChan* chan)\fP is used to specify which
+of the channels belonging to a view will act as master. By default, the first
+channel in view's chan-list will be the master channel. chan must be one of
+the channels already associated to view.
+Method returns 1 if chan was found in view's chan-list, 0 otherwise.
+
+\f3\%pfvDispView::setMasterChan(pfChannel* chan)\fP allows the master channel
+for a view to be specified by passing a handle to a pfChannel object. The
+provided pointer must point to a pfChannel associated with one of the
+pfvDispChans already associated to view.
+Method returns 1 if chan argument was valid, 0 otherwise.
+
+The mask argument to \f3\%pfvDispView::setChanShare\fP specifies which attributes
+are shared by the channels belonging to view. See man page for pfChannel::setShare.
+
+\f3\%pfvDispView::getChanShare\fP returns the share mask of the channel group
+associated with this view. See man page for pfChannel::getShare.
+
+\f3\%pfvDispView::setScene\fP set the pfScene that all channels in view will
+cull and draw. See man page for pfChannel::setScene.
+
+\f3\%pfvDispView::getScene\fP returns the scene currently associated with all
+channels in view's chan-list.
+
+\f3\%pfvDispView::setEye\fP sets the viewing position and orientation for view.
+See man page for pfChannel::setView.
+
+\f3\%pfvDispView::getEye\fP may be used to retreive the current viewing position
+and orientation for channels in view. See man page for pfChannel::getView.
+
+
+.SH NOTES
+
+
+
+.SH SEE ALSO
+pfvXml,
+pfvDisplayMngr,
+pfvViewer,
+pfvDispChan,
+pfvView,
+pfChannel

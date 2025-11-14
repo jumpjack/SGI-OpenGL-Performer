@@ -1,0 +1,709 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfShaderProgram" "3pf"
+.SH NAME
+.upperok
+.B pfNewSProg,
+.B pfGetSProgClassType,
+.B pfSProgAddShader,
+.B pfGetSProgNumShaders,
+.B pfGetSProgShader,
+.B pfSProgRemoveShader,
+.B pfSProgReplaceShader,
+.B pfSProgReplaceShaderIndex,
+.B pfApplySProg,
+.B pfValidateSProg,
+.B pfHandleSProg,
+.B pfFindUniformSProg,
+.B pfSProgAddUniform,
+.B pfUniformSProg,
+.B pfUniformDataSizeSProg,
+.B pfGetSProgNumUniforms,
+.B pfGetSProgUniformData,
+.B pfGetSProgUniformName,
+.B pfGetSProgUniformVals,
+.B pfGetSProgUniformType,
+.B pfGetSProgUniformClampMode,
+.B pfSProgUniformClampMode,
+.B pfGetSProgUniformMin,
+.B pfGetSProgUniformMax,
+.B pfSProgUniformMin,
+.B pfSProgUniformMax,
+.B pfGetSProgUniformNormalizedFlag,
+.B pfSProgUniformNormalizedFlag,
+.B pfGetSProgUniTypeSize
+\- 
+Class for specifying GLSL shader programs
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfShaderProgram*\ \ \ 'u
+#include <Performer/pr.h>
+.nf
+.fi
+.TP
+pfShaderProgram*
+\f3\%pfNewSProg\fP(void\ *arena);
+.nf
+.fi
+.TP
+pfType*
+\f3\%pfGetSProgClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfSProgAddShader\fP(pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+pfShaderObject\ *shader);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetSProgNumShaders\fP(pfShaderProgram*\ _sprog);
+.nf
+.fi
+.TP
+pfShaderObject*
+\f3\%pfGetSProgShader\fP(pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSProgRemoveShader\fP(pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+pfShaderObject\ *shader);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSProgReplaceShader\fP(pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+pfShaderObject\ *_old,
+pfShaderObject\ *_new);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSProgReplaceShaderIndex\fP(pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+int\ i,
+pfShaderObject\ *replacement);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfApplySProg\fP(pfShaderProgram*\ _sprog);
+.nf
+.fi
+.TP
+GLboolean
+\f3\%pfValidateSProg\fP(pfShaderProgram*\ _sprog);
+.nf
+.fi
+.TP
+GLhandleARB
+\f3\%pfHandleSProg\fP(const\ pfShaderProgram*\ _sprog);
+.nf
+.fi
+.TP
+GLint
+\f3\%pfFindUniformSProg\fP(pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+const\ GLcharARB\ *name);
+.in
+.ll
+.nf
+.fi
+.TP
+GLint
+\f3\%pfSProgAddUniform\fP(pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+const\ GLcharARB\ *name,
+unsigned\ int\ uniType,
+int\ size,
+void\ *data);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfUniformSProg\fP(pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+GLint\ whichOne,
+void\ *data);
+.in
+.ll
+.nf
+.fi
+.TP
+GLint
+\f3\%pfUniformDataSizeSProg\fP(const\ pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+GLint\ whichOne);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetSProgNumUniforms\fP(pfShaderProgram*\ _sprog);
+.nf
+.fi
+.TP
+void*
+\f3\%pfGetSProgUniformData\fP(pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+int\ whichOne);
+.in
+.ll
+.nf
+.fi
+.TP
+char*
+\f3\%pfGetSProgUniformName\fP(pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+int\ whichOne);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetSProgUniformVals\fP(pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+int\ whichOne);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetSProgUniformType\fP(pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+int\ whichOne);
+.in
+.ll
+.nf
+.fi
+.TP
+char
+\f3\%pfGetSProgUniformClampMode\fP(const\ pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+int\ whichOne);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSProgUniformClampMode\fP(pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+int\ whichOne,
+char\ clampMode);
+.in
+.ll
+.nf
+.fi
+.TP
+void*
+\f3\%pfGetSProgUniformMin\fP(const\ pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+int\ whichOne);
+.in
+.ll
+.nf
+.fi
+.TP
+void*
+\f3\%pfGetSProgUniformMax\fP(const\ pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+int\ whichOne);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSProgUniformMin\fP(pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+int\ whichOne,
+void\ *data);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSProgUniformMax\fP(pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+int\ whichOne,
+void\ *data);
+.in
+.ll
+.nf
+.fi
+.TP
+char
+\f3\%pfGetSProgUniformNormalizedFlag\fP(const\ pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+int\ whichOne);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSProgUniformNormalizedFlag\fP(pfShaderProgram*\ _sprog,
+'in +2
+'ll -2
+int\ whichOne,
+char\ onOrOff);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetSProgUniTypeSize\fP(int\ uniType);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfShaderProgram\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfShaderProgram\fP.
+Casting an object of class \f3\%pfShaderProgram\fP
+to an object of class \f3\%pfObject\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfGetGLHandle\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfShaderProgram\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH DESCRIPTION
+
+The \f3\%pfShaderProgram\fP class encapsulates the functionality associated
+with OpenGL's shader programs.
+.br
+
+A \f3\%pfShaderProgram\fP is a comprised of a collection of \f3\%pfShaderObjects\fP
+and an collection of uniform variables which are an opaque type and can
+only be accessed via an index from the \f3\%pfShaderProgram\fP interface.
+
+\f3\%pfNewShaderObject\fP creates and returns a handle to a pfShaderProgram.  \f2arena\fP
+specifies a malloc arena out of which the pfShaderProgram is allocated or
+\f3\%NULL\fP for allocation off the process heap.  pfShaderPrograms can be deleted
+with \f3\%pfDelete\fP.
+
+\f3\%pfGetShaderObjectClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfShaderProgram\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfGetShaderObjectClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking \f3\%pfGetType\fP on any instance of class
+\f3\%pfShaderProgram\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use \f3\%pfIsOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+.br
+
+In order to use a \f3\%pfShaderProgram\fP as a piece of state one must specify
+A
+it as an attribute for a \f3\%pfGeoState\fP and enable that mode:
+
+.Ex
+.nf
+
+pfGeoState *gState = pfNewGState(arena);
+pfShaderProgram *sProg = pfNewSProg(arena);
+
+pfGStateMode(gState, PFSTATE_ENSHADPROG, PF_ON);
+pfGStateAttr(gState, PFSTATE_SHADPROG, sProg);
+.Ee
+.fi
+.na
+
+
+.br
+
+The first step in creating a valid \f3\%pfShaderProgram\fP involves adding a set
+of \f3\%pfShaderObjects\fP to the shader program. This can be done via
+\f3\%pfSProgAddShader\fP. In addition to
+adding shaders to a given shader program it's also possible to replace
+an existing shader object via
+B
+\f3\%pfSProgReplaceShader\fP. It's also
+possible to delete shaders objects from a given shader program via
+\f3\%pfSProgRemoveShader\fP.
+
+In addition to the methods for adding/deleting/replacing shader objects
+from a shader program it's also possible to query an existing \f3\%pfShaderProgram\fP
+to determine how many shader objects are associated with it via
+\f3\%pfGetSProgNumShaders\fP and one can
+retreive a pointer to the \f3\%i\fP'th shader object via
+\f3\%pfGetSProgShader\fP.
+
+In addition to specifying a set of \f3\%pfShaderObject\fPs for a \f3\%pfShaderProgram\fP
+one may also specify a set of uniform variables for the program. These uniforms
+can then be referenced by index (which aren't necessarily the same as those set
+internally via OpenGL). A uniform variable is comprised of a name (stored as a GLcharARB*),
+a type, a value indicating the number of variables of that type being stored in the uniform,
+a flag indicating if the value is to be clamped to a min and/or max value (or not at all), a
+flag indicating if the value should be normalized (for those types which can be normalized),
+and of course pointers to the current value as well as the min and max values for this uniform
+variable is indeed being clamped.
+
+The type for a uniform variable can be one of the following:
+
+.RS
+.TP 19
+\f3\%PFUNI_FLOAT1\fP
+single \f2GLfloat\fP.
+.TP
+\f3\%PFUNI_FLOAT2\fP
+array of two \f2GLfloat\fPs.
+.TP
+\f3\%PFUNI_FLOAT3\fP
+array of three \f2GLfloat\fPs.
+.TP
+\f3\%PFUNI_FLOAT4\fP
+array of four \f2GLfloat\fPs.
+.TP
+\f3\%PFUNI_INT1\fP
+single \f2GLint\fP.
+.TP
+\f3\%PFUNI_INT2\fP
+array of two \f2GLint\fPs.
+.TP
+\f3\%PFUNI_INT3\fP
+array of three \f2GLint\fPs.
+.TP
+\f3\%PFUNI_INT4\fP
+array of four \f2GLint\fPs.
+.TP
+\f3\%PFUNI_BOOL1\fP
+single \f2GLint\fP specifying boolean value.
+.TP
+\f3\%PFUNI_BOOL2\fP
+array of two \f2GLint\fPs specifying boolean values.
+B
+.TP
+\f3\%PFUNI_BOOL3\fP
+array of three \f2GLint\fPs specifying boolean values.
+.TP
+\f3\%PFUNI_BOOL4\fP
+array of four \f2GLint\fPs specifying boolean values.
+.TP
+\f3\%PFUNI_MAT2\fP
+four \f2GLfloat\fPs specifying 2x2 matrix.
+.TP
+\f3\%PFUNI_MAT3\fP
+nine \f2GLfloat\fPs specifying 3x3 matrix.
+.TP
+\f3\%PFUNI_MAT4\fP
+sixteen \f2GLfloat\fPs specifying 4x4 matrix.
+.TP
+\f3\%PFUNI_SAMP1D\fP
+single \f2GLint\fP specifying which texture unit to look into for this sampler.
+.TP
+\f3\%PFUNI_SAMP2D\fP
+single \f2GLint\fP specifying which texture unit to look into for this sampler.
+.TP
+\f3\%PFUNI_SAMP3D\fP
+single \f2GLint\fP specifying which texture unit to look into for this sampler.
+.TP
+\f3\%PFUNI_SAMPCUBE\fP
+single \f2GLint\fP specifying which texture unit to look into for this sampler.
+.TP
+\f3\%PFUNI_SAMP1DSHADOW\fP
+single \f2GLint\fP specifying which texture unit to look into for this sampler.
+.TP
+\f3\%PFUNI_SAMP2DSHADOW\fP
+single \f2GLint\fP specifying which texture unit to look into for this sampler.
+.RE
+
+In order to add a uniform variable to a \f3\%pfShaderProgram\fP one should use
+\f3\%pfSprogAddUniform\fP. The first parameter
+\f2name\fP specifies the name for the uniform variable. The second parameter
+\f2uniType\fP is one of the types specified above. The third variable \f2size\fP
+indicates how many variables of this type will be found in the fourth and
+final parameter \f2data\fP. Internally OpenGL Performer will make a copy of this
+\f2data\fP if it is not a pointer to a \f3\%pfMemory\fP; if it is then the ref count
+for this piece of memory will get incremented and no copy will be performed.
+
+For example, in order to add a uniform variable called "scaleFactor" which is
+a 4-byte float (size of a GLfloat) set to 0.5 one could do the following:
+
+.Ex
+.nf
+
+int uniformIndex;
+GLfloat scale = 0.5f;
+pfShaderProgram *sProg = pfNewSprog(arena);
+
+uniformIndex = pfSProgAddUniform(sProg, "scaleFactor", PFUNI_FLOAT1, 1, &scale);
+A
+.Ee
+.fi
+.na
+
+
+In addition to specifying the name, type, number of variables of this type and a
+data pointer it's also possible to set a flag to indicate whether or not the value
+should be clamped and if it should be normalized.
+
+A uniform variable can be clamped by using
+\f3\%pfSProgClampMode\fP to any one of
+\f3\%PFUNI_CLAMP_NONE\fP, \f3\%PFUNI_CLAMP_MIN\fP, \f3\%PFUNI_CLAMP_MAX\fP or
+\f3\%PFUNI_CLAMP_ALL\fP. The default value is \f3\%PFUNI_CLAMP_NONE\fP. In order to
+set the value to clamp to one must call
+\f3\%pfSProgUniformMin\fP or
+\f3\%pfSProgUniformMax\fP. For example:
+
+GLfloat minValue = 0.0f;
+GLfloat maxValue = 1.0f;
+
+pfSProgUniformMin(sProg, uniformIndex, &minValue);
+pfSProgUniformMax(sProg, uniformIndex, &maxValue);
+.Ex
+.nf
+
+
+A
+In order to query the min and max values one can use
+\f3\%pfGetSProgUniformMin\fP and
+\f3\%pfGetSProgUniformMax\fP. In order to determine
+if the value is being clamped used one can use
+\f3\%pfGetSProgClampMode\fP and check the
+return value.
+
+For uniform variables of type PFUNI_FLOAT2, PFUNI_FLOAT3 or PFUNI_FLOAT4 it's
+also possible to normalize the values such that they correspond to vectors of
+size 1.0. In order to do this you must use
+\f3\%pfSProgNormalizeFlag\fP and this flag
+may also be queried for a given uniform variable via
+\f3\%pfGetSProgNormalizeFlag\fP. By default
+uniform variables are not normalized. If this flag is set on a uniform variable
+of a type other than one which supports this feature the flag will be ignored and
+a warning will be issued at run time.
+
+You can apply the \f3\%pfShaderProgram\fP using
+\f3\%pfShaderProgramApply\fP, but only in the draw
+process. When this operation is performed OpenGL Performer will
+verify if for any reason the shader program needs to be recompiled and perform
+that operation if required. It is also possible to force compilation to
+occur by calling \f3\%pfSProgLink\fP. This
+method will return 0 if successful, -1 if the associated OpenGL handle is NULL
+or some other occured and a positive integer indicating how many
+\f3\%pfShaderObjects\fP did not compile if the link process failed. In the case
+where one would like to force OpenGL Performer to relink a \f3\%pfShaderProgram\fP
+once call call \f3\%pfSProgForceRelink\fP.
+
+One can verify if a given \f3\%pfShaderProgram\fP is in a state where it
+is ready to be applied by calling
+\f3\%pfSProgValidate\fP which
+will return 1 if the program can be applied given the current state
+or 0 otherwise.
+
+The OpenGL handle associated with a given \f3\%pfShaderProgram\fP can be
+retreived using \f3\%pfGetSProgHandle\fP.
+
+
+.SH SEE ALSO
+pfShaderObject,
+pfGeoState,
+pfObject.

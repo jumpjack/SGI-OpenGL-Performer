@@ -1,0 +1,772 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfvViewer" "3pf"
+.SH NAME
+.upperok
+.B pfvViewer
+\- 
+Set up Multi-World, Multi-View, Modular applications through
+XML file configuration or through API calls.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ const\ char*\ \ \ 'u
+#include <Performer/pfv/pfvViewer.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfvViewer::pfvViewer\fP();
+.nf
+.fi
+.TP
+\ 
+\f3\%pfvViewer::pfvViewer\fP(char\ *filename);
+.nf
+.fi
+.TP
+\ 
+\f3\%pfvViewer::pfvViewer\fP(pfvXmlNode\ *xml);
+.nf
+.fi
+.TP
+int
+\f3\%pfvViewer::parseXml\fP(pfvXmlNode*\ xml);
+.nf
+.fi
+.TP
+static pfvViewer*
+\f3\%pfvViewer::getViewer\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfvViewer::config\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfvViewer::sync\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfvViewer::frame\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfvViewer::run\fP(float\ time=-1.0f);
+.nf
+.fi
+.TP
+pfvWorld*
+\f3\%pfvViewer::createWorld\fP();
+.nf
+.fi
+.TP
+pfvWorld*
+\f3\%pfvViewer::createWorld\fP(pfvXmlNode*\ xml);
+.nf
+.fi
+.TP
+pfvWorld*
+\f3\%pfvViewer::createWorld\fP(char*\ name);
+.nf
+.fi
+.TP
+int
+\f3\%pfvViewer::getNumWorlds\fP();
+.nf
+.fi
+.TP
+pfvWorld*
+\f3\%pfvViewer::getWorld\fP(int\ i=-1);
+.nf
+.fi
+.TP
+pfvWorld*
+\f3\%pfvViewer::findWorld\fP(char*_name);
+.nf
+.fi
+.TP
+int
+\f3\%pfvViewer::addNode\fP(pfNode*node);
+.nf
+.fi
+.TP
+pfvWorld*
+\f3\%pfvViewer::getCurWorld\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfvViewer::getCurWorldIndex\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfvViewer::setCurWorld\fP(pfvWorld*w);
+.nf
+.fi
+.TP
+void
+\f3\%pfvViewer::setCurWorldIndex\fP(int\ i);
+.nf
+.fi
+.TP
+void
+\f3\%pfvViewer::autoPos\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfvViewer::setTargetWorld\fP(pfvWorld*w);
+.nf
+.fi
+.TP
+void
+\f3\%pfvViewer::setTargetWorld\fP(int\ i);
+.nf
+.fi
+.TP
+pfvView*
+\f3\%pfvViewer::getCurView\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfvViewer::getCurViewIndex\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfvViewer::setCurView\fP(pfvView*v);
+.nf
+.fi
+.TP
+void
+\f3\%pfvViewer::setCurViewIndex\fP(int\ i);
+.nf
+.fi
+.TP
+int
+\f3\%pfvViewer::addModule\fP(pfvModule*m,
+'in +2
+'ll -2
+int\ scope=PFV_SCOPE_GLOBAL,
+int\ scopeIndex=-1);
+.in
+.ll
+.nf
+.fi
+.TP
+pfvModule*
+\f3\%pfvViewer::addModule\fP(\ char*className,
+'in +2
+'ll -2
+char*\ dsoName=NULL,
+int\ scope=PFV_SCOPE_AUTO,
+int\ scopeIndex=-1\ );
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfvViewer::getNumModules\fP();
+.nf
+.fi
+.TP
+pfvModule*
+\f3\%pfvViewer::getModule\fP(int\ i);
+.nf
+.fi
+.TP
+pfvModule*
+\f3\%pfvViewer::findModule\fP(char*_name);
+.nf
+.fi
+.TP
+pfvModule*
+\f3\%pfvViewer::findModule\fP(char*name,
+'in +2
+'ll -2
+pfType*classType,
+pfObject*scopeTarget=NULL);
+.in
+.ll
+.nf
+.fi
+.TP
+pfvModule*
+\f3\%pfvViewer::findModule\fP(char*name,
+'in +2
+'ll -2
+pfObject*scopeTarget,
+pfType*classType=NULL);
+.in
+.ll
+.nf
+.fi
+.TP
+static const char*
+\f3\%pfvViewer::getCallbackName\fP(int\ cb);
+.nf
+.fi
+.TP
+static char*
+\f3\%pfvViewer::getCBNames\fP(int\ cbmask);
+.nf
+.fi
+.TP
+int
+\f3\%pfvViewer::dispatchCallback\fP(int\ cb,
+'in +2
+'ll -2
+uint64_t\ viewMask,
+pfvDispChan*chan);
+.in
+.ll
+.nf
+.fi
+.TP
+static int
+\f3\%pfvViewer::getStage\fP();
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfvViewer\fP is
+derived from the parent class \f3\%pfvDisplayMngr\fP,
+so each of these member functions of
+class \f3\%pfvDisplayMngr\fP
+are also directly usable with objects
+of class \f3\%pfvViewer\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfvDisplayMngr\fP.
+
+.PD 0
+.TP \w'virtual\ pfvDispPipe*\ \ \ 'u
+virtual int
+\f3\%pfvDisplayMngr::loadFile\fP(char*\ filename);
+.PD 0
+.TP
+virtual int
+\f3\%pfvDisplayMngr::parseXml\fP(pfvXmlNode*\ xml);
+.PD 0
+.TP
+virtual void
+\f3\%pfvDisplayMngr::preConfig\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfvDisplayMngr::postConfig\fP();
+.PD 0
+.TP
+virtual pfvDispPipe*
+\f3\%pfvDisplayMngr::createPipe\fP(pfvXmlNode*\ xml);
+.PD 0
+.TP
+int
+\f3\%pfvDisplayMngr::getNumPipes\fP();
+.PD 0
+.TP
+pfvDispPipe*
+\f3\%pfvDisplayMngr::getPipe\fP(int\ i);
+.PD 0
+.TP
+pfvDispPipe*
+\f3\%pfvDisplayMngr::findPipe\fP(char*\ _name);
+.PD 0
+.TP
+virtual pfvDispView*
+\f3\%pfvDisplayMngr::createView\fP(pfvXmlNode*\ xml);
+.PD 0
+.TP
+int
+\f3\%pfvDisplayMngr::getNumViews\fP();
+.PD 0
+.TP
+pfvDispView*
+\f3\%pfvDisplayMngr::getView\fP(int\ i);
+.PD 0
+.TP
+pfvDispView*
+\f3\%pfvDisplayMngr::findView\fP(char*\ _name);
+.PD 0
+.TP
+int
+\f3\%pfvDisplayMngr::getNumPWins\fP();
+.PD 0
+.TP
+pfvDispPWin*
+\f3\%pfvDisplayMngr::getPWin\fP(int\ i);
+.PD 0
+.TP
+pfvDispPWin*
+\f3\%pfvDisplayMngr::findPWin\fP(char*\ _name);
+.PD 0
+.TP
+pfvDispPWin*
+\f3\%pfvDisplayMngr::findPWin\fP(pfPipeWindow*\ pw);
+.PD 0
+.TP
+int
+\f3\%pfvDisplayMngr::getNumChans\fP();
+.PD 0
+.TP
+pfvDispChan*
+\f3\%pfvDisplayMngr::getChan\fP(int\ i);
+.PD 0
+.TP
+pfvDispChan*
+\f3\%pfvDisplayMngr::findChan\fP(char*\ _name);
+
+.PD
+.PP
+Since the class
+\f3\%pfvDisplayMngr\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfvViewer\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfvViewer\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+
+The \f3\%pfvViewer\fP class simplifies setting up multi-scene, multi-view,
+modular applications through XML configuration files and through API
+calls. A \f3\%pfvViewer\fP extends the \f3\%pfvDisplayMngr\fP class by providing
+management for multiple scenes (see \f3\%pfvWorld\fP) and by supporting
+modular extensibility through \f3\%pfvModules\fP.
+
+\f3\%new pfvViewer\fP creates and returns a handle to a pfvViewer. Only
+one \f3\%pfvViewer\fP can be created during the course of an application.
+Deletion of \f3\%pfvViewer\fP is not supported.
+
+\f3\%new pfvViewer(char *filename)\fP creates and returns a handle to a
+\f3\%pfvViewer\fP.  Before returning, the XML file named \f2filename\fP is
+parsed and its contents are used to create and configure display
+objects, worlds and modules.
+
+
+\f3\%new pfvViewer(pfXmlNode*xml)\fP creates and returns a handle to a
+\f3\%pfvViewer\fP.  Before returning, the \f3\%pfvXmlNode\fP \f2xml\fP is
+examined and its contents are used to create and configure display
+objects, worlds and modules.
+
+\f3\%pfvViewer::parseXml()\fP examines the specified \f3\%pfvXmlNode\fP using
+its contents to create and configure any number of display objects
+(pipes, pwins, channels and views), worlds, and modules.
+
+
+The File Format for XML \f3\%pfvViewer\fP Configuration files (.pfv extension) is
+as follows:
+
+.Ex
+.nf
+
+<?xml version="1.0" ?>
+
+<viewer>
+
+    <display>
+        <pipe>
+            <pwin>
+                <chan> ... </chan>
+            </pwin>
+        </pipe>
+    </display>
+
+    <view> ... </view>
+    <world> ...</world>
+
+    <modulepath>../modules/DSOs</modulepath>
+
+    <module> ... </module>
+    <module> ... </module>
+
+</viewer>
+.Ee
+.fi
+.na
+
+
+At the highest level, \f3\%pfvViewer\fP accepts the following tokens:
+.RS
+.TP
+\f3\%<display>\fP : this tag may contain any number of Display Objects
+declarations, such as pipes, pwins, channels and views. See the man
+page for \f3\%pfvDisplayMngr\fP for more details.
+
+.TP
+\f3\%<view>\fP : this tag defines a new view and is equivalent to a <view>
+tag contained inside the <display> tag.  Note that for
+\f3\%pfvViewer\fP-based apps, it is recommended that views be declared
+outside the \f3\%<display>\fP tag.  See the man pages for \f3\%pfvDispView\fP and
+\f3\%pfvView\fP for more details.
+
+.TP
+\f3\%<world>\fP : this tag defines a new world (scene). See the man
+page for \f3\%pfvWorld\fP for more details.
+
+.TP
+\f3\%<modulepath>\fP : this tag can be used to set the search path for
+modules' DSOs. Multiple, colon-separated paths can be provided. See
+the man page for \f3\%pfvModule::setLoadPath\fP for more details.
+
+.TP
+\f3\%<module>\fP : this tag instructs the viewer to load a new module. See
+the man page for \f3\%pfvModule\fP for more details.
+.RE
+
+\f3\%pfvViewer::getViewer()\fP returns a handle to the \f3\%pfvViewer\fP, if
+one has been created, or NULL otherwise.
+
+\f3\%pfvViewer::config()\fP should be called after all Display Objects, Worlds and
+Modules have been created/loaded. It does the following:
+.Ex
+.nf
+
+ o If no worlds have been created, create a default world.
+ o If no views have been created, create a default view.
+ o Traverse module list and dispatch PRECONFIG callbacks
+ o Call \f3\%pfvDispMngr::preConfig()\fP (see \f3\%pfvDispMngr\fP man page)
+ o Call \f3\%pfConfig()\fP
+ o Call \f3\%pfvDispMngr::postConfig()\fP
+ o Call \f3\%pfvInputMngr::init()\fP (see \f3\%pfvInputMngr\fP man page)
+ o Create a pfScene for each world
+ o Traverse module list and dispatch POSTCONFIG callbacks
+.Ee
+.fi
+.na
+
+
+\f3\%pfvViewer::sync()\fP may be called after a call to \f3\%pfvViewer::frame()\fP,
+and causes the \f3\%pfvViewer\fP to call \f3\%pfSync()\fP then traverse module list and
+dispatch SYNC callbacks.
+
+\f3\%pfvViewer::frame()\fP will trigger a new simulation frame. If
+\f3\%pfvViewer::config()\fP has not been called when \f3\%pfvViewer::frame()\fP is called
+the first time, \f3\%pfvViewer::config()\fP will automatically be called.
+If \f3\%pfvViewer::sync()\fP has not been called since the last call to
+\f3\%pfvViewer::frame()\fP, it will also be automatically called here.
+
+After this, \f3\%pfvViewer::frame()\fP will call \f3\%pfFrame()\fP, and do the following:
+.Ex
+.nf
+
+ o Dispatch EXIT_WORLD callbacks to view-scoped modules who are
+   exiting a world this frame.
+ o Dispatch EXIT_VIEW callbacks to world-scoped modules who are
+   being exited by one or more views on this frame.
+ o Dispatch ENTER_VIEW callbacks to world-scoped modules who are
+   being entered by one or more views on this frame.
+ o Dispatch ENTER_WORLD callbacks to view-scoped modules who are
+   entering a new world this frame.
+ o Update windows position and sizes
+ o Collect input events and dispatch input event callbacks
+ o Traverse module list and dispatch FRAME callbacks to all
+   active modules.
+.Ee
+.fi
+.na
+
+
+
+\f3\%pfvViewer::run\fP will enter a loop in which \f3\%pfvViewer::frame()\fP
+is called repeatedly. If a non-negative duration is passed as the
+argument \f2time\fP, \f3\%pfvViewer\fP will exit the loop and terminate the
+application after the specified time has elapsed.
+
+\f3\%pfvViewer::createWorld()\fP creates and returns a handle to a new
+\f3\%pfvWorld\fP object.  All worlds must be created before
+\f3\%pfvViewer::config\fP is called. The \f3\%pfvWorld\fP created by this
+function becomes the currently selected world.
+
+\f3\%pfvViewer::getNumWorlds()\fP returns the number of worlds that have
+been created.
+
+\f3\%pfvViewer::getWorld()\fP returns a handle to the world at position
+\f2i\fP in viewer's world-list if \f2i\fP is a non-negative number. If a
+world does not exist at index \f2i\fP, NULL is returned. Setting \f2i\fP
+to a negative number will return the \f3\%pfvWorld\fP associated with the
+currently selected view, or NULL if no view has been selected.
+
+\f3\%pfvViewer::findWorld()\fP returns a handle to the first world in
+viewer's world-list whose name matches \f2_name\fP. If no world's name
+matches, this method returns NULL.
+
+\f3\%pfvViewer::addNode()\fP will add the specified \f3\%pfNode\fP to the
+scene associated with the currently selected world. Note this method
+must be called after \f3\%pfScenes\fP have been created for worlds (no
+earlier than POSTCONFIG module callbacks).
+
+\f3\%pfvViewer::getCurWorld()\fP returns a handle to the currently
+selected world, or NULL if there are no worlds yet.
+
+\f3\%pfvViewer::getCurWorldIndex()\fP returns the index of the currently
+selected world, or -1 if there are no worlds yet.
+
+\f3\%pfvViewer::setCurWorld()\fP sets currently selected world.
+
+\f3\%pfvViewer::setCurWorldIndex()\fP sets world \f2i\fP to be the currently selected world.
+
+\f3\%pfvViewer::createView()\fP, \f3\%pfvViewer::getView()\fP,
+\f3\%pfvViewer::findView()\fP : see the \f3\%pfvDisplayMngr\fP man page for a
+description. The newly created \f3\%pfvView\fP becomes the currently
+selected view.
+
+\f3\%pfvViewer::autoPos()\fP calls \f3\%pfvView::autoPos\fP on currently
+selected view. See the \f3\%pfvView\fP man page.
+
+\f3\%pfvViewer::setTargetWorld()\fP calls \f3\%pfvView::setTargetWorld\fP on
+currently selected view. See the \f3\%pfvView\fP man page.
+
+\f3\%pfvViewer::getCurView()\fP returns a handle to the currently selected
+view, or NULL if there are no views yet.
+
+\f3\%pfvViewer::getCurViewIndex()\fP returns the index of the currently
+selected view, or -1 if there are no views yet.
+
+\f3\%pfvViewer::setCurView()\fP sets currently selected view.
+
+\f3\%pfvViewer::setCurViewIndex()\fP sets view \f2i\fP to be the currently selected view.
+
+
+\f3\%pfvViewer::addModule(pfvModule*m, int scope, int scopeIndex)\fP will add module
+\f2m\fP to the viewer's module list.
+The value of parameter \f2scope\fP can be one of the following:
+.RS
+.TP
+\f3\%PFV_SCOPE_GLOBAL\fP will cause the modue to be globally scoped.
+.TP
+\f3\%PFV_SCOPE_VIEW\fP will cause module to be scoped to the scopeIndex-th
+view in the viewer's view list. If scopeIndex is -1, module will be scoped
+to the currently selected view.
+.TP
+\f3\%PFV_SCOPE_WORLD\fP will cause module to be scoped to scopeIndex-th
+world in the viewer's world list. If scopeIndex is -1, module will be scoped
+to the currently selected world.
+.TP
+\f3\%PFV_SCOPE_AUTO\fP will cause module scope to be determined by module itself.
+This is the default. See pfvModule::autoScope for more details.
+.RE
+
+This method returns the index of the module after it has been added to
+viewer'm module list.
+
+Parameter \f2scopeIndex\fP is ignored if \f2scope\fP is either PFV_SCOPE_GLOBAL
+or BPFV_SCOPE_AUTO.
+
+Note that modules can be scoped to the first pfvWorld or the first pfvView
+even before such world (or view) has been created. Scoping to worlds or
+views with index greater than 0 however requires that the world or view be
+created first.
+
+Differently scoped modules will receive different types of callbacks.
+See the man pages for \f3\%pfvModule\fP and for individual pfvm* modules.
+
+\f3\%pfvViewer::addModule( char*className, char* dsoName, int scope, int scopeIndex)\fP
+will first call pfvModule::load to load the pfvModule, then add it to viewer's
+module list. This method returns a handle to the newly loaded module, or NULL if
+module couldn't be loaded or if it couldn't be added to viewer.
+
+\f3\%pfvViewer::getNumModules()\fP returns the number of modules currently
+in the viewer's module-list.
+
+\f3\%pfvViewer::getModule()\fP returns a handle to the \f2i\fP-th module in
+viewer's module-list if \f2i\fP is a valid index, or NULL otherwise.
+
+\f3\%pfvViewer::findModule(char*name)\fP returns a handle to the first module
+in viewer's module-list whose name matches \f2_name\fP. If no module's name
+matches, the method will return NULL.
+
+\f3\%pfvViewer::findModule(char*name, pfType*classType, pfObject*scopeTarget=NULL)\fP and
+\f3\%pfvViewer::findModule(char*name, pfObject*scopeTarget, pfType*classType=NULL)\fP
+can be used to search for a module in viewer's module list by providing an
+optional module name, an optional class type identifier, and an optional
+pointer to a scope-target (pfvWorld or pfvView).
+Both methods will return a handle to the first module which match all
+non-null parameters.
+If all specified parameters are NULL, this method will return NULL.
+
+\f3\%pfvViewer::getCallbackName()\fP will return a string containing the name
+of a specific viewer callback (for example, \f3\%pfvViewer::getCallbackName(PFV_CB_POSTCULL)\fP will return "PostCull".
+
+\f3\%pfvViewer::getCBNames()\fP will create a string containing the names
+of all the callbacks associateds with all set bits in the specified
+mask.
+
+\f3\%pfvViewer::dispatchCallback()\fP
+
+\f3\%pfvViewer::getStage()\fP returns the current stage of the viewer.
+The tokens for the different stages are:
+.RS
+.TP
+\f3\%PFV_STAGE_PRECONSTRUCT\fP  a viewer has not yet been created
+.TP
+\f3\%PFV_STAGE_POSTCONSTRUCT\fP  viewer has been created, not configed
+.TP
+\f3\%PFV_STAGE_PRECONFIG\fP   viewer is dispatching PRECONFIG callbacks
+.TP
+\f3\%PFV_STAGE_POSTCONFIG\fP   viewer is dispatching POSTCONFIG callbacks
+.TP
+\f3\%PFV_STAGE_CONFIGED\fP   viewer->config() is done, viewer->frame() not called yet
+.TP
+\f3\%PFV_STAGE_RUNTIME\fP   viewer->frame() already called
+.RE
+
+
+.SH NOTES
+
+
+
+.SH SEE ALSO
+pfvInputMngr,
+pfvDisplayMngr,
+pfvModule,
+pfvView,
+pfvWorld

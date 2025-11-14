@@ -1,0 +1,500 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfb" "3pf"
+.SH NAME
+.upperok
+.B pfdLoadFile_pfb,
+.B pfdStoreFile_pfb,
+.B pfdConverterMode_pfb,
+.B pfdGetConverterMode_pfb,
+.B pfdConverterVal_pfb,
+.B pfdGetConverterVal_pfb,
+.B pfdConverterAttr_pfb,
+.B pfdGetConverterAttr_pfb,
+.B pfdUserData_pfb,
+.B pfdAddCustomNode_pfb,
+.B pfdDeleteCustomNode_pfb,
+.B pfdLoadData_pfb,
+.B pfdStoreData_pfb,
+.B pfdDescendObject_pfb,
+.B pfdLoadObjectRef_pfb,
+.B pfdStoreObjectRef_pfb,
+.B 
+\- 
+Utilities for loading and storing \f3\%pfb\fP files in Performer
+applications.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'typedef\ pfNode\ *\ \ \ 'u
+#include <Performer/pfdb/pfpfb.h>
+.nf
+.fi
+.TP
+pfNode*
+\f3\%pfdLoadFile_pfb\fP(const\ char\ *fileName);
+.nf
+.fi
+.TP
+int
+\f3\%pfdStoreFile_pfb\fP(pfNode\ *root,
+'in +2
+'ll -2
+const\ char\ *fileName);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfdConverterMode_pfb\fP(int\ mode,
+'in +2
+'ll -2
+int\ value);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfdGetConverterMode_pfb\fP(int\ mode);
+.nf
+.fi
+.TP
+void
+\f3\%pfdConverterVal_pfb\fP(int\ which,
+'in +2
+'ll -2
+float\ val);
+.in
+.ll
+.nf
+.fi
+.TP
+float
+\f3\%pfdGetConverterVal_pfb\fP(int\ which);
+.nf
+.fi
+.TP
+void
+\f3\%pfdConverterAttr_pfb\fP(int\ which,
+'in +2
+'ll -2
+void\ *attr);
+.in
+.ll
+.nf
+.fi
+.TP
+void*
+\f3\%pfdGetConverterAttr_pfb\fP(int\ which);
+.nf
+.fi
+.TP
+int
+\f3\%pfdCrypt_pfb\fP(uint\ *key,
+'in +2
+'ll -2
+pfdEncryptFuncType_pfb\ encrypt_func,
+pfdDecryptFuncType_pfb\ decrypt_func);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfdUserData_pfb\fP(pfdDescendUserDataFuncType_pfb\ descend_func,
+'in +2
+'ll -2
+pfdStoreUserDataFuncType_pfb\ store_func,
+pfdLoadUserDataFuncType_pfb\ load_func);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfdAddCustomNode_pfb\fP(pfType\ *type,
+'in +2
+'ll -2
+const\ char\ *name,
+pfdDescendCustomNodeFuncType_pfb\ descend_func,
+pfdStoreCustomNodeFuncType_pfb\ store_func,
+pfdNewCustomNodeFuncType_pfb\ new_func,
+pfdLoadCustomNodeFuncType_pfb\ load_func);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfdDeleteCustomNode_pfb\fP(pfType\ *type);
+.nf
+.fi
+.TP
+size_t
+\f3\%pfdLoadData_pfb\fP(void\ *data,
+'in +2
+'ll -2
+int\ size,
+void\ *handle);
+.in
+.ll
+.nf
+.fi
+.TP
+size_t
+\f3\%pfdStoreData_pfb\fP(void\ *data,
+'in +2
+'ll -2
+int\ size,
+void\ *handle);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfdDescendObject_pfb\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *handle);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfdLoadObjectRef_pfb\fP(pfObject\ **obj,
+'in +2
+'ll -2
+void\ *handle);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfdStoreObjectRef_pfb\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *handle);
+.in
+.ll
+.nf
+.fi
+.TP
+typedef void
+\f3\%(*pfdDecryptFuncType_pfb)\fP(int\ size,
+'in +2
+'ll -2
+uint\ *key,
+void\ *data);
+.in
+.ll
+.nf
+.fi
+.TP
+typedef void
+\f3\%(*pfdEncryptFuncType_pfb)\fP(int\ size,
+'in +2
+'ll -2
+uint\ *key,
+void\ *src,
+void\ *dst);
+.in
+.ll
+.nf
+.fi
+.TP
+typedef int
+\f3\%(*pfdDescendUserDataFuncType_pfb)\fP(void\ *udata,
+'in +2
+'ll -2
+pfObject\ *parent,
+void\ *handle);
+.in
+.ll
+.nf
+.fi
+.TP
+typedef int
+\f3\%(*pfdStoreUserDataFuncType_pfb)\fP(void\ *udata,
+'in +2
+'ll -2
+pfObject\ *parent,
+void\ *handle);
+.in
+.ll
+.nf
+.fi
+.TP
+typedef void *
+\f3\%(*pfdLoadUserDataFuncType_pfb)\fP(void\ *handle);
+.nf
+.fi
+.TP
+typedef int
+\f3\%(*pfdDescendCustomNodeFuncType_pfb)\fP(pfNode\ *node,
+'in +2
+'ll -2
+void\ *handle);
+.in
+.ll
+.nf
+.fi
+.TP
+typedef int
+\f3\%(*pfdStoreCustomNodeFuncType_pfb)\fP(pfNode\ *node,
+'in +2
+'ll -2
+void\ *handle);
+.in
+.ll
+.nf
+.fi
+.TP
+typedef pfNode *
+\f3\%(*pfdNewCustomNodeFuncType_pfb)\fP(void);
+.nf
+.fi
+.TP
+typedef int
+\f3\%(*pfdLoadCustomNodeFuncType_pfb)\fP(pfNode\ *node,
+'in +2
+'ll -2
+void\ *handle);
+.in
+.ll
+.fi
+.SH DESCRIPTION
+
+
+\f3\%pfdLoadFile_pfb\fP builds in-memory data structures from an external
+pfb database file.  If no path to the file is given, the directories
+in the active Performer file search path (see \f3\%pfFilePath\fP) are
+scanned for the given filename.   \f3\%pfdLoadFile_pfb\fP may only be called
+after \f3\%pfConfig\fP.
+
+\f3\%pfdStoreFile_pfb\fP writes a subgraph of a Performer scene rooted at
+\f2root\fP to a file named \f2fileName\fP in the \f3\%pfb\fP format.
+
+\f3\%pfdConverterMode_pfb\fP, \f3\%pfdGetConverterMode_pfb\fP, \f3\%pfdConverterAttr_pfb\fP,
+\f3\%pfdGetConverterAttr_pfb\fP, \f3\%pfdConverterVal_pfb\fP and
+\f3\%pfdGetConverterVal_pfb\fP
+allow the user to access and alter the modes, attributes and values of
+the \f3\%pfb\fP loader/storer.  The \f3\%pfb\fP converter modes are:
+.RS
+.TP 5
+\f3\%PFPFB_SAVE_TEXTURE_IMAGE\fP
+By default texture images are not saved in \f3\%pfb\fP files if the name
+of the file names an image file.  Setting this mode to \f3\%PF_ON\fP
+forces the texture image to be saved.
+.TP
+\f3\%PFPFB_SAVE_TEXTURE_PATH\fP
+By default only the name of texture files are saved in \f3\%pfb\fP files.
+Setting this mode to \f3\%PF_ON\fP causes the full path to texture files
+to be saved.
+.TP
+\f3\%PFPFB_SHARE_GS_OBJECTS\fP
+By default graphics state objects loaded from \f3\%pfb\fP files are shared
+using the global \f3\%pfdShare\fP structure (see \f3\%pfdGetGlobalShare\fP).
+Setting this mode to \f3\%PF_OFF\fP disables this sharing.
+.TP
+\f3\%PFPFB_COMPILE_GL\fP
+This mode controls the setting of the \f3\%PFGS_COMPILE_GL\fP draw mode for
+\f3\%pfGeoSets\fP loaded from \f3\%pfb\fP files.  It defaults to
+\f3\%PFPFB_COMPILE_GL_OFF\fP which sets \f3\%PFGS_COMPILE_GL\fP to \f3\%PF_OFF\fP.
+Setting it to \f3\%PFPFB_COMPILE_GL_ON\fP sets \f3\%PFGS_COMPILE_GL\fP to \f3\%PF_ON\fP.
+Setting it to \f3\%PFPFB_COMPILE_GL_AS_SAVED\fP will cause \f3\%PFGS_COMPILE_GL\fP
+to be set the same way as it was when the \f3\%pfb\fP file was created.
+.TP
+\f3\%PFPFB_DISABLE_REP_SAVE\fP
+Setting this parameter to \f3\%PF_ON\fP will make the pfb loader save all
+curve/surface information as simple pfGeodes.
+.RE
+
+There are currently no \f3\%pfb\fP converter values or attributes.
+
+The \f3\%pfb\fP format supports encryption of vertex and image data.
+Control of encryption/decryption is done through \f3\%pfdCrypt_pfb\fP.
+To enable encryption \f2key\fP should be a non \f3\%NULL\fP pointer to
+an array of unsigned integers.  The first element of the array
+is the number of elements in the rest of the array.  \f3\%Pfb\fP has
+its own built in encryption/decryption functions.  To use these
+NULL should be passed to \f2encrypt_func\fP and \f2decrypt_func\fP.
+One can define there own encryption/decryption functions
+by setting \f2encrypt_func\fP and \f2decrypt_func\fP to appropriate
+functions of the type \f3\%pfdEncryptFuncType_pfb\fP and
+\f3\%pfdDecryptFuncType_pfb\fP.  A function of type \f3\%pfdEncryptFuncType_pfb\fP
+should encrypt \f2size\fP bytes of data from \f2src\fP and put the result in
+\f2dst\fP.  A function of type \f3\%pfdDecryptFuncType_pfb\fP should decrypt
+\f2size\fP bytes of data from \f2data\fP and leaving the results in \f2data\fP.
+For both these functions \f2key\fP is the key set in \f3\%pfdCrypt_pfb\fP.
+
+There are some portions of a performer scene graph that it can be
+impossible to know how to store or load without application specific
+knowledge.  Two examples of this are \f3\%pfUserData\fP and custom \f3\%pfType\fPs.
+For this reason one can set up call backs for the \f3\%pfdStoreFile_pfb\fP
+and \f3\%pfdLoadFile_pfb\fP to call to handle this data.
+The functions \f3\%pfdLoadData_pfb\fP, \f3\%pfdStoreData_pfb\fP,
+\f3\%pfdDescendObject_pfb\fP, \f3\%pfdLoadObjectRef_pfb\fP, and
+\f3\%pfdStoreObjectRef_pfb\fP are meant to be called by these call backs.
+
+.RS
+\f3\%pfdLoadData_pfb\fP reads \f2size\fP bytes of data into \f2data\fP from
+the \f3\%pfb\fP file that is specified by \f2handle\fP.  It should be called
+by the \f2store_func\fP of \f3\%pfdUserData_pfb\fP and \f3\%pfdCustomNode_pfb\fP.
+
+\f3\%pfdStoreData_pfb\fP writes \f2size\fP bytes of data from \f2data\fP into
+the \f3\%pfb\fP file that is specified by \f2handle\fP.  It should be called
+by the \f2store_func\fP of \f3\%pfdUserData_pfb\fP and \f3\%pfdCustomNode_pfb\fP.
+
+\f3\%pfdDescendObject_pfb\fP descends a \f3\%pfObject\fP pointer and adds it and
+any of its children to the lists of items to be stored into the \f3\%pfb\fP
+file that is specified by \f2handle\fP.  It returns 0 if it can store an
+object and -1 if it can not.  Generally any \f3\%pfObject\fP that normally can
+reside in a Performer scene graph can be stored.  \f3\%pfdDescendObject_pfb\fP
+should be called by the \f2descend_func\fP of \f3\%pfdUserData_pfb\fP and
+\f3\%pfdCustomNode_pfb\fP.
+
+\f3\%pfdStoreObjectRef_pfb\fP writes a reference to the \f3\%pfObject\fP pointed
+to by \f2obj\fP into the \f3\%pfb\fP file that is specified by \f2handle\fP.
+It should be called by the \f2store_func\fP of \f3\%pfdUserData_pfb\fP and
+\f3\%pfdCustomNode_pfb\fP.  It should only be called for those \f3\%pfObject\fP
+that \f3\%pfdDescendObject_pfb\fP returned 0 on.
+
+\f3\%pfdLoadObjectRef_pfb\fP reads a reference to a \f3\%pfObject\fP from the
+\f3\%pfb\fP file that is specified by \f2handle\fP.  At some later time, but
+before the completion of \f3\%pfdLoadFile_pfb\fP, the address of the
+\f3\%pfObject\fP that was referenced will be written into the pointer
+location pointed to by \f2obj\fP.  This is done because at the time
+that \f3\%pfdLoadObjectRef_pfb\fP is called the referenced object might
+not have been read from the \f3\%pfb\fP file.  \f3\%pfdLoadObjectRef_pfb\fP
+should be called by the \f2load_func\fP of \f3\%pfdUserData_pfb\fP and
+\f3\%pfdCustomNode_pfb\fP.
+.RE
+
+
+\f3\%pfUserData\fP can be of many forms.  It can be a pointer to a
+block of memory, a pointer to some \f3\%pfObject\fP, or a pointer to a complex
+structure containing many other pointers.  \f3\%pfdUserData_pfb\fP can
+be called to set up call backs to handle the storing and loading of
+complex user data.  To set up a custom user data store \f2descend_func\fP
+and \f2store_func\fP must be defined.  To set up a custom load \f2load_func\fP
+must be defined.
+
+The \f2descend_func\fP must be of the type \f3\%pfdDescendUserDataFuncType_pfb\fP.
+If defined it will get called for each piece of user data that is
+not a pointer to a savable \f3\%pfObject\fP.  \f2udata\fP is the pointer to
+the user data.  \f2parent\fP is the parent \f3\%pfObject\fP of the user data.
+\f2handle\fP defines the current \f3\%pfb\fP file.  The \f2descend_func\fP
+should call \f3\%pfdDescendObject_pfb\fP for any \f3\%pfObject\fPs that are
+referenced by the user data.  It should return 0 if it wants to store
+this user data.  It should return -1 if this user data should not be
+stored.
+
+The \f2store_func\fP must be of the type \f3\%pfdStoreUserDataFuncType_pfb\fP.
+If defined it will get called for each piece of user data that the
+\f2descend_func\fP said should be stored.  \f2udata\fP is the pointer to
+the user data.  \f2parent\fP is the parent \f3\%pfObject\fP of the user data.
+\f2handle\fP defines the current \f3\%pfb\fP file.  The \f2store_func\fP
+should call \f3\%pfdStoreData_pfb\fP and \f3\%pfdStoreObjectRef_pfb\fP zero
+or more times each to store the data and \f3\%pfObject\fP references of
+this user data.
+
+The \f2load_func\fP must be of the type \f3\%pfdLoadUserDataFuncType_pfb\fP.
+It will get called for each piece of user data that is not a
+pointer to a \f3\%pfObject\fP.  \f2handle\fP defines the current \f3\%pfb\fP
+file.  The \f2load_func\fP should call \f3\%pfdLoadData_pfb\fP and
+\f3\%pfdLoadObjectRef_pfb\fP zero or more times each to load the data
+and \f3\%pfObject\fP references of this user data.
+
+\f3\%pfUserData\fP is descended based on the following scheme:
+.RS
+.Ex
+.nf
+
+if (user_data is a pointer to savable pfObject)
+{
+    mark it for storing;
+    descend the pfObject;
+}
+else if (descend_func)
+{
+    if (descend_func(user_data))
+	mark it for storing;
+}
+else if (pfGetSize(user_data) > 0)
+    mark it for storing;
+.Ee
+.fi
+.na
+
+.RE
+
+\f3\%pfUserData\fP is stored based on the following scheme:
+.RS
+.Ex
+.nf
+
+if (user_data is a pointer to savable pfObject)
+    store the a reference to that object;
+else if (store_func)
+    store_func(user_data);
+else if (pfGetSize(user_data) > 0)
+    store pfGetSize(user_data) bytes of data;
+.Ee
+.fi
+.na
+
+.RE
+
+
+\f3\%Pfb\fP files have the ability to store custom \f3\%pfNode\fPs.  You
+should call \f3\%pfdAddCustomNode_pfb\fP for each custom \f3\%pfNode\fP.
+\f2type\fP is the \f3\%pfType\fP of the custom node.  \f3\%name\fP is a string
+that will be used to identify the custom nodes type in the \f3\%pfb\fP
+file.  \f2descend_func\fP, \f2store_func\fP, \f2new_func\fP, and \f2load_func\fP
+are call back functions.  To store a custom node \f2descend_func\fP
+and \f2store_func\fP must be defined.  To load a custom node \f2new_func\fP
+and \f2load_func\fP must be defined.
+
+The \f2descend_func\fP must be of the type \f3\%pfdDescendCustomNodeFuncType_pfb\fP.
+If defined it will get called for each custom node of \f3\%pfType\fP \f2type\fP
+found in the scene graph.  \f2node\fP is the pointer to the custom node.
+\f2handle\fP defines the current \f3\%pfb\fP file.  The \f2descend_func\fP
+should call \f3\%pfdDescendObject_pfb\fP for any \f3\%pfObject\fPs that are
+referenced by the custom node and not part of its parent \f3\%pfType\fP.
+
+The \f2store_func\fP must be of the type \f3\%pfdStoreCustomNodeFuncType_pfb\fP.
+If defined it will get called for each custom node of \f3\%pfType\fP \f2type\fP
+found in the scene graph.  \f2node\fP is the pointer to the custom node.
+\f2handle\fP defines the current \f3\%pfb\fP file.  The \f2store_func\fP
+should call \f3\%pfdStoreData_pfb\fP and \f3\%pfdStoreObjectRef_pfb\fP zero
+or more times each to store the custom data and \f3\%pfObject\fPs references of
+\f2node\fP.  It should not store any of the data of the standard Performer
+pfNode type it is derived from.
+
+The \f2new_func\fP must be of the type \f3\%pfdNewCustomNodeFuncType_pfb\fP.
+It should new a \f3\%pfNode\fP of \f3\%pfType\fP \f3\%type\fP.
+
+The \f2load_func\fP must be of the type \f3\%pfdLoadCustomNodeFuncType_pfb\fP.
+If defined it will get called for each custom node of \f3\%pfType\fP \f2type\fP
+found in the \f3\%pfb\fP file.  \f2node\fP is the pointer to the custom node.
+At the time \f2load_func\fP is called \f2node\fP will have already been newed
+by \f2new_func\fP and all of the data of its parent \f3\%pfType\fP will have
+been loaded.  \f2handle\fP defines the current \f3\%pfb\fP file.  The
+\f2load_func\fP should call \f3\%pfdLoadData_pfb\fP and \f3\%pfdLoadObjectRef_pfb\fP
+zero or more times each to load the custom data and \f3\%pfObject\fP
+references of \f2node\fP.
+
+.SH NOTES
+
+The libpfdb source code, object code and documentation are provided
+as unsupported software.  Routines are subject to change in future
+releases.
+
+.SH SEE ALSO
+pfdLoadFile(3pf),
+pfb(5pf)

@@ -1,0 +1,290 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfVertexProgram" "3pf"
+.SH NAME
+.upperok
+.B pfVertexProgram
+\- 
+class for specifying vertex programs
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfType\ *\ \ \ 'u
+#include <Performer/pr/pfVertexProgram.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfVertexProgram::pfVertexProgram\fP();
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfVertexProgram::getClassType\fP(void);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfVertexProgram\fP is
+derived from the parent class \f3\%pfGProgram\fP,
+so each of these member functions of
+class \f3\%pfGProgram\fP
+are also directly usable with objects
+of class \f3\%pfVertexProgram\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfGProgram\fP.
+
+.PD 0
+.TP \w'pfType\ *\ \ \ 'u
+pfType *
+\f3\%pfGProgram::getClassType\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfGProgram::loadProgram\fP(const\ char\ *filename);
+.PD 0
+.TP
+void
+\f3\%pfGProgram::setProgram\fP(const\ char\ *code);
+.PD 0
+.TP
+void
+\f3\%pfGProgram::setProgram\fP(const\ char\ *code,
+'in +2
+'ll -2
+int\ length);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGProgram::getProgram\fP(char\ **code);
+.PD 0
+.TP
+int
+\f3\%pfGProgram::getProgramLength\fP();
+.PD 0
+.TP
+int
+\f3\%pfGProgram::getNativeProgramLength\fP();
+.PD 0
+.TP
+int
+\f3\%pfGProgram::isValid\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfGProgram\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfVertexProgram\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+void\ *arena);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfVertexProgram\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+The \f3\%pfVertexProgram\fP is a class derived from the class pfGProgram.
+The class does not add any new method.
+Vertex programs are used by the GPU to modify various parameters of each
+vertex. GPU is a programmable graphics processing unit of a modern
+graphics hardware, used for example in Onyx4. This GPU allows the user
+to specify a sequence of floating-point 4-component operations
+that are executed for each vertex. These operations transform
+an input set of per-vertex parameters to a set of per-vertex result parameters.
+
+A vertex program replaces the standard OpenGL set of
+lighting and texture coordinate generation modes. Consequently the vertex
+program has to take care of the basic transformation of vertex coordinates to
+the screen coordinates, generating texture coordinatets, and applying the
+lighting equation. On the other hand, this allows the user to modify the
+position of each vertex, producing, for example, a displacement mapping.
+A description of vertex program instruction set is beyond
+the scope of this man page. You can find it in OpenGL extension registry at
+http://oss.sgi.com/projects/ogl-sample/registry/ under
+GL_ARB_vertex_program.
+
+.br
+
+A pfVertexProgram is a sequence of assembly-like instructions that are
+specified in a string, with new line character separating each instruction,
+or from a text file. If the program is specified in a string, you use
+method \f3\%pfVertexProgram::setProgram\fP.
+The first parameter is the string defining the program.
+Optionally, you can specify the length, in case you want to
+load only part of the string.
+If the program is loaded from a text file, you use the method
+\f3\%pfVertexProgram::loadProgram\fP.
+
+You can apply the pfVertexProgram using
+\f3\%pfVertexProgram::apply\fP, but only in the draw process.
+Once the pfVertexProgram has been applied, you can query its
+state using the following methods:
+\f3\%pfVertexProgram::getProgramLength\fP, which
+return the number of instructions of the program,
+\f3\%pfVertexProgram::getNativeProgramLength\fP,
+which returns the number of instructions used by the specific GPU,
+and \f3\%pfVertexProgram::isValid\fP, which returns
+1 if the program has been successfully loaded into the GPU.
+
+A pfVertexProgram is set and enabled in a pfGeoState. The user parameters
+for vertex programs can be defined using the class pfGProgramParms.
+See the pfGProgramParms man page and the sample code
+in /usr/share/Performer/src/pguide/libpf/C++/gprogram.C.
+
+.SH SEE ALSO
+pfGProgram,
+pfFragmentProgram,
+pfGProgramParms,
+pfGeoState,
+pfTexture,
+pfObject.

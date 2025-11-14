@@ -1,0 +1,486 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfMotifViewer" "3pf"
+.SH NAME
+.upperok
+.B pfMotifViewer
+\- 
+pfViewer based on OSF/Motif GUI Toolkit
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType*\ \ \ 'u
+#include <Performer/pfx/pfMotifViewer.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfMotifViewer::pfMotifViewer\fP(Widget\ parent\ =\ NULL,
+'in +2
+'ll -2
+pfPipe*\ p\ =\ NULL,
+int\ numChannels\ =\ 1,
+int\ stereoMode\ =\ PFVIEWER_MONO,
+int\ *attr\ =\ NULL);
+.in
+.ll
+.nf
+.fi
+.TP
+\ 
+\f3\%pfMotifViewer::pfMotifViewer\fP(char\ ,
+'in +2
+'ll -2
+Widget\ parent\ =\ NULL,
+pfPipe*\ p\ =\ NULL,
+int\ numChannels\ =\ 1,
+int\ stereoMode\ =\ PFVIEWER_MONO,
+int\ *attr\ =\ NULL);
+.in
+.ll
+.nf
+.fi
+.TP
+static pfType*
+\f3\%pfMotifViewer::getClassType\fP(void);
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfMotifViewer::guiMainLoop\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfMotifViewer::show\fP();
+.nf
+.fi
+.TP
+Widget
+\f3\%pfMotifViewer::getTopLevelWidget\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfMotifViewer::setTopLevelWidget\fP(Widget\ topLevel);
+.nf
+.fi
+.TP
+XtAppContext
+\f3\%pfMotifViewer::getAppContext\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfMotifViewer::setAppContext\fP(XtAppContext\ appContext);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfMotifViewer\fP is
+derived from the parent class \f3\%pfGUIViewer\fP,
+so each of these member functions of
+class \f3\%pfGUIViewer\fP
+are also directly usable with objects
+of class \f3\%pfMotifViewer\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfGUIViewer\fP.
+
+.PD 0
+.TP \w'virtual\ void\ \ \ 'u
+virtual void
+\f3\%pfGUIViewer::addWorkProc\fP()\ =\ 0;
+.PD 0
+.TP
+virtual void
+\f3\%pfGUIViewer::removeWorkProc\fP()\ =\ 0;
+.PD 0
+.TP
+virtual void
+\f3\%pfGUIViewer::guiMainLoop\fP()\ =\ 0;
+.PD 0
+.TP
+virtual void
+\f3\%pfGUIViewer::show\fP()\ =\ 0;
+.PD 0
+.TP
+int
+\f3\%pfGUIViewer::mapUnmapCB\fP(int\ evenType);
+.PD 0
+.TP
+void*
+\f3\%pfGUIViewer::getWidget\fP();
+.PD 0
+.TP
+void
+\f3\%pfGUIViewer::setWidget\fP(void*\ widget);
+.PD 0
+.TP
+void
+\f3\%pfGUIViewer::getMainWindow\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfGUIViewer\fP is itself derived from
+the parent class \f3\%pfViewer\fP, objects
+of class \f3\%pfMotifViewer\fP can also be used
+with these functions designed for
+objects of class \f3\%pfViewer\fP.
+
+.PD 0
+.TP \w'pfLightSource*\ \ \ 'u
+pfLightSource*
+\f3\%pfViewer::getHeadLight\fP()\ const;
+.PD 0
+.TP
+void
+\f3\%pfViewer::setHeadLight\fP(pfLightSource\ *headlight);
+.PD 0
+.TP
+pfEarthSky *
+\f3\%pfViewer::getESky\fP()\ const;
+.PD 0
+.TP
+void
+\f3\%pfViewer::setESky\fP(pfEarthSky\ *eSky);
+.PD 0
+.TP
+void
+\f3\%pfViewer::loadModel\fP(char\ *filename,
+'in +2
+'ll -2
+int\ optimize\ =\ 1);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfViewer::setSceneGraph\fP(pfNode\ *newRoot,
+'in +2
+'ll -2
+int\ optimize\ =\ 0);
+.in
+.ll
+.PD 0
+.TP
+pfNode *
+\f3\%pfViewer::getSceneGraph\fP()\ const;
+.PD 0
+.TP
+pfChannel *
+\f3\%pfViewer::getChannel\fP(int\ i\ =\ 0);
+.PD 0
+.TP
+int
+\f3\%pfViewer::getNumChannels\fP()\ const;
+.PD 0
+.TP
+pfPipeWindow*
+\f3\%pfViewer::getPipeWindow\fP()\ const;
+.PD 0
+.TP
+void
+\f3\%pfViewer::resetToHomePosition\fP();
+.PD 0
+.TP
+void
+\f3\%pfViewer::saveHomePosition\fP();
+.PD 0
+.TP
+pfScene*
+\f3\%pfViewer::getScene\fP(int\ whichChannel\ =\ 0)\ const;
+.PD 0
+.TP
+int
+\f3\%pfViewer::getWidth\fP()\ const;
+.PD 0
+.TP
+int
+\f3\%pfViewer::getHeight\fP()\ const;
+.PD 0
+.TP
+void
+\f3\%pfViewer::setWidth\fP(int\ width);
+.PD 0
+.TP
+void
+\f3\%pfViewer::setHeight\fP(int\ height);
+.PD 0
+.TP
+void
+\f3\%pfViewer::setWinSizes\fP(int\ width,
+'in +2
+'ll -2
+int\ height);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfViewer::setOriginSize\fP(int\ origX,
+'in +2
+'ll -2
+int\ origY,
+orig\ width,
+int\ height);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfViewer::getXOrigin\fP()\ const;
+.PD 0
+.TP
+void
+\f3\%pfViewer::getYOrigin\fP()\ const;
+.PD 0
+.TP
+Window
+\f3\%pfViewer::getXWin\fP();
+.PD 0
+.TP
+Window
+\f3\%pfViewer::getGXWin\fP();
+.PD 0
+.TP
+void
+\f3\%pfViewer::setDisplay\fP(Display\ *);
+.PD 0
+.TP
+Display*
+\f3\%pfViewer::getDisplay\fP()\ const;
+.PD 0
+.TP
+pfCoord&
+\f3\%pfViewer::getView\fP();
+.PD 0
+.TP
+void
+\f3\%pfViewer::setInterOcularDistance\fP(float\ distance);
+.PD 0
+.TP
+void
+\f3\%pfViewer::setConvergenceRatio\fP(float\ ratio);
+.PD 0
+.TP
+void
+\f3\%pfViewer::setView\fP(pfCoord&\ view);
+.PD 0
+.TP
+pfDrawAction *
+\f3\%pfViewer::getDrawAction\fP(int\ i\ =\ 0);
+.PD 0
+.TP
+void
+\f3\%pfViewer::setDrawAction\fP(int\ i,
+'in +2
+'ll -2
+pfDrawAction\ *drawAction);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfViewer::getStereoMode\fP();
+.PD 0
+.TP
+void
+\f3\%viewAll\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfViewer::show\fP();
+.PD 0
+.TP
+void
+\f3\%pfViewer::setLoadNewModelFlag\fP(int\ flag);
+.PD 0
+.TP
+void
+\f3\%pfViewer::setLoadFilename\fP(const\ char\ *filename);
+.PD 0
+.TP
+void
+\f3\%pfViewer::setXWin\fP(Window\ win);
+.PD 0
+.TP
+void
+\f3\%pfViewer::setGXWin\fP(Window\ win);
+
+.PD
+.PP
+Since the class
+\f3\%pfViewer\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfMotifViewer\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfMotifViewer\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+
+\f3\%new pfMotifViewer\fP creates and returns a handle to a pfMotifViewer. Like other pfGUIViewers, pfMotifViewers are always allocated from shared memory and can be deleted by the calling \f3\%pfViewerManager::removeViewer()\fP. The optional argument \f2parent\fP in the constructor for the \f3\%pfMotifViewer\fP indicates what the parent widget is. If none is specified, a new top level widget is created and it's may be retrieved by calling \f3\%pfMotifViewer::getTopLevelWidget()\fP.
+
+If you wish to extend the functionality of the \f3\%pfMotifViewer\fP class by using a toolkit built on top of OSF/Motif (such as Viewkit) then you will need to use the second constructor which takes as first argument a char.
+In addition, you will need to set the top level widget via \f3\%pfMotifViewer::setTopLevelWidet()\fP and the application context via \f3\%pfMotifViewer::setAppContext()\fP. Last but not least, you will need to set the GL widget via \f3\%pfMotifViewer::setWidget()\fP and add an event handler for the mapping and unmapping of the window (see \f3\%pfGUIViewer::mapUnmap()\fP for more information.)
+
+The methods \f3\%pfMotifViewer::getTopLevelWidget()\fP and \f3\%pfMotifViewer::getAppContext()\fP are simply convenience functions, provided to help simplify the task of retrieving these values which are deduced based on the value of the parent widget passed to the constructor for this class.
+
+The method \f3\%pfMotifViewer::guiMainLoop()\fP is provided here but because it is virtual it may be overridden by classes which derived from it and this is exactly what the \f3\%pfViewkitViewer\fP does. The same reasoning applies to \f3\%pfMotifViewer::show()\fP.
+
+
+.SH NOTES
+
+The libpfx source code, object code and documentation are provided as
+unsupported software.  Routines are subject to change in future releases.
+
+The most recent version of this software may be found at the following URL:
+http://oss.sgi.com/projects/performer/.
+
+.SH SEE ALSO
+pfViewkitViewer,
+pfViewerManager,
+pfGUIViewer,
+pfViewer

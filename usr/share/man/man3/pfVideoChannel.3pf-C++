@@ -1,0 +1,640 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfVideoChannel" "3pf"
+.SH NAME
+.upperok
+.B pfVideoChannel,
+.B pfGetCurVChan
+\- 
+Create, modify and query video channel state
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfWSVideoChanne\ \ \ 'u
+#include <Performer/pr/pfVideoChannel.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfVideoChannel::pfVideoChannel\fP();
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfVideoChannel::getClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::apply\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::setCallig\fP(pfCalligraphic\ *callig);
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::setFullRect\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::setId\fP(int\ index);
+.nf
+.fi
+.TP
+pfWSVideoChannelInfo
+\f3\%pfVideoChannel::getInfo\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::setOutputOrigin\fP(int\ xo,
+'in +2
+'ll -2
+int\ yo);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::setOutputSize\fP(int\ xs,
+'in +2
+'ll -2
+int\ ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::setScale\fP(float\ xs,
+'in +2
+'ll -2
+float\ ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::setAreaScale\fP(float\ s);
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::setWSWindow\fP(pfWSWindow\ wsWin);
+.nf
+.fi
+.TP
+float
+\f3\%pfVideoChannel::getAreaScale\fP(void);
+.nf
+.fi
+.TP
+pfCalligraphic*
+\f3\%pfVideoChannel::getCallig\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfVideoChannel::getId\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::getOrigin\fP(int\ *xo,
+'in +2
+'ll -2
+int\ *yo);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::getOutputOrigin\fP(const\ int\ *xo,
+'in +2
+'ll -2
+int\ *yo);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::getOutputSize\fP(const\ int\ *xs,
+'in +2
+'ll -2
+int\ *ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::getMinScale\fP(const\ float\ *xs,
+'in +2
+'ll -2
+float\ *ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::getMaxScale\fP(const\ float\ *xs,
+'in +2
+'ll -2
+float\ *ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::getMinDeltas\fP(int\ *_dx,
+'in +2
+'ll -2
+int\ *_dy);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::setMode\fP(int\ _mode,
+'in +2
+'ll -2
+int\ _val);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfVideoChannel::getMode\fP(int\ _mode);
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::getScale\fP(const\ float\ *xs,
+'in +2
+'ll -2
+float\ *ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::getSize\fP(int\ *xs,
+'in +2
+'ll -2
+int\ *ys);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::setScreen\fP(int\ screen);
+.nf
+.fi
+.TP
+int
+\f3\%pfVideoChannel::getScreen\fP(void);
+.nf
+.fi
+.TP
+pfWSWindow
+\f3\%pfVideoChannel::getWSWindow\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::applyVChan\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::bindVChan\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::select\fP(vchan);
+.nf
+.fi
+.TP
+void
+\f3\%pfVideoChannel::unbindVChan\fP(void);
+.nf
+.fi
+.TP
+int
+\f3\%pfVideoChannel::isBound\fP(const\ void);
+.nf
+.fi
+.TP
+int
+\f3\%pfVideoChannel::isActive\fP(const\ void);
+.nf
+.fi
+.TP
+pfVideoChannel *
+\f3\%pfGetCurVChan\fP(void);
+.fi
+
+.Ex
+.nf
+
+/* typedef of X-based Performer Types */
+typedef XSGIvcChannelInfo         *pfWSVideoChannelInfo;
+.Ee
+.fi
+.na
+
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfVideoChannel\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfVideoChannel\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+void\ *arena);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfVideoChannel\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+The \f3\%pfVideoChannel\fP capability is used to query and control the state and
+output area of a hardware video channel.  This support is done through the XSGIvc video
+control X extension for SGI platforms.
+See the \f3\%XSGIvc\fP man page for more information on this library.
+The \f3\%pfVideoChannel\fP only accesses video hardware in the action routines of
+\f3\%pfVideoChannel::apply\fP,
+\f3\%pfVideoChannel::bind\fP, and
+\f3\%pfVideoChannel::unbind\fP.
+All parameters set on the pfVideoChannel take effect turning these actions.
+These actions require that a pfWSWindow be set on the \f3\%pfVideoChannel\fP
+via \f3\%pfVideoChannel::setWSWindow\fP.
+
+\f3\%new\fP(arena) allocates a pfVideoChannel from the specified memory arena,
+or from the heap if \f2arena\fP is NULL.  \f3\%new\fP allocates a pfVideoChannel
+from the default memory arena (see \f3\%pfGetSharedArena\fP).  Like other
+pfObjects, pfVideoChannel cannot be created statically, automatically on
+the stack or in arrays.  pfVideoChannel should be deleted with \f3\%pfDelete\fP
+rather than the delete operator.
+
+\f3\%pfVideoChannel::setMode\fP sets a given mode to
+\f2val\fP where \f2mode\fP may be one of the following:
+.RS
+.TP
+\f3\%PFVCHAN_SYNC\fP
+sets the video boundary upon which changes to the video channel origin and
+size should take effect: \f3\%PFVCHAN_SYNC_SWAP\fP for swapbuffers (the default)
+and \f3\%PFVCHAN_SYNC_FIELD\fP for a field, or vertical retrace, boundary.
+For resizing for load management, the default swapbuffers boundary is
+usually appropriate. Allowing changes to the origin and size take
+effect on the following field boundary allows the panning of video output
+from the visible color buffer asynchronous to drawing and so should be used
+in conjunction with the \f3\%PFVCHAN_AUTO_APPLY\fP mode and doing a
+\f3\%select\fP on the pfVideoChannel.
+.TP
+\f3\%PFVCHAN_AUTO_APPLY\fP
+accepts a boolean value indicating if changes to \f2vchan\fP should be
+applied automatically, as opposed to waiting for
+an explicit call to \f3\%apply\fP. This is done if
+\f2vchan\fP has been selected via
+\f3\%pfVideoChannel::select\fP
+to be the current active pfVideoChannel. The changes
+are not applied by the set routines because those routines may
+be called from an asynchronous process.
+On InfiniteReality changes to the video channel
+must be applied by the draw process so these
+are applied internally by the rendering portion of OpenGL Performer.
+.RE
+\f3\%pfVideoChannel::getMode\fP will return the
+value of the specified \f2mode\fP for \f2vchan\fP.
+
+\f3\%pfVideoChannel::setFullRect\fP will cause the output area
+of the video channel to be reset to its full size.
+
+\f3\%pfVideoChannel::setId\fP will cause the pfVideoChannel to refer
+to the hardware video channel indicated by \f2index\fP.  This is the same index used by the
+XSGIvc routines.
+
+\f3\%pfVideoChannel::setOutputOrigin\fP will set
+the origin of the output area of the video channel to be
+the lower-left channel relative coordinates of \f2xo\fP, \f2yo\fP.
+The actual screen origin of the video channel can be gotten with
+\f3\%pfVideoChannel::getOrigin\fP.
+
+\f3\%pfVideoChannel::setOutputSize\fP will set
+the size of the output area of the video channel to be that
+specified by \f2xs\fP, \f2ys\fP.  The size of the video channel can not be
+set larger than its full size which can be queried with
+\f3\%pfVideoChannel::getSize\fP.
+
+\f3\%pfVideoChannel::setAreaScale\fP will scale
+the X and Y dimensions of the output area of the video channel to
+achieve a scaling of the drawing area by \f2s\fP. The implementation is
+to scale both X and Y by the square root of \f2s\fP, so that compound
+effect on area is \f2s\fP.  For example a 1000-pixel square display area
+scaled by 0.5 would result in a 707-pixel square render area, since
+707*707 is 0.5*1000*1000 (the actual X and Y resolutions are subject
+to hardware constrains as well).  The maximum scale allowed is 1.0
+which will reset the channel output area to its full size.
+
+\f3\%pfVideoChannel::setScale\fP will scale
+the size of the X and Y dimensions output area of the video channel by
+specified by \f2xs\fP, \f2ys\fP. The minimum and and maximum scaling allowed is
+that set by \f3\%pfVideoChannel::setMinScale\fP
+and \f3\%pfVideoChannel::setMaxScale\fP.
+The minimum and maximum scale bounds default to 0.25 and 1.0, respectively.
+
+\f3\%pfVideoChannel::setMinScale\fP will set the
+lower bound on the allowable pixel scale values for the X and Y dimensions
+of the pfVideoChannel.
+
+\f3\%pfVideoChannel::setMaxScale\fP will set the
+upper bound on the allowable pixel scale values for the X and Y dimensions
+of the pfVideoChannel.
+
+\f3\%pfVideoChannel::setWSWindow\fP sets the WSWindow for
+the pfVideoChannel to be \f2wsWin\fP.
+This window should be the WSDrawable that is connected to the main GL
+context being displayed into that video channel.  This can be gotten from a
+pfWindow or pfPipeWindow with
+pfWindow::getWSDrawable\f3\% or
+pfPipeWindow::getWSDrawable\fP, respectively.
+Video channel resize operations will be triggered by the
+swapping of the display buffers for that GL context.
+If \f2wsWin\fP is NULL, it will cause an unbind of the video channel from
+its current WSWindow upon the next call to
+\f3\%pfVideoChannel::apply\fP.
+If \f2wsWin\fP is not null,
+the screen of the pfVideoChannel will be set to that of \f2wsWin\fP.
+
+\f3\%pfVideoChannel::getId\fP will return the video channel
+index of the pfVideoChannel.
+
+\f3\%pfVideoChannel::getInfo\fP will return the XSGIvcChannelInfo
+handle, useful for doing XSGIvc queries directly.
+
+\f3\%pfVideoChannel::getMinDeltas\fP will return the
+minimum resolution of resize for X and Y that the video channel size can
+be changed in \f2dx\fP and \f2dy\fP, respectively.
+
+\f3\%pfVideoChannel::getOutputOrigin\fP will return
+the origin of the output area of the video channel in \f2xo\fP, \f2yo\fP.
+
+\f3\%pfVideoChannel::getOutputSize\fP will return
+the size of the output area of the video channel in \f2xs\fP and \f2ys\fP.
+
+\f3\%pfVideoChannel::getAreaScale\fP will return
+the area scale the video channel. This value represents the ratio of
+drawn to displayed area in pixels. For example a 1000-pixel square
+display scaled to 707-pixels would return an area scale value of
+to 0.5, since 707*707 is 0.5*1000*1000.
+
+\f3\%pfVideoChannel::getScale\fP will return
+the scale of the X and Y dimensions output area of the video channel
+in \f2xs\fP and \f2ys\fP.
+
+\f3\%pfVideoChannel::getMinScale\fP will return
+the lower bound on pixel scale of the X and Y dimensions
+in \f2xs\fP and \f2ys\fP. The default pixel scale lower bound is 0.25.
+
+\f3\%pfVideoChannel::getMaxScale\fP will return
+the upper bound on pixel scale of the X and Y dimensions
+in \f2xs\fP and \f2ys\fP. The default pixel scale upper bound is 1.0.
+
+\f3\%pfVideoChannel::setScreen\fP sets the screen
+number of the pfVideoChannel to \f2screen\fP and
+\f3\%pfVideoChannel::getScreen\fP returns
+the screen number of the pfVideoChannel.
+
+\f3\%pfVideoChannel::getSize\fP will return the full
+size of the video channel in \f2xs\fP and \f2ys\fP.
+
+\f3\%pfVideoChannel::bind\fP forces a bind of the video
+channel to the WSWindow set with
+\f3\%pfVideoChannel::setWSWindow\fP.
+
+\f3\%pfVideoChannel::unbind\fP forces an unbind of the video
+from its current WSWindow.  This will also cause the video channel to
+reset its output area to the configuration it had before the channel
+was bound.
+
+\f3\%pfVideoChannel::isBound\fP returns a boolean
+value indicating whether or not the the pfVideoChannel
+is currently bound to a window and able to be resized.
+
+\f3\%pfVideoChannel::isActive\fP returns a boolean
+value indicating whether or not the the pfVideoChannel
+is currently active and able to produce video output.
+
+\f3\%pfVideoChannel::select\fP makes \f2vchan\fP
+the current pfVideoChannel in the process. This should be done in
+a rendering process if the purpose is for using the \f3\%PFVCHAN_AUTO_APPLY\fP
+mode.
+
+\f3\%pfGetCurVChan\fP will return a pointer to the current pfVideoChannel.
+
+\f3\%pfVideoChannel::apply\fP will apply the current
+origin and size parameters to the currently selected video channel.
+A bind of the video channel to the specified WSWindow will be automatically
+done if necessary.
+
+\f3\%pfVideoChannel::setCallig\fP set the \f2callig\fP
+to use with this pfVideoChannel. If a light-point board (see pfCalligraphic)
+has been initialized before pfConfig, then each pfVideoChannel automatically
+create a pfCalligraphic with its screen as the Light Point Board id, and
+its display id as the channel to use on the Light Point Board.
+
+\f3\%pfVideoChannel::getCallig\fP returns the
+pfCalligraphic in use with this pfVideoChannel, or NULL if none are
+used (so only Raster Light Points are available).
+
+.SH NOTES
+
+
+pfVideoChannel functionality is not currently supported under Linux.
+
+An XSGIvc video channel may only be bound to a single window at a time on the system.
+Only  a single pfVideoChannel may bind a hardware video channel.
+
+On InfiniteReality, changes to video channel origin and size require an active graphics
+context and so should be made in a rendering process to avoid a graphics context change
+which can be expensive.
+
+See the sample program /usr/share/Performer/src/pguide/libpr/C/queryvchan.c
+for an example of how to query general video channel attributes.
+See the sample program /usr/share/Performer/src/pguide/libpr/C/vchan.c for
+a basic resizing example using pfVideoChannels.
+
+.SH SEE ALSO
+pfDelete,
+pfDispList,
+pfGetNumScreenVChans,
+pfState,
+pfWindow,
+XSGIvc,
+glXSGIvcQueryChannelInfo,
+glXBindChannelToWindowSGIX.

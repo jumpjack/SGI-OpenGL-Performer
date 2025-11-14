@@ -1,0 +1,508 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfGUIViewer" "3pf"
+.SH NAME
+.upperok
+.B pfGUIViewer
+\- 
+Abstract base class for all pfViewers which require interaction with X
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType\ *\ \ \ 'u
+#include <Performer/pfx/pfGUIViewer.h>
+.nf
+.fi
+.TP
+\ 
+\f3\%pfGUIViewer::pfGUIViewer\fP(pfPipe*\ p\ =\ NULL,
+'in +2
+'ll -2
+int\ numChannels\ =\ 1,
+int\ stereoMode\ =\ PFVIEWER_MONO);
+.in
+.ll
+.nf
+.fi
+.TP
+static pfType *
+\f3\%pfGUIViewer::getClassType\fP(void);
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfGUIViewer::addWorkProc\fP()\ =\ 0;
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfGUIViewer::removeWorkProc\fP()\ =\ 0;
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfGUIViewer::guiMainLoop\fP()\ =\ 0;
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfGUIViewer::show\fP()\ =\ 0;
+.nf
+.fi
+.TP
+int
+\f3\%pfGUIViewer::mapUnmapCB\fP(int\ evenType);
+.nf
+.fi
+.TP
+void*
+\f3\%pfGUIViewer::getWidget\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfGUIViewer::setWidget\fP(void*\ widget);
+.nf
+.fi
+.TP
+void
+\f3\%pfGUIViewer::getMainWindow\fP();
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfGUIViewer\fP is
+derived from the parent class \f3\%pfViewer\fP,
+so each of these member functions of
+class \f3\%pfViewer\fP
+are also directly usable with objects
+of class \f3\%pfGUIViewer\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfViewer\fP.
+
+.PD 0
+.TP \w'pfLightSource*\ \ \ 'u
+pfLightSource*
+\f3\%pfViewer::getHeadLight\fP()\ const;
+.PD 0
+.TP
+void
+\f3\%pfViewer::setHeadLight\fP(pfLightSource\ *headlight);
+.PD 0
+.TP
+pfEarthSky *
+\f3\%pfViewer::getESky\fP()\ const;
+.PD 0
+.TP
+void
+\f3\%pfViewer::setESky\fP(pfEarthSky\ *eSky);
+.PD 0
+.TP
+void
+\f3\%pfViewer::loadModel\fP(char\ *filename,
+'in +2
+'ll -2
+int\ optimize\ =\ 1);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfViewer::setSceneGraph\fP(pfNode\ *newRoot,
+'in +2
+'ll -2
+int\ optimize\ =\ 0);
+.in
+.ll
+.PD 0
+.TP
+pfNode *
+\f3\%pfViewer::getSceneGraph\fP()\ const;
+.PD 0
+.TP
+pfChannel *
+\f3\%pfViewer::getChannel\fP(int\ i\ =\ 0);
+.PD 0
+.TP
+int
+\f3\%pfViewer::getNumChannels\fP()\ const;
+.PD 0
+.TP
+pfPipeWindow*
+\f3\%pfViewer::getPipeWindow\fP()\ const;
+.PD 0
+.TP
+void
+\f3\%pfViewer::resetToHomePosition\fP();
+.PD 0
+.TP
+void
+\f3\%pfViewer::saveHomePosition\fP();
+.PD 0
+.TP
+pfScene*
+\f3\%pfViewer::getScene\fP(int\ whichChannel\ =\ 0)\ const;
+.PD 0
+.TP
+int
+\f3\%pfViewer::getWidth\fP()\ const;
+.PD 0
+.TP
+int
+\f3\%pfViewer::getHeight\fP()\ const;
+.PD 0
+.TP
+void
+\f3\%pfViewer::setWidth\fP(int\ width);
+.PD 0
+.TP
+void
+\f3\%pfViewer::setHeight\fP(int\ height);
+.PD 0
+.TP
+void
+\f3\%pfViewer::setWinSizes\fP(int\ width,
+'in +2
+'ll -2
+int\ height);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfViewer::setOriginSize\fP(int\ origX,
+'in +2
+'ll -2
+int\ origY,
+orig\ width,
+int\ height);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfViewer::getXOrigin\fP()\ const;
+.PD 0
+.TP
+void
+\f3\%pfViewer::getYOrigin\fP()\ const;
+.PD 0
+.TP
+Window
+\f3\%pfViewer::getXWin\fP();
+.PD 0
+.TP
+Window
+\f3\%pfViewer::getGXWin\fP();
+.PD 0
+.TP
+void
+\f3\%pfViewer::setDisplay\fP(Display\ *);
+.PD 0
+.TP
+Display*
+\f3\%pfViewer::getDisplay\fP()\ const;
+.PD 0
+.TP
+pfCoord&
+\f3\%pfViewer::getView\fP();
+.PD 0
+.TP
+void
+\f3\%pfViewer::setInterOcularDistance\fP(float\ distance);
+.PD 0
+.TP
+void
+\f3\%pfViewer::setConvergenceRatio\fP(float\ ratio);
+.PD 0
+.TP
+void
+\f3\%pfViewer::setView\fP(pfCoord&\ view);
+.PD 0
+.TP
+pfDrawAction *
+\f3\%pfViewer::getDrawAction\fP(int\ i\ =\ 0);
+.PD 0
+.TP
+void
+\f3\%pfViewer::setDrawAction\fP(int\ i,
+'in +2
+'ll -2
+pfDrawAction\ *drawAction);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfViewer::getStereoMode\fP();
+.PD 0
+.TP
+void
+\f3\%viewAll\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfViewer::show\fP();
+.PD 0
+.TP
+void
+\f3\%pfViewer::setLoadNewModelFlag\fP(int\ flag);
+.PD 0
+.TP
+void
+\f3\%pfViewer::setLoadFilename\fP(const\ char\ *filename);
+.PD 0
+.TP
+void
+\f3\%pfViewer::setXWin\fP(Window\ win);
+.PD 0
+.TP
+void
+\f3\%pfViewer::setGXWin\fP(Window\ win);
+
+.PD
+.PP
+Since the class
+\f3\%pfViewer\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfGUIViewer\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfGUIViewer\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+
+A \f3\%pfGUIViewer\fP is an abstract base class which derives from \f3\%pfViewer\fP and describes the functionality that one must implement if interested in developing new classes which are based on \f3\%pfPipeWindows\fP of type \f3\%PFWIN_TYPE_X\fP. This class is ideal for developing viewers which require integrating OpenGL Performer applications with GUI toolkits such as OSF/Motif, Viewkit, GTK, etc ...
+
+As samples of how this can be done, the libpfx library provides three classes which derive from \f3\%pfGUIViewer\fP:
+
+.RS
+\f3\%pfMotifViewer\fP
+.br
+\f3\%pfViewkitViewer\fP
+.br
+\f3\%pfGTKViewer\fP
+.RE
+
+In order to implement your own \f3\%pfGUIViewer\fP you must implement the following methods:
+
+.RS
+\f3\%pfGUIViewer::addWorkProc()\fP
+.br
+\f3\%pfGUIViewer::removeWorkProc()\fP
+.br
+\f3\%pfGUIViewer::guiMainLoop()\fP
+.br
+\f3\%pfGUIViewer::show()\fP
+.RE
+
+The \f3\%pfGUIViewer::addWorkProc()\fP method must wrap the GUIs function for adding a work procedure that will call \f3\%pfViewerManager::simFrame()\fP. For example, using Xt, this function is simply a call to \f3\%XtAppAddWorkProc(appContext,(XtWorkProc)pfViewerManager::simFrame(),0)\fP;.  Note that in addition to specifying the work procedure, you need to specify (in the constructor for the class) what the return value for this work procedure should be in order for the GUI toolkit to continue executing this work procedure. For Xt based applications, this is FALSE and for GTK based applications, this value is TRUE. It must be set via the \f3\%pfViewerManager::setReturnValueForCallbacks()\fP static method. Note that this is the value that is returned by \f3\%pfViewerManager::simFrame()\fP and is of no importance if you have forked the draw proc by using \f3\%PFVMAN_FORK_GUI\fP parameter in \f3\%pfViewerManager::config()\fP.
+
+The \f3\%pfGUIViewer::removeWorkProc()\fP method must wrap the GUIs function for removing the work procedure that was added via \f3\%pfGUIViewer::addWorkProc()\fP. For Xt based applications this involves a call to \f3\%XtAppRemoveWorkProc()\fP.
+
+The \f3\%pfGUIViewer::guiMainLoop()\fP method must wrap the GUIs toolkit's function for invoking the main application loop. For Xt based applications, this involves a call to \f3\%XtAppMainLoop()\fP. Note the the application should not call \f3\%pfGUIViewer::guiMainLoop()\fP directly. This method will get invoked appropriately by the \f3\%pfViewerManager\fP.
+
+The final method that must be implemented in order to derive from \f3\%pfGUIViewer\fP is \f3\%pfGUIViewer::show()\fP. This method takes care of mapping the window onto the screen and setting the Window IDs that will be used by OpenGL Performer to do it's rendering. For example, when developping an Xt based version of this viewer, one could implement the show method as follows:
+
+.RS
+XtRealizeWidget(_topLevel);
+.br
+XSync(XtDisplay(_topLevel), FALSE);
+.br
+setXWin(XtWindow(_topLevel));
+.br
+setGXWin(XtWindow(_glWidget));
+.RE
+
+Note that one must specify in this function (or earlier if known) the Window IDs for both the X Window and GFX Window which OpenGL Performer will use for rendering. In the example above, the \f2_topLevel\fP widget corresponds to the application's top level widget whereas the the \f2_glWidget\fP corresponds to the widget of type \f3\%glwMDrawingAreaWidgetClass\fP (in the case of OSF/Motif) where the rendering will occur.
+
+Last but not least, in the constructor for the \f3\%pfGUIviewer\fP derived class, you must add an event handler that will get called when windows get mapped and/or unmapped. This can be done for Xt based applications via \f3\%XtAddEventHandler()\fP and using a \f2StructureNotifyMask\fP as event mask. The implementation for the callback function should be of the form:
+
+.Ex
+.nf
+
+class yourClass : public pfGUIViewer {
+protected:
+        ...
+        static void getTopInput(Widget *,void *,XEvent *);
+        ...
+};
+
+void yourClass::getTopInput(Widget *,
+                            void *callData,
+                            XEvent *event)
+{
+  pfGUIViewer *v = (pfGUIViewer *)callData;
+  switch(event->type) {
+    case MapNotify: v->mapUnmapCB(PFGUI_MAP); break;
+    case UnmapNotify: v->mapUnmapCB(PFGUI_UNMAP); break;
+    default: break;
+  }
+}
+.Ee
+.fi
+.na
+
+
+This instructs the \f3\%pfGUIviewer\fP to take appropriate action (such temporarily stopping the draw process, or adding/removing work procedures) when the window is unmapped and resuming the process when the window is remapped.
+
+
+.SH NOTES
+
+Due to packaging issues, for the beta release of libpfx on IRIX, support for the \f3\%pfGTKViewer\fP has been disabled. On Linux, support for \f3\%pfViewkitViewer\fP has been disabled for the same reason.
+
+Also noteworthy, it is not currently possible to mix \f3\%pfGUIViewers\fP of more than one type in a given application.
+
+The libpfx source code, object code and documentation are provided as
+unsupported software.  Routines are subject to change in future releases.
+
+The most recent version of this software may be found at the following URL:
+http://oss.sgi.com/projects/performer/.
+
+.SH SEE ALSO
+pfMotifViewer,
+pfViewkitViewer,
+pfGTKViewer,
+pfViewer,
+pfViewerManager

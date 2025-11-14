@@ -1,0 +1,316 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfJunction" "3pf"
+.SH NAME
+.upperok
+.B pfNewJunction,
+.B pfGetJunctionClassType,
+.B pfJunctionAddEndPt,
+.B pfGetJunctionSpokeCount,
+.B pfGetJunctionSurface,
+.B pfGetJunctionLoop,
+.B pfGetJunctionTrimCurve,
+.B pfGetJunctionWhichEndPt
+\- 
+The end points of boundaries.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfJunction\ *\ \ \ 'u
+#include <Performer/pf.h>
+.nf
+.fi
+.TP
+pfJunction *
+\f3\%pfNewJunction\fP(void\ *arena);
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfGetJunctionClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfJunctionAddEndPt\fP(pfJunction*\ junction,
+'in +2
+'ll -2
+int\ i,
+pfParaSurface\ *sur,
+int\ trimLoop,
+int\ trimCurve,
+int\ which\ );
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetJunctionSpokeCount\fP(pfJunction*\ junction);
+.nf
+.fi
+.TP
+int
+\f3\%pfGetJunctionSurface\fP(pfJunction*\ junction,
+'in +2
+'ll -2
+int\ i\ );
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetJunctionLoop\fP(pfJunction*\ junction,
+'in +2
+'ll -2
+int\ i\ );
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetJunctionTrimCurve\fP(pfJunction*\ junction,
+'in +2
+'ll -2
+int\ i\ );
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetJunctionWhichEndPt\fP(pfJunction*\ junction,
+'in +2
+'ll -2
+int\ i\ );
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfJunction\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfJunction\fP.
+Casting an object of class \f3\%pfJunction\fP
+to an object of class \f3\%pfObject\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfJunction\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH DESCRIPTION
+
+
+A junction is one or more boundaries that come together at a single point
+in 3D space. To ensure the topological integrity of this arrangment
+the boundaries' (\f3\%pfBoundary\fP)
+endpoints point to an \f3\%pfJunction\fP structure and visa-versa.
+\f3\%pfJunction\fP contains the information on all the
+boundaries that meet at this junction.
+For each boundary, it has
+a flag indicating which end point is the relevant end point.
+\f3\%pfJunction\fP is similar to
+\f3\%pfBoundary\fP, except that it holds a list of boundaries that meet at a
+junction.  Like an \f3\%pfBoundary\fP, \f3\%pfJunction\fP
+also holds the model coordinates of the junction.
+
+\f3\%pfNewJunction\fP creates and returns a handle to a pfJunction.  \f2arena\fP
+specifies a malloc arena out of which the pfJunction is allocated or
+\f3\%NULL\fP for allocation off the process heap.  pfJunctions can be
+deleted with \f3\%pfDelete\fP.
+
+\f3\%pfGetJunctionClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfJunction\fP. the \f3\%pfType\fP* returned
+by \f3\%pfGetJunctionClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking \f3\%pfGetType\fP on any instance of class
+\f3\%pfJunction\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use \f3\%pfIsOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+\f3\%pfJunctionAddEndPt\fP adds a new spoke to the surface list where \f3\%surface\fP corresponds to the surface index to the surface list, \f3\%trimLoop\fP refers to the trim loop index of \f3\%surface\fP, \f3\%trimCurve\fP corresponds to the trim curve index with the trim lopp and \f3\%which\fP corresponds to which end (\f2PFEND_POINT_BEGIN\fP or \f2PFEND_POINT_END\fP) of the curve is a junction.
+
+\f3\%pfGetJunctionSpokeCount\fP
+returns the number of surfaces that meet at this junction.
+
+\f3\%pfGetJunctionSurface\fP returns
+information associated with the \f3\%i\fP'th spoke.
+
+\f3\%pfGetJunctionLoop\fP returns the loop
+number of the \f3\%i\fP'th spoke.
+
+\f3\%pfGetJunctionTrimCurve\fP gets the
+trim curve number of the \f3\%i\fP'th spoke.
+
+\f3\%pfGetJunctionWhichEndPt\fP gets the
+information on which end point of the \f3\%i\fP'th spoke. Will be either
+\f2PFEND_POINT_BEGIN\fP or \f2PFEND_POINT_END\fP.
+
+.SH SEE ALSO
+pfTopo,
+pfCurve2d,
+pfEdge,
+pfDisCurve2d,
+pfDisCurve3d,
+pfParaSurface

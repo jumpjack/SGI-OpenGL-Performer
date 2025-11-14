@@ -1,0 +1,759 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfCircle2d" "3pf"
+.SH NAME
+.upperok
+.B pfGetCircle2dClassType,
+.B pfNewCircle2d,
+.B pfCircle2dRadius,
+.B pfGetCircle2dRadius,
+.B pfCircle2dEvalPt,
+.B pfCircle2dEvalTan,
+.B pfCircle2dEvalCurv,
+.B pfCircle2dEvalNorm,
+.B pfCircle2dEvalAll
+\- 
+A two-dimensional parametric circle
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfCircle2d\ *\ \ \ 'u
+#include <Performer/pf.h>
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfGetCircle2dClassType\fP(void);
+.nf
+.fi
+.TP
+pfCircle2d *
+\f3\%pfNewCircle2d\fP(void\ *arena);
+.nf
+.fi
+.TP
+void
+\f3\%pfCircle2dRadius\fP(pfCircle2d\ *circle,
+'in +2
+'ll -2
+pfReal\ radius);
+.in
+.ll
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfGetCircle2dRadius\fP(pfCircle2d\ *circle);
+.nf
+.fi
+.TP
+void
+\f3\%pfCircle2dEvalPt\fP(pfCircle2d\ *circle,
+'in +2
+'ll -2
+pfReal\ u,
+pfReal\ v,
+pfVec2\ &pnt);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCircle2dEvalTan\fP(pfCircle2d\ *circle,
+'in +2
+'ll -2
+pfReal\ u,
+pfReal\ v,
+pfVec2\ &tan);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCircle2dEvalCurv\fP(pfCircle2d\ *circle,
+'in +2
+'ll -2
+pfReal\ u,
+pfReal\ v,
+pfReal\ *curv);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCircle2dEvalNorm\fP(pfCircle2d\ *circle,
+'in +2
+'ll -2
+pfReal\ u,
+pfReal\ v,
+pfVec2\ &norm);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCircle2dEvalAll\fP(pfCircle2d\ *circle,
+'in +2
+'ll -2
+pfVec2\ &pnt,
+pfVec2\ &tan,
+pfReal\ *curv,
+pfVec2\ &norm);
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfCircle2d\fP is
+derived from the parent class \f3\%pfCurve2d\fP,
+so each of these member functions of
+class \f3\%pfCurve2d\fP
+are also directly usable with objects
+of class \f3\%pfCircle2d\fP.
+Casting an object of class \f3\%pfCircle2d\fP
+to an object of class \f3\%pfCurve2d\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfCurve2d\fP.
+
+.PD 0
+.TP \w'pfReal\ \ \ 'u
+void
+\f3\%pfCurve2dBeginT\fP(pfCurve2d\ *curve,
+'in +2
+'ll -2
+pfReal\ t);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfCurve2dEndT\fP(pfCurve2d\ *curve,
+'in +2
+'ll -2
+pfReal\ t);
+.in
+.ll
+.PD 0
+.TP
+pfReal
+\f3\%pfGetCurve2dBeginT\fP(pfCurve2d\ *curve);
+.PD 0
+.TP
+pfReal
+\f3\%pfGetCurve2dEndT\fP(pfCurve2d\ *curve);
+.PD 0
+.TP
+void
+\f3\%pfCurve2dSetClosed\fP(pfCurve2d\ *curve,
+'in +2
+'ll -2
+pfLoop\ loopVal);
+.in
+.ll
+.PD 0
+.TP
+pfLoop
+\f3\%pfGetCurve2dClosed\fP(pfCurve2d\ *curve);
+.PD 0
+.TP
+void
+\f3\%pfCurve2dClosedTol\fP(pfCurve2d\ *curve,
+'in +2
+'ll -2
+pfReal\ tol);
+.in
+.ll
+.PD 0
+.TP
+pfReal
+\f3\%pfGetCurve2dClosedTol\fP(pfCurve2d\ *curve);
+.PD 0
+.TP
+void
+\f3\%pfCurve2dEvalPt\fP(pfCurve2d\ *curve,
+'in +2
+'ll -2
+pfReal\ t,
+pfVec2\ &pt);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfCurve2dEvalTan\fP(pfCurve2d\ *curve,
+'in +2
+'ll -2
+pfReal\ t,
+pfVec2\ &pt);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfCurve2dEvalNorm\fP(pfCurve2d\ *curve,
+'in +2
+'ll -2
+pfReal\ t,
+pfVec2\ &pt);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfCurve2dEvalCurv\fP(pfCurve2d\ *curve,
+'in +2
+'ll -2
+pfReal\ *curv);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfCurve2dEvalAll\fP(pfCurve2d\ *curve,
+'in +2
+'ll -2
+pfReal\ t,
+pfVec2\ &pt,
+pfVec2\ &tan,
+pfReal\ *curv,
+pfVec2\ norm);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfCurve2d\fP is itself derived from
+the parent class \f3\%pfRep\fP, objects
+of class \f3\%pfCircle2d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfRep\fP.
+
+.PD 0
+.TP \w'void\ \ \ 'u
+void
+\f3\%pfRepOrigin\fP(pfRep\ *rep,
+'in +2
+'ll -2
+const\ pfVec3\ origin);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfRepOrient\fP(pfRep\ *rep,
+'in +2
+'ll -2
+const\ pfMatrix\ mat);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetRepOrigin\fP(pfRep\ *rep,
+'in +2
+'ll -2
+pfVec3*\ origin);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetRepOrient\fP(pfRep\ *rep,
+'in +2
+'ll -2
+pfMatrix\ *mat);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfRep\fP is itself derived from
+the parent class \f3\%pfGeode\fP, objects
+of class \f3\%pfCircle2d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfGeode\fP.
+
+.PD 0
+.TP \w'pfGeoSet\ *\ \ \ 'u
+int
+\f3\%pfAddGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfRemoveGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfInsertGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+int\ index,
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfReplaceGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ old,
+pfGeoSet*\ new);
+.in
+.ll
+.PD 0
+.TP
+pfGeoSet *
+\f3\%pfGetGSet\fP(const\ pfGeode*\ geode,
+'in +2
+'ll -2
+int\ index);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNumGSets\fP(const\ pfGeode*\ geode);
+
+.PD
+.PP
+Since the class
+\f3\%pfGeode\fP is itself derived from
+the parent class \f3\%pfNode\fP, objects
+of class \f3\%pfCircle2d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfNode\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfGroup *
+\f3\%pfGetParent\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNumParents\fP(const\ pfNode\ *node);
+.PD 0
+.TP
+void
+\f3\%pfNodeBSphere\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSphere\ *bsph,
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNodeBSphere\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSphere\ *bsph);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfClone\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfBufferClone\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode,
+pfBuffer\ *buf);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfFlatten\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNodeName\fP(pfNode\ *node,
+'in +2
+'ll -2
+const\ char\ *name);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetNodeName\fP(const\ pfNode\ *node);
+.PD 0
+.TP
+pfNode*
+\f3\%pfFindNode\fP(pfNode\ *node,
+'in +2
+'ll -2
+const\ char\ *pathName,
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfLookupNode\fP(const\ char\ *name,
+'in +2
+'ll -2
+pfType*\ type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNodeIsectSegs\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSegSet\ *segSet,
+pfHit\ **hits[]);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravMask\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ which,
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.PD 0
+.TP
+uint
+\f3\%pfGetNodeTravMask\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravFuncs\fP(pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+pfNodeTravFuncType\ pre,
+pfNodeTravFuncType\ post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetNodeTravFuncs\fP(const\ pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+pfNodeTravFuncType\ *pre,
+pfNodeTravFuncType\ *post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravData\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ which,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetNodeTravData\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravMode\fP(pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNodeTravMode\fP(const\ pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+int\ mode);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfNode\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfCircle2d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfCircle2d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH DESCRIPTION
+
+\f2pfCircle2d\fP defines a two dimensional circle parametrized on t:
+
+.br
+u(t) = radius * cos(t);
+.br
+v(t) = radius * sin(t);
+.br
+
+The default domain is [0, 2*pi].
+
+The circle is subject to rotation and translation by the matrix
+\f3\%orientation\fP and vector \f3\%origin\fP, which are members of the
+super class \f2pfRep\fP. If \f3\%orientation\fP isn't set, \f2evalTan\fP,
+\f2evalNorm\fP and \f2evalCurv\fP are functionally calculated. The
+normal is the vector from the origin to the poiint on the circle.
+When \f3\%orientation\fP is set, \f2evalTan\fP, \f2evalCurv\fP are calculated
+by finite difference method which is subject to numerical errors.
+The normal could be reversed depending on the direction of
+the circle.
+
+\f3\%pfGetCircle2dClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfCircle2d\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfGetCircle2dClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking \f3\%pfGetType\fP on any instance of class
+\f3\%pfCircle2d\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use \f3\%pfIsOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+\f3\%pfNewCircle2d\fP creates an instance
+of an \f2pfCircle2d\fP with \f3\%radius\fP set to 1. By default the parametric domain is defined as [0, 2*pi].
+
+
+\f3\%pfCircle2dRadius\fP sets the radius of the
+circle to \f3\%radius\fP.
+
+\f3\%pfGetCircle2dRadius\fP returns the value
+of the circle's radius.
+
+\f3\%pfCircle2dEvalPt\fP
+Computes the point on the circle. The result is put in \f3\%pnt\fP. Notice
+that there is a translation by \f3\%origin\fP, which is the member of the
+superclass \f2pfRep\fP.
+
+\f3\%pfCircle2dEvalTan\fP
+Computes the derivatives (-r*sin(t), r*cos(t)) and puts the result in \f3\%tan\fP.
+
+\f3\%pfCircle2dEvalCurv\fP
+Computes the curvature and stores it in \f3\%curv\fP. The curvature is the
+inverse of the radius and is cached as a member \f3\%curvature\fP. If the
+orientation matrix is set, it is calculated by finite difference method.
+
+\f3\%pfCircle2dEvalNorm\fP
+Computes the principal normal of the circle and stores it in \f3\%norm\fP.
+
+\f3\%pfCircle2dEvalAll\fP
+Evaluates the point, tangent, curvature and normal.
+
+.SH SEE ALSO
+pfRep,
+pfGeode,
+pfCurve2d

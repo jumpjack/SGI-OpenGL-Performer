@@ -1,0 +1,792 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfIBRnode" "3pf"
+.SH NAME
+.upperok
+.B pfNewIBRnode,
+.B pfIBRnodeIBRtexture,
+.B pfGetIBRnodeIBRtexture,
+.B pfIBRnodeFlags,
+.B pfGetIBRnodeFlags,
+.B pfIBRnodeAngles,
+.B pfGetIBRnodeAngles,
+.B pfGetIBRnodeNumAngles,
+.B pfIBRnodeProxyTexCoords,
+.B pfGetIBRnodeProxyTexCoords
+\- 
+Represents an object by an precomputed image from a close view.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfIBRtexture\ *\ \ \ 'u
+#include <Performer/pf.h>
+.nf
+.fi
+.TP
+pfIBRnode *
+\f3\%pfNewIBRnode\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfIBRnodeIBRtexture\fP(pfIBRnode*\ ibrnode,
+'in +2
+'ll -2
+pfIBRtexture\ *tex);
+.in
+.ll
+.nf
+.fi
+.TP
+pfIBRtexture *
+\f3\%pfGetIBRnodeIBRtexture\fP(pfIBRnode*\ ibrnode);
+.nf
+.fi
+.TP
+void
+\f3\%pfIBRnodeFlags\fP(pfIBRnode*\ ibrnode,
+'in +2
+'ll -2
+int\ which,
+int\ value);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetIBRnodeFlags\fP(const\ pfIBRnode*\ ibrnode,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfIBRnodeAngles\fP(pfIBRnode*\ ibrnode,
+'in +2
+'ll -2
+int\ i,
+float\ horAngle,
+float\ verAngle);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetIBRnodeAngles\fP(pfIBRnode*\ ibrnode,
+'in +2
+'ll -2
+int\ i,
+float\ &\ horAngle,
+float\ &\ verAngle);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetIBRnodeNumAngles\fP(pfIBRnode*\ ibrnode);
+.nf
+.fi
+.TP
+void
+\f3\%pfIBRnodeProxyTexCoords\fP(pfIBRnode*\ ibrnode,
+'in +2
+'ll -2
+pfVec2\ ***texCoords);
+.in
+.ll
+.nf
+.fi
+.TP
+pfVec2***
+\f3\%pfGetIBRnodeProxyTexCoords\fP(pfIBRnode*\ ibrnode);
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfIBRnode\fP is
+derived from the parent class \f3\%pfBillboard\fP,
+so each of these member functions of
+class \f3\%pfBillboard\fP
+are also directly usable with objects
+of class \f3\%pfIBRnode\fP.
+Casting an object of class \f3\%pfIBRnode\fP
+to an object of class \f3\%pfBillboard\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfBillboard\fP.
+
+.PD 0
+.TP \w'pfFlux\ *\ \ \ 'u
+void
+\f3\%pfBboardPos\fP(pfBillboard*\ bill,
+'in +2
+'ll -2
+int\ i,
+const\ pfVec3\ xyzOrigin);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetBboardPos\fP(pfBillboard*\ bill,
+'in +2
+'ll -2
+int\ i,
+pfVec3\ xyzOrigin);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfBboardPosFlux\fP(pfBillboard*\ bill,
+'in +2
+'ll -2
+pfFlux\ *flux);
+.in
+.ll
+.PD 0
+.TP
+pfFlux *
+\f3\%pfGetBboardPosFlux\fP(pfBillboard*\ bill);
+.PD 0
+.TP
+void
+\f3\%pfBboardMode\fP(pfBillboard*\ bill,
+'in +2
+'ll -2
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetBboardMode\fP(pfBillboard*\ bill,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfBboardAxis\fP(pfBillboard*\ bill,
+'in +2
+'ll -2
+const\ pfVec3\ axis);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetBboardAxis\fP(pfBillboard*\ bill,
+'in +2
+'ll -2
+pfVec3\ axis);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfBillboard\fP is itself derived from
+the parent class \f3\%pfGeode\fP, objects
+of class \f3\%pfIBRnode\fP can also be used
+with these functions designed for
+objects of class \f3\%pfGeode\fP.
+
+.PD 0
+.TP \w'pfGeoSet\ *\ \ \ 'u
+int
+\f3\%pfAddGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfRemoveGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfInsertGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+int\ index,
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfReplaceGSet\fP(pfGeode*\ geode,
+'in +2
+'ll -2
+pfGeoSet*\ old,
+pfGeoSet*\ new);
+.in
+.ll
+.PD 0
+.TP
+pfGeoSet *
+\f3\%pfGetGSet\fP(const\ pfGeode*\ geode,
+'in +2
+'ll -2
+int\ index);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNumGSets\fP(const\ pfGeode*\ geode);
+
+.PD
+.PP
+Since the class
+\f3\%pfGeode\fP is itself derived from
+the parent class \f3\%pfNode\fP, objects
+of class \f3\%pfIBRnode\fP can also be used
+with these functions designed for
+objects of class \f3\%pfNode\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfGroup *
+\f3\%pfGetParent\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ i);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNumParents\fP(const\ pfNode\ *node);
+.PD 0
+.TP
+void
+\f3\%pfNodeBSphere\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSphere\ *bsph,
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNodeBSphere\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSphere\ *bsph);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfClone\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfBufferClone\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode,
+pfBuffer\ *buf);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfFlatten\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNodeName\fP(pfNode\ *node,
+'in +2
+'ll -2
+const\ char\ *name);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetNodeName\fP(const\ pfNode\ *node);
+.PD 0
+.TP
+pfNode*
+\f3\%pfFindNode\fP(pfNode\ *node,
+'in +2
+'ll -2
+const\ char\ *pathName,
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfLookupNode\fP(const\ char\ *name,
+'in +2
+'ll -2
+pfType*\ type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNodeIsectSegs\fP(pfNode\ *node,
+'in +2
+'ll -2
+pfSegSet\ *segSet,
+pfHit\ **hits[]);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravMask\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ which,
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.PD 0
+.TP
+uint
+\f3\%pfGetNodeTravMask\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravFuncs\fP(pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+pfNodeTravFuncType\ pre,
+pfNodeTravFuncType\ post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfGetNodeTravFuncs\fP(const\ pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+pfNodeTravFuncType\ *pre,
+pfNodeTravFuncType\ *post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravData\fP(pfNode\ *node,
+'in +2
+'ll -2
+int\ which,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetNodeTravData\fP(const\ pfNode\ *node,
+'in +2
+'ll -2
+int\ which);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNodeTravMode\fP(pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGetNodeTravMode\fP(const\ pfNode*\ node,
+'in +2
+'ll -2
+int\ which,
+int\ mode);
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfNode\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfIBRnode\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfIBRnode\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH DESCRIPTION
+
+A pfIBRnode is used for very complex objects. Unlike a pfBillboard,
+a parent class of pfIBRnode, the texture on pfGeoSets of a pfIBRnode
+is not static, but it changes based on the view direction for
+each pfGeoSet. This is a basic technique used in image based rendering
+where a complex object is represented by a set of images taken from
+many directions around the object. When the object is rendered
+for each view direction several closest views are blended together.
+
+\f3\%pfNewIBRnode\fP creates and returns a handle to a pfIBRnode.  Like
+other pfNodes, pfIBRnodes are always allocated from shared
+memory and can be deleted using \f3\%pfDelete\fP.
+
+Each pfIBRnode has associated a single pfIBRtexture
+with it that stores a set of images of the complex object as viewed
+from different directions. Each pfGeoSet is then
+rendered with a texture representing the view of the object
+from the given direction.
+A pfIBRtexture is specified using
+\f3\%pfIBRnodeIBRtexture\fP.
+
+The initial orientation of the complex object can be controlled
+by specifying the rotation from horizontal plane and from vertical plane
+for each pfGeoSet, using
+\f3\%pfIBRnodeAngles\fP.
+These angles are very useful in case of trees, for example, because
+you can use different angles for each instance of the tree. The
+trees then appear different although they all use the same pfIBRtexture.
+The first value is ignored in case only one ring of views around the
+object is used.
+
+An pfIBRnode has to be set up so that the pfIBRtexture applied to it
+can modify properly the image at each frame. For this purpose, the
+user has to set the texture of the pfGeoState associated with each pfGeoSet
+of the pfIBRnode to the texture returned by
+\f3\%pfGetIBRtextureDefaultTexture\fP.
+If the pfIBRtexture has the flag PFIBR_USE_REG_COMBINERS set
+multitexturing should be enabled and texture coordinates for additional
+texture units have to be specified. See file sample/pguide/C++/IBRnode.C
+for an example.
+If the pfIBRtexture has the flag PFIBR_3D_VIEWS enabled, set the
+billboard rotation (PFBB_ROT) to PFBB_AXIAL_ROT.
+
+\f3\%pfGetIBRnodeClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfIBRnode\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfGetIBRnodeClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking \f3\%pfGetType\fP on any instance of class
+\f3\%pfIBRnode\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use \f3\%pfIsOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+LIMITATIONS
+
+Currently, a pfIBRtexture applied to a pfIBRnode is not properly rotated
+when the pfIBRnode is viewed from the top. This may result in visible
+rotation of the texture with respect to the ground.
+
+PFIBRNODE WITH PROXY
+
+By default it is assumed that the geosets of the pfIBRnode specify
+rectangles that are always facing the viewer (like billboards).
+This approach is very fast but it requires a large number of views to
+limit the artifacts due to the differences between the neighboring views.
+
+To reduce the number of views required to obtain a reasonable image of
+the complex object from any direction we can use an a shape that approximates
+the surface of the complex object instead of a billboard.
+This shape is called a proxy. The closer the proxy is to the original
+surface the fewer views of the objects are required. Optimally one creates
+a proxy that contains a relatively small number of primitives and that is very
+close to the original surface.
+The proxy can be created using a new tool \f3\%makeIBRproxy\fP (see below).
+
+Compared to default mapping of views on a billboard there are only
+minor changes. Instead of billboard the node's geosets contain the proxy
+geometry. The pfIBRtexture associated with the node has set flag
+PFIBR_USE_PROXY. There is an array of texture coordinates,
+indexed by the view index and the geoset index.
+These texture coordinates can be defined and queried by
+\f3\%pfIBRnodeProxyTexCoords\fP
+and \f3\%pfGetIBRnodeProxyTexCoords\fP
+Note: it is is more efficient to store the proxy in one geoset.
+
+Optionally, it is possible to specify different geosets for each view
+(if PFIBR_NEAREST flag is set in the pfIBRtexture assigned to the pfIBRnode)
+or for each group of views if the views are blended. In this case the flag
+PFIBRN_VARY_PROXY_GEOSETS has to be set using
+\f3\%pfIBRnodeFlags\fP
+This can be useful for removing the invisible parts of the proxy (invisible
+from the range of views in the group) or for sorting of the proxy triangles
+to avoid artifacts when edges of the proxy textures are transparent.
+The array of texture coordinates is then organized as follows:
+the first index is the view index or the group index (if the views are
+blended) and the second index is the geoset index times the number of views in
+a group (1 for nearest view) - grouped by geosets, thus there are
+texture coordinates for the geoset 0 for all views in the group then geoset 1,
+etc.
+The geosets are organized as follows: if the proxy has \f2n\fP geosets
+and there are \f2v\fP views or groups of views the pfIBRnode has \f2n*v\fP geosets,
+and each group of \f2n\fP geosets belongs to one view.
+
+To create views of a complex object from various directions and to compute
+the texture coordinates of its proxy you can use tool \f3\%makeProxyImages\fP
+described below.
+
+.br
+
+\f3\%MAKEIBRPROXY\fP
+
+\f3\%makeIBRproxy\fP takes a complex object and creates a simplified surface around
+the object so that the object is fully inside the surface.
+Currently, the user specifies a maximum allowed distance between the proxy
+and the original surface and the initial distance of the first proxy
+iteration (usually around the half of the maximum distance). In the final
+version the distances will be automatically relaxed to be able to specify
+desired number of triangles.
+
+As an additional input the user may control
+the resolution of a grid used for determining the initial surface and to
+speed up the computations. Optionally the initial surface may be supplied
+by the user (sometimes it could be a scaled-up version of the complex object
+if the scale-up version fully contains the original object).
+Do not select too coarse grid because you can miss some important features
+of the object, for example, cow's legs may become connected. On the other
+hand, too fine grid results in having too fine initial mesh which
+considerably slows down the algorithm.
+
+Run makeIBRproxy without any parameter to get the list of all command line
+options.
+
+.br
+
+\f3\%MAKEPROXYIMAGES\fP
+
+\f3\%makeProxyImages\fP creates textures for the proxy.
+makeProxyImages works similarly as makeIBRimages but it addresses issues
+with mapping the views (textures) on the proxy. The problem is that there
+may be surfaces (backfacing surfaces or surfaces obstructed by another
+surface) that become visible when the proxy is rotated away from the
+direction of the view. The projection of the object from the given view
+does not contain information for these surfaces.
+
+To eliminate this problem makeProxyImages renders the complex object
+several times for each view direction, each time removing parts that
+obstruct some front facing triangles of the proxy. The textures assigned
+to these triangles are added to the regular view (view of the object with
+no parts removed) using texture palettizing algorithm. This algorithm
+deals with triangular texture patches to reduce the required space.
+The texture for backfacing polygons can be taken from the nearest view and
+also added to the texture (optionally).
+At the end each view has associated a single
+texture with it that contains texture patches for all front-facing triangles
+of the proxy and those backfacing triangles that can be visible from
+neighboring views.
+
+It is possible that all the texture patches will not fit around the original
+view. Right now those texture patches that do not fit are ignored.
+In the final version they will be iteratively scaled untill they fit.
+
+Run makeProxyImages without any parameter to get the list of all command line
+options.
+
+.SH SEE ALSO
+pfBillboard,
+pfIBRtexture,
+pfAddGSet,
+pfRemoveGSet,
+pfChanTravMode,
+pfFlatten,
+pfLookupNode,
+pfNodeTravFuncs,
+pfFlux,
+pfScene,
+pfTransparency,
+pfDelete

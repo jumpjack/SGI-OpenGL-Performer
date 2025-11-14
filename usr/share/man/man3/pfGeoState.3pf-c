@@ -1,0 +1,1180 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfGeoState" "3pf"
+.SH NAME
+.upperok
+.B pfNewGState,
+.B pfGetGStateClassType,
+.B pfApplyGState,
+.B pfLoadGState,
+.B pfGStateMode,
+.B pfGetGStateMode,
+.B pfGetGStateCurMode,
+.B pfGetGStateCombinedMode,
+.B pfGStateMultiMode,
+.B pfGetGStateMultiMode,
+.B pfGetGStateCurMultiMode,
+.B pfGetGStateCombinedMultiMode,
+.B pfGStateVal,
+.B pfGetGStateVal,
+.B pfGetGStateCurVal,
+.B pfGetGStateCombinedVal,
+.B pfGStateInherit,
+.B pfGetGStateInherit,
+.B pfGStateAttr,
+.B pfGetGStateAttr,
+.B pfGetGStateCurAttr,
+.B pfGetGStateCombinedAttr,
+.B pfGStateMultiAttr,
+.B pfGetGStateMultiAttr,
+.B pfGetGStateCurMultiAttr,
+.B pfGetGStateCombinedMultiAttr,
+.B pfGStateFuncs,
+.B pfGetGStateFuncs,
+.B pfApplyGStateTable,
+.B pfMakeBasicGState,
+.B pfGetGStateNumTextures,
+.B pfGetCurGState,
+.B pfGetCurGStateTable,
+.B pfGetCurIndexedGState
+\- 
+Create, modify and query geometry state objects
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'pfGeoState\ *\ \ \ 'u
+#include <Performer/pr.h>
+.nf
+.fi
+.TP
+pfGeoState *
+\f3\%pfNewGState\fP(void\ *arena);
+.nf
+.fi
+.TP
+pfType *
+\f3\%pfGetGStateClassType\fP(void);
+.nf
+.fi
+.TP
+void
+\f3\%pfApplyGState\fP(pfGeoState\ *gstate);
+.nf
+.fi
+.TP
+void
+\f3\%pfLoadGState\fP(pfGeoState\ *gstate);
+.nf
+.fi
+.TP
+void
+\f3\%pfGStateMode\fP(pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ mode,
+int\ val);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetGStateMode\fP(const\ pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ mode);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetGStateCurMode\fP(const\ pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ mode);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetGStateCombinedMode\fP(const\ pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ mode,
+const\ pfGeoState\ *combGState);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGStateMultiMode\fP(pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ mode,
+int\ index,
+int\ val);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetGStateMultiMode\fP(const\ pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ mode,
+int\ index);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetGStateCurMultiMode\fP(const\ pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ mode,
+int\ index);
+.in
+.ll
+.nf
+.fi
+.TP
+int
+\f3\%pfGetGStateCombinedMultiMode\fP(const\ pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ mode,
+int\ index,
+const\ pfGeoState\ *combGState);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGStateVal\fP(pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ gsval,
+float\ val);
+.in
+.ll
+.nf
+.fi
+.TP
+float
+\f3\%pfGetGStateVal\fP(const\ pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ gsval);
+.in
+.ll
+.nf
+.fi
+.TP
+float
+\f3\%pfGetGStateCurVal\fP(const\ pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ gsval);
+.in
+.ll
+.nf
+.fi
+.TP
+float
+\f3\%pfGetGStateCombinedVal\fP(const\ pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ gsval,
+const\ pfGeoState\ *combGState);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGStateInherit\fP(pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ mask);
+.in
+.ll
+.nf
+.fi
+.TP
+uint64_t
+\f3\%pfGetGStateInherit\fP(const\ pfGeoState\ *gstate);
+.nf
+.fi
+.TP
+void
+\f3\%pfGStateAttr\fP(pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ attr,
+void\ *data);
+.in
+.ll
+.nf
+.fi
+.TP
+void *
+\f3\%pfGetGStateAttr\fP(const\ pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ attr);
+.in
+.ll
+.nf
+.fi
+.TP
+void *
+\f3\%pfGetGStateCurAttr\fP(const\ pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ attr);
+.in
+.ll
+.nf
+.fi
+.TP
+void *
+\f3\%pfGetGStateCombinedAttr\fP(const\ pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ attr,
+const\ pfGeoState\ *combGState);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGStateMultiAttr\fP(pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ attr,
+int\ index,
+void\ *data);
+.in
+.ll
+.nf
+.fi
+.TP
+void *
+\f3\%pfGetGStateMultiAttr\fP(const\ pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ attr,
+int\ index);
+.in
+.ll
+.nf
+.fi
+.TP
+void *
+\f3\%pfGetGStateCurMultiAttr\fP(const\ pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ attr,
+int\ index);
+.in
+.ll
+.nf
+.fi
+.TP
+void *
+\f3\%pfGetGStateCombinedMultiAttr\fP(const\ pfGeoState\ *gstate,
+'in +2
+'ll -2
+uint64_t\ attr,
+int\ index,
+const\ pfGeoState\ *combGState);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGStateFuncs\fP(pfGeoState*\ gstate,
+'in +2
+'ll -2
+pfGStateFuncType\ preFunc,
+pfGStateFuncType\ postFunc,
+void\ *data);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfGetGStateFuncs\fP(const\ pfGeoState*\ gstate,
+'in +2
+'ll -2
+pfGStateFuncType\ *preFunc,
+pfGStateFuncType\ *postFunc,
+void\ **data);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfApplyGStateTable\fP(pfList\ *gstab);
+.nf
+.fi
+.TP
+void
+\f3\%pfMakeBasicGState\fP(pfGeoState\ *gstate);
+.nf
+.fi
+.TP
+int
+\f3\%pfGetGStateNumTextures\fP(pfGeoState\ *gstate);
+.nf
+.fi
+.TP
+pfGeoState *
+\f3\%pfGetCurGState\fP(void);
+.nf
+.fi
+.TP
+pfList*
+\f3\%pfGetCurGStateTable\fP(void);
+.nf
+.fi
+.TP
+pfGeoState*
+\f3\%pfGetCurIndexedGState\fP(int\ index);
+.fi
+
+.Ex
+.nf
+
+typedef int (*pfGStateFuncType)(pfGeoState *gstate, void *userData);
+.Ee
+.fi
+.na
+
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfGeoState\fP is
+derived from the parent class \f3\%pfObject\fP,
+so each of these member functions of
+class \f3\%pfObject\fP
+are also directly usable with objects
+of class \f3\%pfGeoState\fP.
+Casting an object of class \f3\%pfGeoState\fP
+to an object of class \f3\%pfObject\fP
+is taken care of automatically.
+This is also true for
+casts to objects of
+ancestor classes
+of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'const\ char*\ \ \ 'u
+void
+\f3\%pfUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot,
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserDataSlot\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfGetUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNumUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfGetNamedUserDataSlot\fP(const\ char\ *name);
+.PD 0
+.TP
+const char*
+\f3\%pfGetUserDataSlotName\fP(int\ slot);
+.PD 0
+.TP
+int
+\f3\%pfGetNumNamedUserDataSlots\fP(void);
+.PD 0
+.TP
+int
+\f3\%pfGetGLHandle\fP(pfObject\ *obj);
+.PD 0
+.TP
+int
+\f3\%pfDeleteGLHandle\fP(pfObject\ *obj);
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfGeoState\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfType *
+\f3\%pfGetType\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsOfType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfIsExactType\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+const char *
+\f3\%pfGetTypeName\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnref\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfUnrefGetRef\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfGetRef\fP(const\ void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCopy\fP(void\ *dst,
+'in +2
+'ll -2
+void\ *src);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfDelete\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfIsFluxed\fP(void\ *ptr);
+.PD 0
+.TP
+int
+\f3\%pfCompare\fP(const\ void\ *ptr1,
+'in +2
+'ll -2
+const\ void\ *ptr2);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfPrint\fP(const\ void\ *ptr,
+'in +2
+'ll -2
+uint\ which,
+uint\ verbose,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfGetArena\fP(void\ *ptr);
+.PD
+.fi
+.SH PARAMETERS
+.TP \w'gstate\ \ 'u
+\f2gstate\fP
+identifies a pfGeoState.
+.SH DESCRIPTION
+
+A pfGeoState is an encapsulation of libpr graphics modes and attributes
+(see \f3\%pfState\fP).  For example, a pfGeoState can describe a glass
+surface by referencing a shiny pfMaterial and enabling transparency.
+When a pfGeoState is applied by
+\f3\%pfApplyGState\fP it sets up the graphics
+state through normal libpr routines such as
+\f3\%pfApplyMtl\fP and \f3\%pfTransparency\fP.
+
+Most pieces of state that may be manipulated through libpr immediate
+mode routines may be specified on a per-pfGeoState basis.  For
+customized state management, pfGeoStates provide function callbacks.
+In addition, pfGeoStates can be indexed through a global table so a
+single database can have multiple appearances while avoiding database
+duplication.
+
+The primary use of a pfGeoState is to attach it to a pfGeoSet
+(\f3\%pfGSetGState\fP) in order to define the
+appearance of the geometry encapsulated by the pfGeoSet.  As discussed
+below, pfGeoStates have the useful property of order-independence so
+that paired pfGeoSets and pfGeoStates will be rendered consistently
+regardless of order.
+
+pfGeoState state may either be locally set or globally inherited.  By
+default, if a state element is not specified on a pfGeoState, then that
+pfGeoState will inherit that state element from the global state.
+Global state is set through libpr immediate mode functions, e.g.,
+\f3\%pfApplyMtl\fP, \f3\%pfTransparency\fP,
+\f3\%pfDecal\fP, \f3\%pfApplyFog\fP or through
+\f3\%pfLoadGState\fP as described below. Local
+state is set on a pfGeoState through
+\f3\%pfGStateMode\fP,
+\f3\%pfGStateAttr\fP, or
+\f3\%pfGStateVal\fP.
+
+If all state elements are locally set, then a pfGeoState becomes a full
+graphics context since all state is defined at the pfGeoState level.
+While this is useful, it usually makes sense to inherit most state from
+global default values and explicitly set only those state elements
+which are expected to change often.  Examples of useful global defaults
+are lighting model (\f3\%pfLightModel\fP), lights (\f3\%pfLight\fP), fog
+(\f3\%pfFog\fP), and transparency (\f3\%pfTransparency\fP, usually OFF).
+Highly variable state is likely to be limited to a small set like
+textures and materials.  By default all pfGeoState state is inherited.
+
+State is pushed before, and popped after pfGeoStates are applied so
+that pfGeoStates do not inherit state from each other.  As a result
+pfGeoStates are order-independent and you need not consider the problem
+of one pfGeoState corrupting another by state inheritance through the
+underlying graphics library. The actual pfGeoState pop is a lazy
+one and does not happen unless a subsequent pfGeoState needs the
+default state restored.  This means that the actual state between
+pfGeoStates is not necessarily the global state.  If a return to global
+state is required, call \f3\%pfFlushState\fP which will restore the global
+state.
+
+It is a performance advantage to locally set as little local pfGeoState
+state as possible.  This may be accomplished by setting global defaults
+which satisfy the majority of pfGeoStates being drawn.  For example, if
+most of your database is textured, you should enable texturing at
+initialization time (\f3\%pfEnable\fP(\f3\%PFEN_TEXTURE\fP)) and configure your
+pfGeoStates to inherit the texture enable mode.
+
+\f3\%pfNewGState\fP creates and returns a handle to a pfGeoState.
+\f2arena\fP specifies a malloc arena out of which the pfGeoState is
+allocated or \f3\%NULL\fP for allocation off the process heap.
+pfGeoStates can be deleted with \f3\%pfDelete\fP.
+All modes and attributes are inherited by default.
+
+\f3\%pfGetGStateClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfGeoState\fP.  The \f3\%pfType\fP* returned by
+\f3\%pfGetGStateClassType\fP is the same
+as the \f3\%pfType\fP* returned by invoking \f3\%pfGetType\fP on any instance of class \f3\%pfGeoState\fP.
+Because OpenGL Performer allows subclassing of built-in types, when
+decisions are made based on the type of an object, it is usually better
+to use \f3\%pfIsOfType\fP to test
+if an object is of a type derived from a Performer type rather than to
+test for strict equality of the \f3\%pfType\fP*'s.
+
+\f3\%pfGStateMode\fP sets \f2mode\fP to \f2val\fP.  \f2mode\fP is a symbolic
+constant specifying the mode to set.  Once set, a mode is no longer
+inherited but is set to \f2val\fP.  \f2mode\fP is a symbolic token and is
+one of:
+.PP
+.RS
+\f3\%PFSTATE_TRANSPARENCY\fP
+.br
+\f3\%PFSTATE_ANTIALIAS\fP
+.br
+\f3\%PFSTATE_DECAL\fP
+.br
+\f3\%PFSTATE_ALPHAFUNC\fP
+.br
+\f3\%PFSTATE_SHADEMODEL\fP
+.br
+\f3\%PFSTATE_ENLIGHTING\fP
+.br
+\f3\%PFSTATE_ENTEXTURE\fP
+.br
+\f3\%PFSTATE_ENFOG\fP
+.br
+\f3\%PFSTATE_CULLFACE\fP
+.br
+\f3\%PFSTATE_ENWIREFRAME\fP
+.br
+\f3\%PFSTATE_ENCOLORTABLE\fP
+.br
+\f3\%PFSTATE_ENHIGHLIGHTING\fP
+.br
+\f3\%PFSTATE_ENLPOINTSTATE\fP
+.br
+\f3\%PFSTATE_ENTEXGEN\fP
+.br
+\f3\%PFSTATE_ENTEXLOD\fP
+.br
+\f3\%PFSTATE_ENTEXMAT\fP
+.br
+\f3\%PFSTATE_ENFRAGPROG\fP
+.br
+\f3\%PFSTATE_ENVTXPROG\fP
+.br
+\f3\%PFSTATE_ENSHADPROG\fP
+.RE
+
+\f2val\fP specifies the value of \f2mode\fP and is a symbolic token
+appropriate to the type of \f2mode\fP. For example when \f2mode\fP =
+\f3\%PFSTATE_TRANSPARENCY\fP then \f2val\fP might be \f3\%PFTR_ON\fP.  Only modes
+which differ from the global state should be set.  Mode values are not
+inherited between pfGeoStates.  By default all modes are inherited.
+See the \f3\%pfState\fP manual page for information on global default
+settings.
+
+\f3\%pfGStateVal\fP sets the \f2gsval\fP value to
+\f2val\fP.  \f2gsval\fP is a symbolic constant specifying the state value
+to set.  Once set, a value is no longer inherited but is set to
+\f2val\fP.  \f2gsval\fP is a symbolic token and can be chosen from any of
+the following list (only one choice at present):
+.RS
+\f3\%PFSTATE_ALPHAREF\fP
+.RE
+
+\f3\%pfGStateAttr\fP sets \f2attr\fP state element to \f2a\fP.
+\f2attr\fP is a symbolic constant starting with \f3\%PFSTATE_\fP specifying an attribute
+and is combined with \f2data\fP, a handle
+to an attribute structure of the appropriate
+\f3\%libpr\fP structure that is returned from a
+\f3\%pfNew<*>\fP routine.
+.PP
+.RS
+.TP 25
+\f3\%PFSTATE_FRONTMTL\fP
+pfMaterial*
+.TP
+\f3\%PFSTATE_BACKMTL\fP
+pfMaterial*
+.TP
+\f3\%PFSTATE_TEXTURE\fP
+pfTexture*
+.TP
+\f3\%PFSTATE_TEXENV\fP
+pfTexEnv*
+.TP
+\f3\%PFSTATE_FOG\fP
+pfFog*
+.TP
+\f3\%PFSTATE_LIGHTMODEL\fP
+pfLightModel*
+.TP
+\f3\%PFSTATE_LIGHTS\fP
+pfLight**
+.TP
+\f3\%PFSTATE_COLORTABLE\fP
+pfColortable*
+.TP
+\f3\%PFSTATE_HIGHLIGHT\fP
+pfHighlight*
+.TP
+\f3\%PFSTATE_LPOINTSTATE\fP
+pfLPointState*
+.TP
+\f3\%PFSTATE_TEXGEN\fP
+pfTexGen*
+.TP
+\f3\%PFSTATE_TEXLOD\fP
+pfTexLOD*
+.TP
+\f3\%PFSTATE_TEXMAT\fP
+pfMatrix*
+.TP
+\f3\%PFSTATE_DECALPLANE\fP
+pfPlane*
+.TP
+\f3\%PFSTATE_COMBINER\fP
+pfCombiner*
+.TP
+\f3\%PFSTATE_FRAGPROG\fP
+pfFragmentProgram*
+.TP
+\f3\%PFSTATE_VTXPROG\fP
+pfVertexProgram*
+.TP
+\f3\%PFSTATE_GPROGPARMS\fP
+pfGProgramParms*
+.TP
+\f3\%PFSTATE_SHADPROG\fP
+pfShaderProgram*
+.RE
+
+If \f2attr\fP is \f3\%PFSTATE_LIGHTS\fP, \f2a\fP should be an array of pfLight*
+of length \f3\%PF_MAX_LIGHTS\fP which specifies which pfLights should be
+used by \f2gstate\fP.  Empty entries in the light
+array should be \f3\%NULL\fP.
+
+A pfGeoState ignores the \f3\%PFMTL_FRONT\fP and \f3\%PFMTL_BACK\fP setting of
+a pfMaterial (see \f3\%pfMtlSide\fP).  Instead
+it uses the attribute value, \f3\%PFSTATE_FRONTMTL\fP or
+\f3\%PFSTATE_BACKMTL\fP to decide how to apply the material.  Consequently,
+it is legal to use the same material for both front and back sides.
+However, pfGeoStates do not modify the pfMaterial's side value which is
+normally set through \f3\%pfMtlSide\fP.
+
+Once set, an attribute is no longer inherited but set to \f2a\fP.  Only
+attributes which differ from the global state should be set.  Attributes
+are not inherited between pfGeoStates.  By default, all attributes are
+inherited from the global state.
+
+\f3\%pfGStateAttr\fP increments the reference
+count of the supplied attribute and decrements the reference count of
+the replaced attribute, if there is one.
+\f3\%pfGStateAttr\fP will \f2not\fP delete any
+pfObject whose reference count reaches 0.
+
+\f3\%pfGeoState\fP supports a few multi-valued elements. At present, all
+these multi-valued elements are related to the multi-texture OpenGL extension.
+The multi-texture extension enables the application of multiple texture maps
+on a single polygon in a single drawing pass. This extension uses multiple
+texture environments to determine the blending among the texture units.
+All \f3\%pfGeoState\fP functions that set/get attributes and modes
+have multi-valued versions. The multi-valued versions take one additional
+parameter: \f2index\fP. In the case of the multi-texture extension, this variable
+picks the hardware texture unit that an attribute or a value refer to.
+
+\f3\%pfGStateMultiAttr\fP is a version of
+\f3\%pfGStateAttr\fP used for setting multi-valued
+attributes. A multi-values attribute collapses a set of attributes into a
+single \f3\%pfGeoState\fP attribute. \f2index\fP picks the texture unit that \f2attr\fP
+will be applied to. The following attribute tokens have multiple values:
+.PP
+.RS
+\f3\%PFSTATE_TEXTURE\fP
+.br
+\f3\%PFSTATE_TEXENV\fP
+.br
+\f3\%PFSTATE_TEXGEN\fP
+.br
+\f3\%PFSTATE_TEXLOD\fP
+.br
+\f3\%PFSTATE_TEXMAT\fP
+.br
+\f3\%PFSTATE_GPPROGPARMS\fP
+.RE
+
+Similarly, \f3\%pfGetGStateMultiAttr\fP,
+\f3\%pfGetGStateCurMultiAttr\fP and
+\f3\%pfGetGStateCombinedMultiAttr\fP
+are multi-valued versions of
+\f3\%pfGetGStateAttr\fP,
+\f3\%pfGetGStateCurAttr\fP and
+\f3\%pfGetGStateCombinedAttr\fP. All accept the
+above multi-value attribute tokens.
+
+\f3\%pfGStateMultiMode\fP is a multi-value version
+of \f3\%pfGStateMode\fP. It sets the \f2index\fP-th
+element of \f2mode\fP to \f2val\fP.
+It accepts the following multi-value mode tokens:
+.PP
+.RS
+\f3\%PFSTATE_ENTEXTURE\fP
+.br
+\f3\%PFSTATE_ENTEXGEN\fP
+.br
+\f3\%PFSTATE_ENTEXLOD\fP
+.br
+\f3\%PFSTATE_ENTEXMAT\fP
+.RE
+
+Similarly, \f3\%pfGetGStateMultiMode\fP,
+\f3\%pfGetGStateCurMultiMode\fP  and
+\f3\%pfGetGStateCombinedMultiMode\fP
+are multi-value versions of
+\f3\%pfGetGStateMode\fP,
+\f3\%pfGetGStateCurMode\fP  and
+\f3\%pfGetGStateCombinedMode\fP.
+All accept the above multi-value mode tokens.
+
+When (\f2mode\fP == \f3\%PFSTATE_ENTEXTURE\fP) \f3\%pfGeoState\fP expects a contiguous
+sequence of enable values. The first disabled index in this
+mode determines how many values \f3\%pfGeoState\fP recognizes. For example,
+when calling \f3\%pfGStateMultiMode(gstate, PFSTATE_ENTEXTURE, index, 1)
+\fP for index=[0, 1, 3],
+\f3\%pfGeoState\fP will process two texture units and will ignore
+the (\f2index\fP == 3) case.
+In addition, if the current hardware doesn't support enough multi-texture units,
+\f3\%pfGeoState\fP will issue a warning and ignore settings for unavailable hardware
+texture units.
+\f3\%pfGetGStateNumTextures\fP returns the number
+of texture units that \f3\%pfGeoState\fP will process.
+
+Calling a multi-value function with (\f2index\fP == 0)
+is equivalent to calling the single-value version of the
+function.
+
+As discussed above, modes, values and attributes may either be locally
+set on a pfGeoState or inherited from the global state. To help resolve
+the inheritance characteristics of pfGeoStates, 3 different versions
+of "get" routines are provided for modes, values and attributes:
+.RS
+.TP
+1.
+\f3\%pfGetGStateMode\fP,
+\f3\%pfGetGStateVal\fP,
+\f3\%pfGetGStateAttr\fP - The exact mode, value,
+or attribute of the pfGeoState is returned.
+.TP
+2.
+\f3\%pfGetGStateCurMode\fP,
+\f3\%pfGetGStateCurVal\fP,
+\f3\%pfGetGStateCurAttr\fP - The exact mode, value,
+or attribute of the pfGeoState is returned if not inherited. Otherwise
+the mode, value, or attribute of the currently active global pfGeoState
+is returned. Note that this requires that a pfState be current
+(see \f3\%pfSelectState\fP).
+.TP
+3.
+\f3\%pfGetGStateCombinedMode\fP,
+\f3\%pfGetGStateCombinedVal\fP,
+\f3\%pfGetGStateCombinedAttr\fP -
+The exact mode, value,
+or attribute of the pfGeoState is returned if not inherited. Otherwise
+the mode, value, or attribute of the \f2combGState\fP
+is returned.
+.RE
+
+\f3\%pfGetGStateMode\fP returns the mode value
+corresponding to \f2mode\fP.
+
+\f3\%pfGetGStateVal\fP returns the pfGeoState
+value corresponding to \f2gsval\fP.
+
+\f3\%pfGetGStateAttr\fP returns the attribute
+handle corresponding to \f2attr\fP. If \f2attr\fP is \f3\%PFSTATE_LIGHTS\fP,
+the returned value is the pfLight* array.
+
+\f3\%pfGStateInherit\fP specifies which
+state elements should be inherited from the global state.  \f2mask\fP is
+a bitwise OR of tokens listed for
+\f3\%pfGStateMode\fP,
+\f3\%pfGStateAttr\fP, and
+\f3\%pfGStateVal\fP.  All of the state elements
+specified in \f2mask\fP will become inherited.  All modes and attributes
+are inherited unless explicitly specified by setting a mode or
+attribute with \f3\%pfGStateAttr\fP,
+\f3\%pfGStateMode\fP, or
+\f3\%pfGStateVal\fP.
+\f3\%pfGetGStateInherit\fP returns the
+bitwise OR of the tokens for state which is currently inherited from
+the global state.
+
+\f3\%pfApplyGState\fP makes \f2gstate\fP the current graphics state.  All modes and attributes of
+\f2gstate\fP that are not inherited are applied
+using libpr immediate mode commands, for example, the
+\f3\%PFSTATE_TEXTURE\fP attribute is applied with
+\f3\%pfApplyTex\fP.  Inherited modes and
+attributes that were modified by previous pfGeoStates are reset to
+their global values.  State elements that are overridden (See
+\f3\%pfOverride\fP) are not changed by
+\f3\%pfApplyGState\fP.
+
+Another way to apply a pfGeoState is with
+\f3\%pfDrawGSet\fP.  If a pfGeoSet has an attached
+pfGeoState (see \f3\%pfGSetGState\fP), then
+\f3\%pfDrawGSet\fP will call
+\f3\%pfApplyGState\fP with the attached
+pfGeoState so that graphics state is properly established before the
+pfGeoSet geometry is rendered.  
+
+The following is an example of pfGeoState behavior.
+
+Example 1:
+.Ex
+.nf
+
+/* Configure global default that pfGeoStates can inherit */
+pfEnable(PFEN_LIGHTING);
+pfApplyLModel(pfNewLModel(NULL));
+pfLightOn(pfNewLight(NULL));
+pfTransparency(PFTR_OFF);
+
+/* New pfGeoState inherits everything */
+gstate = pfNewGState(NULL);
+
+/* Attach 'gstate' to 'gset' */
+pfGSetGState(gset, gstate);
+
+/* Configure 'gstate' with a transparent material */
+pfGStateAttr(gstate, PFSTATE_FRONTMTL, mtl);
+pfGStateMode(gstate, PFSTATE_TRANSPARENCY, PFTR_ON);
+.Ee
+.fi
+.na
+
+
+Method A:
+.Ex
+.nf
+
+/* Draw transparent 'gset' */
+pfDrawGSet(gset);
+.Ee
+.fi
+.na
+
+
+Method B:
+.Ex
+.nf
+
+/* Remove 'gstate' from 'gset' */
+pfGSetGState(gset, NULL);
+
+/* Apply 'gstate' */
+pfApplyGState(gstate);
+
+/* Draw transparent 'gset' */
+pfDrawGSet(gset);
+.Ee
+.fi
+.na
+
+
+Method C:
+.Ex
+.nf
+
+/* Remove 'gstate' from 'gset' */
+pfGSetGState(gset, NULL);
+
+pfApplyMtl(mtl);
+pfTransparency(PFTR_ON);
+
+/* Draw transparent 'gset' */
+pfDrawGSet(gset);
+.Ee
+.fi
+.na
+
+
+In the above example, methods A, B, and C are all produce the same
+visual result. Method A is recommended, however, since the pfGeoState
+and pfGeoSet pair may be configured at database initialization time
+and the use of a pfGeoState provides order-independence when rendering.
+
+The following is an example of pfGeoState inheritance:
+.Ex
+.nf
+
+/* Configure global default that pfGeoStates can inherit */
+pfEnable(PFEN_LIGHTING);
+pfApplyLModel(pfNewLModel(NULL));
+pfLightOn(pfNewLight(NULL));
+
+/* Assume 'redMtl' is PFMTL_FRONT */
+pfApplyMtl(redMtl);
+
+/* New pfGeoStates inherit everything */
+gstateA = pfNewGState(NULL);
+gstateB = pfNewGState(NULL);
+
+/* Attach pfGeoStates to pfGeoSets */
+pfGSetGState(gsetA, gstateA);
+pfGSetGState(gsetB, gstateB);
+
+/* Configure 'gstateA' with a green material */
+pfGStateAttr(gstateA, PFSTATE_FRONTMTL, greenMtl);
+
+/* Draw green 'gset' */
+pfDrawGSet(gsetA);
+
+/*
+ * The FRONTMTL property of gstateB is not set so it inherits
+ * the global default of 'redMtl' which will be restored
+ * as the current pfMaterial when gstateB is applied.
+ */
+
+/* Draw red 'gset' */
+pfDrawGSet(gsetB);
+
+/*
+ * Note that gsetA and gsetB could be drawn in the opposite
+ * order with the same results.  This is a very important
+ * pfGeoState property.
+ */
+.Ee
+.fi
+.na
+
+
+\f3\%pfGetCurGState\fP returns the current pfGeoState that was previously
+applied directly by \f3\%pfApplyGState\fP or
+indirectly by \f3\%pfDrawGSet\fP.
+
+\f3\%pfGStateFuncs\fP sets the callbacks and
+callback data pointer of \f2gstate\fP. The
+reference count of \f2data\fP is incremented and the reference count of
+the previous data is decremented but no deletion takes place if the
+reference count reaches 0. Callbacks are invoked by
+\f3\%pfApplyGState\fP (or indirectly by
+\f3\%pfDrawGSet\fP as described above) in the
+following order:
+
+.Ex
+.nf
+
+\f2postFunc\fP() of previously-applied pfGeoState
+setup state according to current pfGeoState
+\f2preFunc\fP() of current pfGeoState
+.Ee
+.fi
+.na
+
+
+Notice that the post-callback invocation is delayed until a subsequent
+pfGeoState is applied. However, \f3\%pfPushState\fP, \f3\%pfPopState\fP, and
+\f3\%pfFlushState\fP will invoke any "leftover" post-callback.  It is legal
+to call \f3\%pfPushState\fP and \f3\%pfPopState\fP in the pre and post
+callbacks respectively but is not usually necessary because any
+\f3\%libpr\fP state set inside pfGeoState callbacks is considered to have
+been set by the pfGeoState. Consequently, the global state is not
+modified and the normal pfGeoState inheritance rules apply to state set
+inside the callbacks.
+
+Callbacks are passed a pointer to the parent pfGeoState and the
+\f2data\fP pointer that was previously supplied by
+\f3\%pfGStateFuncs\fP.  The return value from
+pfGeoState callbacks is currently ignored.
+\f3\%pfGetGStateFuncs\fP gets back the pre and
+post pfGeoState callbacks and callback data for \f2gstate\fP in \f2preFunc\fP, \f2postFunc\fP, and \f2data\fP,
+respectively.
+
+A pfGeoSet may either directly reference or indirectly index a
+pfGeoState with \f3\%pfGSetGState\fP and
+\f3\%pfGSetGStateIndex\fP respectively.
+Indexed pfGeoStates use a global table of pfGeoState pointers that is
+set by \f3\%pfApplyGStateTable\fP. If the
+global table is \f3\%NULL\fP or the pfGeoState index is out of the range of
+the global table, no pfGeoState is applied, otherwise the indexed
+pfGeoState is applied when \f3\%pfDrawGSet\fP is
+called. Non-indexed pfGeoState references ignore the current pfGeoState
+table. \f3\%pfGetCurGStateTable\fP returns the current pfGeoState table and
+\f3\%pfGetCurIndexedGState\fP returns the \f2index\fPth pfGeoState* in the
+current pfGeoState table or \f3\%NULL\fP if the index cannot be properly
+resolved.
+
+\f3\%pfLoadGState\fP is similar to
+\f3\%pfApplyGState\fP except the modes and
+attributes of \f2gstate\fP can be inherited by
+subsequent pfGeoStates.  In other words, \f2gstate\fP loads the global state.  Overridden state elements are
+not modified by \f3\%pfLoadGState\fP. If set, the
+pre-callback of \f2gstate\fP is invoked after the
+graphics state is loaded. As described above, the post-callback is not
+invoked until a subsequent pfGeoState is applied or \f3\%pfPushState\fP,
+\f3\%pfPopState\fP, or \f3\%pfFlushState\fP is called.
+
+\f3\%pfApplyGState\fP,
+\f3\%pfApplyGStateTable\fP, and
+\f3\%pfLoadGState\fP are display-listable
+commands.  If a pfDispList has been opened by
+\f3\%pfOpenDList\fP, these commands will not have
+immediate effect but will be captured by the pfDispList and will only
+have effect when that pfDispList is later executed with
+\f3\%pfDrawDList\fP.  Indexed pfGeoStates are
+resolved at display list creation time, not at display list execution
+time. In addition, pfGeoStates are "unwound" into their constituent
+parts at display list creation time, e.g., a pfGeoState may decompose
+into \f3\%pfApplyMtl\fP and \f3\%pfTransparency\fP
+calls. As a result, changes to a pfGeoState which have been captured by
+a pfDispList will *not* be evident when that pfDispList is executed
+(\f3\%pfDrawDList\fP). pfGeoState indexing and
+unwinding at display list creation time is done strictly to improve
+pfDispList rendering performance.
+
+\f3\%pfMakeBasicGState\fP configures every
+state element (value, mode, and attribute) of \f2gstate\fP to be identical to the state set with \f3\%pfBasicState\fP.
+The "basic" state is the initial state of a graphics library window -
+everything is "off". For example, the PFSTATE_ENLIGHTING mode will be
+set to PF_OFF, and the PFSTATE_CULLFACE mode will be set to PFCF_OFF.
+The following code fragment is equivalent to \f3\%pfBasicState\fP:
+
+.Ex
+.nf
+
+pfGeoState *gstate = pfNewGState(NULL);
+pfMakeBasicGState(gstate);
+pfLoadGState(gstate);
+.Ee
+.fi
+.na
+
+
+.SH NOTES
+
+In some situations it may appear that pfGeoStates do inherit from each
+other.  This is because OpenGL Performer currently does not provide any
+defaults for the state attributes listed above such as \f3\%PFSTATE_TEXTURE\fP
+and \f3\%PFSTATE_FRONTMTL\fP.  Consequently, if the application does not
+explicitly set these attributes, it is possible for pfGeoStates which
+inherit these attributes to inherit them from previous pfGeoStates.
+.SH SEE ALSO
+pfAlphaFunc,
+pfAntialias,
+pfBasicState,
+pfCullFace,
+pfDecal,
+pfDelete,
+pfDispList,
+pfDrawGSet,
+pfEnable,
+pfFog,
+pfGeoSet,
+pfLight,
+pfList,
+pfLPointState,
+pfOverride,
+pfShadeModel,
+pfState,
+pfTexture,
+pfTexGen,
+pfTransparency

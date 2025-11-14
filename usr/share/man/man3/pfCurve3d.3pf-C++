@@ -1,0 +1,643 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfCurve3d" "3pf"
+.SH NAME
+.upperok
+.B pfCurve3d
+\- 
+Abstract base class for all continuous 3D parametric curves.
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType*\ \ \ 'u
+#include <Performer/pf/pfCurve3d.h>
+.nf
+.fi
+.TP
+static pfType*
+\f3\%pfCurve3d::getClassType\fP(void);
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfCurve3d::getBeginT\fP()
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfCurve3d::getEndT\fP()
+.nf
+.fi
+.TP
+pfVec3
+\f3\%pfCurve3d::getBeginPt\fP();
+.nf
+.fi
+.TP
+pfVec3
+\f3\%pfCurve3d::getEndPt\fP();
+.nf
+.fi
+.TP
+pfVec3
+\f3\%pfCurve3d::getBeginTan\fP();
+.nf
+.fi
+.TP
+pfVec3
+\f3\%pfCurve3d::getEndTan\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfCurve3d::setClosed\fP(int\ loopVal);
+.nf
+.fi
+.TP
+int
+\f3\%pfCurve3d::getClosed\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfCurve3d::setClosedTol\fP(pfReal\ tol);
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfCurve3d::getClosedTol\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfCurve3d::evalPt\fP(pfReal\ t,
+'in +2
+'ll -2
+pfVec3&\ pnt)\ =\ 0;
+.in
+.ll
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfCurve3d::evalTan\fP(pfReal\ t,
+'in +2
+'ll -2
+pfVec3&\ pnt);
+.in
+.ll
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfCurve3d::evalNorm\fP(pfReal\ t,
+'in +2
+'ll -2
+pfVec3&\ pnt);
+.in
+.ll
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfCurve3d::evalCurv\fP(pfReal\ t,
+'in +2
+'ll -2
+pfReal&\ curv);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfCurve3d::eval\fP(pfReal\ t,
+'in +2
+'ll -2
+pfVec3\ &pnt,
+pfVec3\ &tan,
+pfReal\ &curv,
+pfVec3\ &norm)
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfCurve3d\fP is
+derived from the parent class \f3\%pfRep\fP,
+so each of these member functions of
+class \f3\%pfRep\fP
+are also directly usable with objects
+of class \f3\%pfCurve3d\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfRep\fP.
+
+.PD 0
+.TP \w'void\ \ \ 'u
+void
+\f3\%pfRep::setOrigin\fP(const\ pfVec3\ *origin);
+.PD 0
+.TP
+void
+\f3\%pfRep::setOrient\fP(const\ pfMatrix\ *mat);
+.PD 0
+.TP
+void
+\f3\%pfRep::getOrigin\fP(pfVec3&\ origin);
+.PD 0
+.TP
+void
+\f3\%pfRep::getOrient\fP(pfMatrix&\ matrix);
+
+.PD
+.PP
+Since the class
+\f3\%pfRep\fP is itself derived from
+the parent class \f3\%pfGeode\fP, objects
+of class \f3\%pfCurve3d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfGeode\fP.
+
+.PD 0
+.TP \w'pfGeoSet\ *\ \ \ 'u
+int
+\f3\%pfGeode::addGSet\fP(pfGeoSet*\ gset);
+.PD 0
+.TP
+int
+\f3\%pfGeode::removeGSet\fP(pfGeoSet*\ gset);
+.PD 0
+.TP
+int
+\f3\%pfGeode::insertGSet\fP(int\ index,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGeode::replaceGSet\fP(pfGeoSet*\ old,
+'in +2
+'ll -2
+pfGeoSet*\ new);
+.in
+.ll
+.PD 0
+.TP
+pfGeoSet *
+\f3\%pfGeode::getGSet\fP(int\ index);
+.PD 0
+.TP
+int
+\f3\%pfGeode::getNumGSets\fP(void);
+
+.PD
+.PP
+Since the class
+\f3\%pfGeode\fP is itself derived from
+the parent class \f3\%pfNode\fP, objects
+of class \f3\%pfCurve3d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfNode\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfGroup *
+\f3\%pfNode::getParent\fP(int\ i);
+.PD 0
+.TP
+int
+\f3\%pfNode::getNumParents\fP(void);
+.PD 0
+.TP
+void
+\f3\%pfNode::setBound\fP(pfSphere\ *bsph,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::getBound\fP(pfSphere\ *bsph);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::clone\fP(int\ mode);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::bufferClone\fP(int\ mode,
+'in +2
+'ll -2
+pfBuffer\ *buf);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::flatten\fP(int\ mode);
+.PD 0
+.TP
+int
+\f3\%pfNode::setName\fP(const\ char\ *name);
+.PD 0
+.TP
+const char *
+\f3\%pfNode::getName\fP(void);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::find\fP(const\ char\ *pathName,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::lookup\fP(const\ char\ *name,
+'in +2
+'ll -2
+pfType*\ type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::isect\fP(pfSegSet\ *segSet,
+'in +2
+'ll -2
+pfHit\ **hits[]);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravMask\fP(int\ which,
+'in +2
+'ll -2
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.PD 0
+.TP
+uint
+\f3\%pfNode::getTravMask\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravFuncs\fP(int\ which,
+'in +2
+'ll -2
+pfNodeTravFuncType\ pre,
+pfNodeTravFuncType\ post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::getTravFuncs\fP(int\ which,
+'in +2
+'ll -2
+pfNodeTravFuncType\ *pre,
+pfNodeTravFuncType\ *post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravData\fP(int\ which,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfNode::getTravData\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravMode\fP(int\ which,
+'in +2
+'ll -2
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::getTravMode\fP(int\ which,
+'in +2
+'ll -2
+int\ mode)\ const;
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfNode\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfCurve3d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfCurve3d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+An \f3\%pfCurve3d\fP abstracts a general two dimensional
+parametric curve, parameterized by t, where t has a domain of
+[\f2endT\fP..\f2beginT\fP].  Each curve contains a
+parametric range and a pure virtual function, \f3\%evalPt\fP,
+to evaluate the curve.  The pfCurve3d class also
+contains virtual functions for evaluating the tangent,
+curvature, and normal as a function of \f2t\fP.  If a derived class
+does not provide any one of these higher-order evaluators, the
+\f3\%pfCurve3d\fP classes will approximate these values using central
+differences. The central difference is taken about a small delta
+in \f2u\fP, given by (\f2endT\fP - \f2beginT\fP) *
+\f3\%pfRep::functionTol\fP (see \f3\%pfRep\fP).
+
+Curves can be open, closed or periodic. In an open curve,
+the end point 3-D values are not coincident. In a closed
+curve, the end points are coincident in
+position. In a periodic curve, the endpoints are
+coincident in position and in tangent, and the
+parameter t is assumed to wrap toroidially. Coincidence is
+defined as the absolute value of the difference of the two
+values, such that this quantity is less than that of
+\f3\%getClosedTol\fP.  The curve's end point disposition may be
+overriden via the method-ref \f3\%setClosed\fP member function.
+
+\f3\%pfCurve3d::getClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfCurve3d\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfCurve3d::getClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking the
+virtual function \f3\%getType\fP on any instance of class
+\f3\%pfCurve3d\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use  the member
+function \f3\%isOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+\f3\%pfCurve3d::pfCurve3d()\fP creates an instance
+of an \f3\%pfCurve3d\fP. By default the parametric domain is defined as [0..1].
+
+\f3\%pfCurve3d::pfCurve3d(pfReal beginT,pfReal endT)\fP creates an
+instance of a \f3\%pfCurve3d\fP and sets the parametric domain to [\f2beginT\fP,
+\f2endT\fP].
+
+\f3\%pfCurve3d::setBeginT\fP
+Sets the beginning parametric \f2t\fP value. This function has the
+side effect of evaluating the curve at this value and caching
+the result in the class's state.
+
+\f3\%pfCurve3d::setEndT\fP
+Sets the ending parametric \f2t\fP value. This function has the side
+effect of evaluating the curve at this value and caching the
+result in the class's state.
+
+\f3\%pfCurve3d::getBeginT()\fP
+Returns the beginning value of the parametric domain.
+
+\f3\%pfCurve3d::getEndT()\fP
+Returns the ending value of the parametric domain.
+
+\f3\%pfCurve3d::getBeginPt\fP
+Returns the curve's 3-D value of the beginning value of the parametric domain.
+
+\f3\%pfCurve3d::getEndPt\fP
+Returns the curve's 3-D value of the ending value of the parametric domain.
+
+\f3\%pfCurve3d::getBeginTan\fP
+Returns the curve's 3-D tangent value of the beginning value of
+the parametric domain. 
+
+\f3\%pfCurve3d::getEndTan\fP
+Returns the curve's 3-D tangent value of the ending value of the
+parametric domain. 
+
+\f3\%pfCurve3d::setClosed\fP
+Overrides the default value of the curve's end point disposition
+as described in the CLASS DESCRIPTION. Once, overriden the
+curve's end point
+disposition is not automatically determined.
+
+\f3\%pfCurve3d::getClosed\fP
+Returns the current value of the curve's end point disposition.
+
+\f3\%pfCurve3d::setClosedTol\fP
+Sets the tolerance used to determine when a curve is closed. By
+default, this value is set by \f3\%pfRep::subtractiveTol\fP.
+
+\f3\%pfCurve3d::getClosedTol\fP
+Returns the tolerance used to determine when a curve is closed.
+By default this value is set \f3\%pfRep::subtractiveTol\fP.
+
+\f3\%pfCurve3d::evalPt\fP
+Evaluates the curve at parametric value \f2t\fP, placing the
+returned value in \f2pnt\fP.  Note that this function is a pure
+virtual function and must be defined by at least one derived class.
+
+\f3\%pfCurve3d::evalTan\fP
+Evaluates the curve's tangent at parametric value \f2t\fP, placing the
+returned value in \f2tan\fP. If a derived class does not define
+a tangent function, the one in this class is invoked. It
+will compute the tangent using central differences (or the
+analytic tangent of a quadratic fit) and is given
+by the equation:
+.br
+
+tan = (f(t + dt) - f(t - dt)) / (2.0 * dt)
+.br
+
+where \f3\%f\fP is the point-valued curve function.
+.br
+
+\f3\%pfCurve3d::evalNorm\fP
+Evaluates the curve's principal normal at parametric value \f2t\fP, placing the
+returned value in \f2tan\fP. If a derived class does not define
+a normal function, the one in this class is invoked. It
+computes the tangent using central differences (or the
+analytic normal of a quadratic fit of the tangents) and is given
+by the equation:
+
+.br
+tan = (f'(t + dt) - f'(t - dt)) / (2.0 * dt)
+.br
+
+where \f2f'\fP is the vector valued tangent function.
+
+\f3\%pfCurve3d::evalCurv\fP
+Evaluates the curve's curvature at parametric value \f2t\fP, placing the
+returned value in \f2curv\fP. If a derived class does not define
+a curvature function, the one in this class is invoked. It
+computes the curvature by crossing the curves tangent and
+principal normal to produce the binormal. The curvature is given
+by:
+
+.br
+curv = || binormal || / (||tan|| * ||tan|| * ||tan||)
+.br
+
+\f3\%pfCurve3d::eval(pfReal t,pfVec3 &pnt,pfVec3 &tan,pfReal &curv,pfVec3 &norm)\fP
+A convenience function that evaluates the position, tangent,
+curvature and normal at the parameter \f2t\fP.  These values are
+computed in the manner described in the individual evaluation
+routines: 
+\f3\%evalPt\fP, \f3\%evalTan\fP, \f3\%evalNorm\fP, and \f3\%evalCurv\fP.
+
+.SH SEE ALSO
+pfRep,
+pfGeode

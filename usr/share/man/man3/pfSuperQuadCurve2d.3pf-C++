@@ -1,0 +1,599 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfSuperQuadCurve2d" "3pf"
+.SH NAME
+.upperok
+.B pfSuperQuadCurve2d
+\- 
+A super quadric 2D curve
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType*\ \ \ 'u
+#include <Performer/pf/pfSuperQuadCurve2d.h>
+.nf
+.fi
+.TP
+static pfType*
+\f3\%pfSuperQuadCurve2d::getClassType\fP(void);
+.nf
+.fi
+.TP
+\ 
+\f3\%pfSuperQuadCurve2d::pfSuperQuadCurve2d\fP();
+.nf
+.fi
+.TP
+\ 
+\f3\%pfSuperQuadCurve2d::pfSuperQuadCurve2d\fP(pfReal\ radius,
+'in +2
+'ll -2
+pfVec2\ *origin,
+pfReal\ exponent);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfSuperQuadCurve2d::setRadius\fP(pfReal\ rad);
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfSuperQuadCurve2d::getRadius\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfSuperQuadCurve2d::setExponent\fP(pfReal\ expn);
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfSuperQuadCurve2d::getExponent\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfSuperQuadCurve2d::evalPt\fP(pfReal\ t,
+'in +2
+'ll -2
+pfVec2\ &pnt);
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfSuperQuadCurve2d\fP is
+derived from the parent class \f3\%pfCurve2d\fP,
+so each of these member functions of
+class \f3\%pfCurve2d\fP
+are also directly usable with objects
+of class \f3\%pfSuperQuadCurve2d\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfCurve2d\fP.
+
+.PD 0
+.TP \w'virtual\ void\ \ \ 'u
+void
+\f3\%pfCurve2d::setBeginT\fP(const\ pfReal\ beginT);
+.PD 0
+.TP
+void
+\f3\%pfCurve2d::setEndT\fP(const\ pfReal\ endT);
+.PD 0
+.TP
+pfReal
+\f3\%pfCurve2d::getBeginT\fP()\ const;
+.PD 0
+.TP
+pfReal
+\f3\%pfCurve2d::getEndT\fP()\ const;
+.PD 0
+.TP
+pfVec2
+\f3\%pfCurve2d::getBeginPt\fP();
+.PD 0
+.TP
+pfVec2
+\f3\%pfCurve2d::getEndPt\fP();
+.PD 0
+.TP
+pfVec2
+\f3\%pfCurve2d::getBeginTan\fP();
+.PD 0
+.TP
+pfVec2
+\f3\%pfCurve2d::getEndTan\fP();
+.PD 0
+.TP
+void
+\f3\%pfCurve2d::setClosed\fP(const\ pfLoop\ loopVal);
+.PD 0
+.TP
+pfLoop
+\f3\%pfCurve2d::getClosed\fP();
+.PD 0
+.TP
+void
+\f3\%pfCurve2d::setClosedTol\fP(const\ pfReal\ tol);
+.PD 0
+.TP
+pfReal
+\f3\%pfCurve2d::getClosedTol\fP()\ const;
+.PD 0
+.TP
+virtual void
+\f3\%pfCurve2d::evalPt\fP(pfReal\ t,
+'in +2
+'ll -2
+pfVec2&\ pnt)\ =\ 0;
+.in
+.ll
+.PD 0
+.TP
+virtual void
+\f3\%pfCurve2d::evalTan\fP(pfReal\ t,
+'in +2
+'ll -2
+pfVec2&\ pnt);
+.in
+.ll
+.PD 0
+.TP
+virtual void
+\f3\%pfCurve2d::evalNorm\fP(pfReal\ t,
+'in +2
+'ll -2
+pfVec2&\ pnt);
+.in
+.ll
+.PD 0
+.TP
+virtual void
+\f3\%pfCurve2d::evalCurv\fP(pfReal\ t,
+'in +2
+'ll -2
+pfReal*\ curv);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfCurve2d::eval\fP(pfReal\ t,
+'in +2
+'ll -2
+pfVec2\ &pnt,
+pfVec2\ &tan,
+pfReal*\ curv,
+pfVec2\ &norm)
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfCurve2d\fP is itself derived from
+the parent class \f3\%pfRep\fP, objects
+of class \f3\%pfSuperQuadCurve2d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfRep\fP.
+
+.PD 0
+.TP \w'void\ \ \ 'u
+void
+\f3\%pfRep::setOrigin\fP(const\ pfVec3\ *origin);
+.PD 0
+.TP
+void
+\f3\%pfRep::setOrient\fP(const\ pfMatrix\ *mat);
+.PD 0
+.TP
+void
+\f3\%pfRep::getOrigin\fP(pfVec3&\ origin);
+.PD 0
+.TP
+void
+\f3\%pfRep::getOrient\fP(pfMatrix&\ matrix);
+
+.PD
+.PP
+Since the class
+\f3\%pfRep\fP is itself derived from
+the parent class \f3\%pfGeode\fP, objects
+of class \f3\%pfSuperQuadCurve2d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfGeode\fP.
+
+.PD 0
+.TP \w'pfGeoSet\ *\ \ \ 'u
+int
+\f3\%pfGeode::addGSet\fP(pfGeoSet*\ gset);
+.PD 0
+.TP
+int
+\f3\%pfGeode::removeGSet\fP(pfGeoSet*\ gset);
+.PD 0
+.TP
+int
+\f3\%pfGeode::insertGSet\fP(int\ index,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGeode::replaceGSet\fP(pfGeoSet*\ old,
+'in +2
+'ll -2
+pfGeoSet*\ new);
+.in
+.ll
+.PD 0
+.TP
+pfGeoSet *
+\f3\%pfGeode::getGSet\fP(int\ index);
+.PD 0
+.TP
+int
+\f3\%pfGeode::getNumGSets\fP(void);
+
+.PD
+.PP
+Since the class
+\f3\%pfGeode\fP is itself derived from
+the parent class \f3\%pfNode\fP, objects
+of class \f3\%pfSuperQuadCurve2d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfNode\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfGroup *
+\f3\%pfNode::getParent\fP(int\ i);
+.PD 0
+.TP
+int
+\f3\%pfNode::getNumParents\fP(void);
+.PD 0
+.TP
+void
+\f3\%pfNode::setBound\fP(pfSphere\ *bsph,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::getBound\fP(pfSphere\ *bsph);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::clone\fP(int\ mode);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::bufferClone\fP(int\ mode,
+'in +2
+'ll -2
+pfBuffer\ *buf);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::flatten\fP(int\ mode);
+.PD 0
+.TP
+int
+\f3\%pfNode::setName\fP(const\ char\ *name);
+.PD 0
+.TP
+const char *
+\f3\%pfNode::getName\fP(void);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::find\fP(const\ char\ *pathName,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::lookup\fP(const\ char\ *name,
+'in +2
+'ll -2
+pfType*\ type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::isect\fP(pfSegSet\ *segSet,
+'in +2
+'ll -2
+pfHit\ **hits[]);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravMask\fP(int\ which,
+'in +2
+'ll -2
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.PD 0
+.TP
+uint
+\f3\%pfNode::getTravMask\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravFuncs\fP(int\ which,
+'in +2
+'ll -2
+pfNodeTravFuncType\ pre,
+pfNodeTravFuncType\ post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::getTravFuncs\fP(int\ which,
+'in +2
+'ll -2
+pfNodeTravFuncType\ *pre,
+pfNodeTravFuncType\ *post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravData\fP(int\ which,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfNode::getTravData\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravMode\fP(int\ which,
+'in +2
+'ll -2
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::getTravMode\fP(int\ which,
+'in +2
+'ll -2
+int\ mode)\ const;
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfNode\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfSuperQuadCurve2d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfSuperQuadCurve2d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+\f2pfSuperQuadCurve2d\fP defines a two-dimensional
+parametric curve as the following:
+
+.br
+u(t) = radius * sign(cos(t)) * pow(|cos(t)|, exponent);
+.br
+v(t) = radius * sign(sin(t)) * pow(|sin(t)|, exponent);
+.br
+
+The curve is subject to the transformation of the matrix \f3\%orientation\fP
+and translation of \f3\%origin\fP, which are inherited members from class
+\f2pfRep\fP.
+
+\f3\%pfSuperQuadCurve2d::getClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfSuperQuadCurve2d\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfSuperQuadCurve2d::getClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking the
+virtual function \f3\%getType\fP on any instance of class
+\f3\%pfSuperQuadCurve2d\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use  the member
+function \f3\%isOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+\f3\%pfSuperQuadCurve2d::pfSuperQuadCurve2d()\fP creates an instance
+of an \f3\%pfSuperQuadCurve2d\fP. The \f3\%radius\fP is initialized to 1, \f3\%exponent\fP
+is initialized to 2, \f3\%beginT\fP is initialized to 0 and \f3\%endT\fP is initialized
+to 2*pi.
+
+\f3\%pfSuperQuadCurve2d::pfSuperQuadCurve2d(pfReal rad,pfVec2 *org,pfReal expn)\fP creates an instance of a \f3\%pfSuperQuadCurve2d\fP. \f3\%radius\fP is set to rad, \f3\%exponent\fP is set to expn, \f3\%origin\fP is set to org, \f3\%beginT\fP is set to 0 and
+\f3\%endT\fP is set to 2*pi.
+
+\f3\%pfSuperQuadCurve2d::setRadius\fP
+sets the \f3\%radius\fP value.
+
+\f3\%pfSuperQuadCurve2d::getRadius\fP
+returns the \f3\%radius\fP value.
+
+\f3\%pfSuperQuadCurve2d::setExponent\fP
+sets the \f3\%exponent\fP value.
+
+\f3\%pfSuperQuadCurve2d::getExponent\fP
+returns the \f3\%radius\fP value.
+
+\f3\%pfSuperQuadCurve2d::evalPt\fP
+Evaluates the curve at parameter \f3\%t\fP. The resulting point is
+store in \f3\%pnt\fP.
+
+.SH SEE ALSO
+pfRep,
+pfGeode,
+pfCurve2d

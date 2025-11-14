@@ -1,0 +1,689 @@
+'\"! eqn | tbl | mmdoc
+'\"macro stdmacro
+.TH "pfNurbCurve3d" "3pf"
+.SH NAME
+.upperok
+.B pfNurbCurve3d
+\- 
+Non-Uniform Rational BSpline curves in 3D
+.SH FUNCTION SPECIFICATION
+.nf
+.fi
+.TP \w'static\ pfType*\ \ \ 'u
+#include <Performer/pf/pfNurbCurve3d.h>
+.nf
+.fi
+.TP
+static pfType*
+\f3\%pfNurbCurve3d::getClassType\fP(void);
+.nf
+.fi
+.TP
+\ 
+\f3\%pfNurbCurve3d::pfNurbCurve3d\fP();
+.nf
+.fi
+.TP
+\ 
+\f3\%pfNurbCurve3d::pfNurbCurve3d\fP(pfReal\ beginT,
+'in +2
+'ll -2
+pfReal\ endT);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfNurbCurve3d::setControlHull\fP(int\ i,
+'in +2
+'ll -2
+const\ pfVec4\ &p);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfNurbCurve3d::setControlHull\fP(int\ i,
+'in +2
+'ll -2
+const\ pfVec3\ &p);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfNurbCurve3d::setWeight\fP(int\ i,
+'in +2
+'ll -2
+pfReal\ w);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfNurbCurve3d::setKnot\fP(int\ i,
+'in +2
+'ll -2
+pfReal\ t);
+.in
+.ll
+.nf
+.fi
+.TP
+void
+\f3\%pfNurbCurve3d::setControlHullSize\fP(int\ s);
+.nf
+.fi
+.TP
+pfVec3*
+\f3\%pfNurbCurve3d::getControlHull\fP(int\ i);
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfNurbCurve3d::getWeight\fP(int\ i);
+.nf
+.fi
+.TP
+int
+\f3\%pfNurbCurve3d::getControlHullSize\fP();
+.nf
+.fi
+.TP
+int
+\f3\%pfNurbCurve3d::getKnotCount\fP();
+.nf
+.fi
+.TP
+pfReal
+\f3\%pfNurbCurve3d::getKnot\fP(int\ i);
+.nf
+.fi
+.TP
+int
+\f3\%pfNurbCurve3d::getOrder\fP();
+.nf
+.fi
+.TP
+void
+\f3\%pfNurbCurve3d::removeControlHullPnt\fP(int\ i);
+.nf
+.fi
+.TP
+void
+\f3\%pfNurbCurve3d::removeKnot\fP(int\ i);
+.nf
+.fi
+.TP
+void
+\f3\%pfNurbCurve3d::reverse\fP();
+.nf
+.fi
+.TP
+virtual void
+\f3\%pfNurbCurve3d::evalPt\fP(pfReal\ t,
+'in +2
+'ll -2
+pfVec3\ &pnt);
+.in
+.ll
+.fi
+.SH PARENT CLASS FUNCTIONS
+
+
+.PD
+.PP
+The OpenGL Performer class \f3\%pfNurbCurve3d\fP is
+derived from the parent class \f3\%pfCurve3d\fP,
+so each of these member functions of
+class \f3\%pfCurve3d\fP
+are also directly usable with objects
+of class \f3\%pfNurbCurve3d\fP.
+This is also true for
+ancestor classes
+of class \f3\%pfCurve3d\fP.
+
+.PD 0
+.TP \w'virtual\ void\ \ \ 'u
+pfReal
+\f3\%pfCurve3d::getBeginT\fP()
+.PD 0
+.TP
+pfReal
+\f3\%pfCurve3d::getEndT\fP()
+.PD 0
+.TP
+pfVec3
+\f3\%pfCurve3d::getBeginPt\fP();
+.PD 0
+.TP
+pfVec3
+\f3\%pfCurve3d::getEndPt\fP();
+.PD 0
+.TP
+pfVec3
+\f3\%pfCurve3d::getBeginTan\fP();
+.PD 0
+.TP
+pfVec3
+\f3\%pfCurve3d::getEndTan\fP();
+.PD 0
+.TP
+void
+\f3\%pfCurve3d::setClosed\fP(int\ loopVal);
+.PD 0
+.TP
+int
+\f3\%pfCurve3d::getClosed\fP();
+.PD 0
+.TP
+void
+\f3\%pfCurve3d::setClosedTol\fP(pfReal\ tol);
+.PD 0
+.TP
+pfReal
+\f3\%pfCurve3d::getClosedTol\fP();
+.PD 0
+.TP
+virtual void
+\f3\%pfCurve3d::evalPt\fP(pfReal\ t,
+'in +2
+'ll -2
+pfVec3&\ pnt)\ =\ 0;
+.in
+.ll
+.PD 0
+.TP
+virtual void
+\f3\%pfCurve3d::evalTan\fP(pfReal\ t,
+'in +2
+'ll -2
+pfVec3&\ pnt);
+.in
+.ll
+.PD 0
+.TP
+virtual void
+\f3\%pfCurve3d::evalNorm\fP(pfReal\ t,
+'in +2
+'ll -2
+pfVec3&\ pnt);
+.in
+.ll
+.PD 0
+.TP
+virtual void
+\f3\%pfCurve3d::evalCurv\fP(pfReal\ t,
+'in +2
+'ll -2
+pfReal&\ curv);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfCurve3d::eval\fP(pfReal\ t,
+'in +2
+'ll -2
+pfVec3\ &pnt,
+pfVec3\ &tan,
+pfReal\ &curv,
+pfVec3\ &norm)
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfCurve3d\fP is itself derived from
+the parent class \f3\%pfRep\fP, objects
+of class \f3\%pfNurbCurve3d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfRep\fP.
+
+.PD 0
+.TP \w'void\ \ \ 'u
+void
+\f3\%pfRep::setOrigin\fP(const\ pfVec3\ *origin);
+.PD 0
+.TP
+void
+\f3\%pfRep::setOrient\fP(const\ pfMatrix\ *mat);
+.PD 0
+.TP
+void
+\f3\%pfRep::getOrigin\fP(pfVec3&\ origin);
+.PD 0
+.TP
+void
+\f3\%pfRep::getOrient\fP(pfMatrix&\ matrix);
+
+.PD
+.PP
+Since the class
+\f3\%pfRep\fP is itself derived from
+the parent class \f3\%pfGeode\fP, objects
+of class \f3\%pfNurbCurve3d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfGeode\fP.
+
+.PD 0
+.TP \w'pfGeoSet\ *\ \ \ 'u
+int
+\f3\%pfGeode::addGSet\fP(pfGeoSet*\ gset);
+.PD 0
+.TP
+int
+\f3\%pfGeode::removeGSet\fP(pfGeoSet*\ gset);
+.PD 0
+.TP
+int
+\f3\%pfGeode::insertGSet\fP(int\ index,
+'in +2
+'ll -2
+pfGeoSet*\ gset);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfGeode::replaceGSet\fP(pfGeoSet*\ old,
+'in +2
+'ll -2
+pfGeoSet*\ new);
+.in
+.ll
+.PD 0
+.TP
+pfGeoSet *
+\f3\%pfGeode::getGSet\fP(int\ index);
+.PD 0
+.TP
+int
+\f3\%pfGeode::getNumGSets\fP(void);
+
+.PD
+.PP
+Since the class
+\f3\%pfGeode\fP is itself derived from
+the parent class \f3\%pfNode\fP, objects
+of class \f3\%pfNurbCurve3d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfNode\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+pfGroup *
+\f3\%pfNode::getParent\fP(int\ i);
+.PD 0
+.TP
+int
+\f3\%pfNode::getNumParents\fP(void);
+.PD 0
+.TP
+void
+\f3\%pfNode::setBound\fP(pfSphere\ *bsph,
+'in +2
+'ll -2
+int\ mode);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::getBound\fP(pfSphere\ *bsph);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::clone\fP(int\ mode);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::bufferClone\fP(int\ mode,
+'in +2
+'ll -2
+pfBuffer\ *buf);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::flatten\fP(int\ mode);
+.PD 0
+.TP
+int
+\f3\%pfNode::setName\fP(const\ char\ *name);
+.PD 0
+.TP
+const char *
+\f3\%pfNode::getName\fP(void);
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::find\fP(const\ char\ *pathName,
+'in +2
+'ll -2
+pfType\ *type);
+.in
+.ll
+.PD 0
+.TP
+pfNode*
+\f3\%pfNode::lookup\fP(const\ char\ *name,
+'in +2
+'ll -2
+pfType*\ type);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::isect\fP(pfSegSet\ *segSet,
+'in +2
+'ll -2
+pfHit\ **hits[]);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravMask\fP(int\ which,
+'in +2
+'ll -2
+uint\ mask,
+int\ setMode,
+int\ bitOp);
+.in
+.ll
+.PD 0
+.TP
+uint
+\f3\%pfNode::getTravMask\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravFuncs\fP(int\ which,
+'in +2
+'ll -2
+pfNodeTravFuncType\ pre,
+pfNodeTravFuncType\ post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::getTravFuncs\fP(int\ which,
+'in +2
+'ll -2
+pfNodeTravFuncType\ *pre,
+pfNodeTravFuncType\ *post);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravData\fP(int\ which,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void *
+\f3\%pfNode::getTravData\fP(int\ which);
+.PD 0
+.TP
+void
+\f3\%pfNode::setTravMode\fP(int\ which,
+'in +2
+'ll -2
+int\ mode,
+int\ val);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfNode::getTravMode\fP(int\ which,
+'in +2
+'ll -2
+int\ mode)\ const;
+.in
+.ll
+
+.PD
+.PP
+Since the class
+\f3\%pfNode\fP is itself derived from
+the parent class \f3\%pfObject\fP, objects
+of class \f3\%pfNurbCurve3d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfObject\fP.
+
+.PD 0
+.TP \w'void*\ \ \ 'u
+void*
+\f3\%pfObject::operator new\fP(size_t);
+.PD 0
+.TP
+void*
+\f3\%pfObject::operator new\fP(size_t,
+'in +2
+'ll -2
+pfFluxMemory\ *fmem);
+.in
+.ll
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(void\ *data);
+.PD 0
+.TP
+void
+\f3\%pfObject::setUserData\fP(int\ slot,
+'in +2
+'ll -2
+void\ *data);
+.in
+.ll
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj);
+.PD 0
+.TP
+void*
+\f3\%pfObject::getUserData\fP(pfObject\ *obj,
+'in +2
+'ll -2
+int\ slot);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfObject::getNumUserData\fP();
+
+.PD
+.PP
+Since the class
+\f3\%pfObject\fP is itself derived from
+the parent class \f3\%pfMemory\fP, objects
+of class \f3\%pfNurbCurve3d\fP can also be used
+with these functions designed for
+objects of class \f3\%pfMemory\fP.
+
+.PD 0
+.TP \w'const\ char\ *\ \ \ 'u
+void*
+\f3\%pfMemory::getData\fP(const\ void\ *ptr);
+.PD 0
+.TP
+pfType *
+\f3\%pfMemory::getType\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isOfType\fP(pfType\ *type);
+.PD 0
+.TP
+int
+\f3\%pfMemory::isExactType\fP(pfType\ *type);
+.PD 0
+.TP
+const char *
+\f3\%pfMemory::getTypeName\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::copy\fP(pfMemory\ *src);
+.PD 0
+.TP
+int
+\f3\%pfMemory::compare\fP(const\ pfMemory\ *mem);
+.PD 0
+.TP
+void
+\f3\%pfMemory::print\fP(uint\ which,
+'in +2
+'ll -2
+uint\ verbose,
+char\ *prefix,
+FILE\ *file);
+.in
+.ll
+.PD 0
+.TP
+int
+\f3\%pfMemory::getArena\fP(void\ *ptr);
+.PD 0
+.TP
+void*
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::ref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unref\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::unrefGetRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getRef\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::checkDelete\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::isFluxed\fP();
+.PD 0
+.TP
+void *
+\f3\%pfMemory::getArena\fP();
+.PD 0
+.TP
+int
+\f3\%pfMemory::getSize\fP();
+.PD
+.fi
+.SH DESCRIPTION
+
+
+\f3\%pfNurbCurve3d\fP defines a  Non-Uniform
+Rational BSpline curve in  three dimensional space.
+A 3D Nurb curve is defined by an array of knot values,
+an array of 3D control points, and an array of weights.
+The order of the spline (degree+1) is equal to
+number_of_knot_values - number_of_control_points.
+The knot multiplicity should be no bigger than the order.
+
+\f3\%pfNurbCurve3d::getClassType\fP returns the
+\f3\%pfType\fP* for the class \f3\%pfNurbCurve3d\fP.  The \f3\%pfType\fP* returned
+by \f3\%pfNurbCurve3d::getClassType\fP is the
+same as the \f3\%pfType\fP* returned by invoking the
+virtual function \f3\%getType\fP on any instance of class
+\f3\%pfNurbCurve3d\fP.  Because OpenGL Performer allows subclassing of
+built-in types, when decisions are made based on the type of an
+object, it is usually better to use  the member
+function \f3\%isOfType\fP to test if an object is of a type derived from
+a Performer type rather than to test for strict equality of the
+\f3\%pfType\fP*'s.
+
+\f3\%pfNurbCurve3d::pfNurbCurve3d()\fP creates an instance
+of an \f3\%pfNurbCurve3d\fP. By default the parametric domain is defined as [0..1].
+
+\f3\%pfNurbCurve3d::pfNurbCurve3d(pfReal beginT,pfReal endT)\fP creates an
+instance of a \f3\%pfNurbCurve3d\fP and sets the parametric domain to [\f2beginT\fP,
+\f2endT\fP].
+
+\f3\%pfNurbCurve3d::setControlHull(int i,const pfVec3 &p)\fP
+Sets the \f2i\fP'th component of \f2controlHull\fP
+to be \f2p\fP. The \f2i\fP'th weight of \f2weight\fP is set
+to be 1.0 if this weight hasn't been set yet (checking the
+array length of \f2weight\fP). The order is updated by
+knot.len - controlHull.len. The beginT and endT are updated
+by knot(order-1) and knot(knot.len - order), respectively.
+Obviously there are redundant computations for the order, beginT and
+endT. The reason is that the application doesn't know when the
+user is done setting data.
+
+\f3\%pfNurbCurve3d::setControlHull(int i,const pfVec4 &p)\fP sets the \f2i\fP'th component of \f2controlHull\fP
+to be p[0..1], and the i'th weight of \f2weight\fP
+to be p[2]. The order is updated by
+knot.len - controlHull.len. The beginT and endT are
+updated by knot(order-1) and knot(knot.len - order), respectively.
+Obviously there are redundant computations for the order, beginT and
+endT. The reason that the application doesn't know when the user
+is done setting data.
+
+\f3\%pfNurbCurve3d::setWeight\fP sets the \f2i\fP'th component of \f2weight\fP to be w.
+
+\f3\%pfNurbCurve3d::setKnot\fP sets the <arg i>'th knot to be \f2t\fP. Updates \f2order\fP,
+\f2beginT\fP, and \f2endT\fP accordingly (See \f3\%::setControlHull\fP).
+
+\f3\%pfNurbCurve3d::setControlHullSize\fP sets the extension of the two arrays \f3\%controlHull\fP and \f3\%weight\fP to be \f3\%s\fP.
+
+\f3\%pfNurbCurve3d::getControlHull\fP returns the address of the \f2i\fP'th control point (not including the weight).
+
+\f3\%pfNurbCurve3d::getWeight\fP returns the value of the \f2i\fP'th weight.
+
+\f3\%pfNurbCurve3d::getControlHullSize\fP Returns the length of array \f2controlHull\fP.
+
+\f3\%pfNurbCurve3d::getKnotCount\fP returns the number of knots.
+
+\f3\%pfNurbCurve3d::getKnot\fP returns the \f2i\fP'th knot value.
+
+\f3\%pfNurbCurve3d::getOrder\fP returns the order of the BSpline.
+
+\f3\%pfNurbCurve3d::removeControlHullPnt\fP removes the \f2i\fP_th control hull point and the \f2i\fP_th weight.
+The length of the control hull and the weights are changed
+accordingly, but the space allocated for control hull and weights is not modified.
+
+\f3\%pfNurbCurve3d::removeKnot\fP removes the \f2i\fP_th knot. The knot length decreases by one,
+but the total space allocated for knots remains the same.
+
+\f3\%pfNurbCurve3d::reverse\fP reverse the sense of the a NURB curve by reversing the knot sequence and swapping the x/y points in the control hull.
+
+\f3\%virtual void pfNurbCurve3d::evalPt\fP evaluates the NURB curve at domain point \f2t\fP. The result is stored in \f2pnt\fP.
+
+.SH SEE ALSO
+pfCurve3d,
+pfRep,
+pfGeode
